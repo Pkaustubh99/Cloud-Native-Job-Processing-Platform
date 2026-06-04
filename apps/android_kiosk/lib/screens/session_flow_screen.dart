@@ -1,0 +1,233 @@
+import 'package:flutter/material.dart';
+import 'package:kiosk_core/kiosk_core.dart';
+import 'package:kiosk_data/kiosk_data.dart';
+import 'package:kiosk_l10n/gen_l10n/kiosk_localizations.dart';
+import 'package:kiosk_l10n/kiosk_l10n.dart';
+import 'package:kiosk_test_runner/kiosk_test_runner.dart';
+import 'package:kiosk_tests/kiosk_tests.dart';
+
+enum _Step { locale, participantId, running, done }
+
+class SessionFlowScreen extends StatefulWidget {
+  const SessionFlowScreen({
+    super.key,
+    required this.physician,
+    required this.onSignOut,
+  });
+
+  final Physician physician;
+  final Future<void> Function() onSignOut;
+
+  @override
+  State<SessionFlowScreen> createState() => _SessionFlowScreenState();
+}
+
+class _SessionFlowScreenState extends State<SessionFlowScreen> {
+  _Step _step = _Step.locale;
+  Locale _locale = const Locale('en');
+  final _participantController = TextEditingController();
+  var _busy = false;
+  String? _error;
+
+  List<String> get _activeTestIds => widget.physician.enabledTestIds
+      .where(TestIds.isActive)
+      .toList();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = KioskLocalizations.of(context)!;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.appTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: widget.onSignOut,
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: switch (_step) {
+                _Step.locale => _buildLocaleStep(l10n),
+                _Step.participantId => _buildParticipantStep(l10n),
+                _Step.running => const Column(
+                    children: [
+                      CircularProgressIndicator(),
+                      SizedBox(height: 16),
+                      Text('Running tests…'),
+                    ],
+                  ),
+                _Step.done => Column(
+                    children: [
+                      Icon(
+                        Icons.check_circle,
+                        size: 64,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.sessionComplete,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 24),
+                      FilledButton(
+                        onPressed: () => setState(() {
+                          _step = _Step.participantId;
+                          _participantController.clear();
+                        }),
+                        child: Text(l10n.continueLabel),
+                      ),
+                    ],
+                  ),
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLocaleStep(KioskLocalizations l10n) {
+    return Column(
+      children: [
+        Text(
+          l10n.selectLanguage,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 24),
+        FilledButton.tonal(
+          onPressed: () => setState(() {
+            _locale = const Locale('en');
+            _step = _Step.participantId;
+          }),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Text(l10n.languageEnglish),
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.tonal(
+          onPressed: () => setState(() {
+            _locale = const Locale('hi');
+            _step = _Step.participantId;
+          }),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Text(l10n.languageHindi),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildParticipantStep(KioskLocalizations l10n) {
+    return Column(
+      children: [
+        Text(
+          l10n.enterParticipantId,
+          style: Theme.of(context).textTheme.titleLarge,
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 24),
+        TextField(
+          controller: _participantController,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineSmall,
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+          ),
+          enabled: !_busy,
+        ),
+        if (_error != null) ...[
+          const SizedBox(height: 12),
+          Text(_error!, style: const TextStyle(color: Colors.red)),
+        ],
+        const SizedBox(height: 24),
+        FilledButton(
+          onPressed: _busy ? null : _startSession,
+          child: _busy
+              ? const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(l10n.continueLabel),
+        ),
+        TextButton(
+          onPressed: () => setState(() => _step = _Step.locale),
+          child: Text(l10n.selectLanguage),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _startSession() async {
+    final participantId = _participantController.text.trim();
+    if (participantId.isEmpty) return;
+
+    if (_activeTestIds.isEmpty) {
+      setState(() => _error = 'No tests enabled for this physician.');
+      return;
+    }
+
+    setState(() {
+      _busy = true;
+      _error = null;
+      _step = _Step.running;
+    });
+
+    final participants = ParticipantRepository();
+    final sessions = SessionRepository();
+    final runner = SequentialTestRunner();
+
+    try {
+      await participants.requireRegisteredParticipant(
+        participantId: participantId,
+        clientId: widget.physician.clientId,
+      );
+
+      final sessionId = await sessions.startSession(
+        participantId: participantId,
+        physicianId: widget.physician.id,
+        clientId: widget.physician.clientId,
+        testIds: _activeTestIds,
+        locale: _locale.languageCode,
+      );
+
+      await runner.runSession(
+        context: context,
+        locale: _locale,
+        l10n: lookupKioskLocalizations(_locale),
+        enabledTestIds: _activeTestIds,
+        onTestCompleted: (result) => sessions.saveTestResult(
+          sessionId: sessionId,
+          testId: result.testId,
+          participantId: participantId,
+          physicianId: widget.physician.id,
+          clientId: widget.physician.clientId,
+          metrics: result.metrics,
+        ),
+      );
+
+      await sessions.completeSession(sessionId);
+
+      if (mounted) setState(() => _step = _Step.done);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _step = _Step.participantId;
+          _error = e.toString();
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+}

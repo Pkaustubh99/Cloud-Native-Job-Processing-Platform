@@ -1,0 +1,22 @@
+name: kiosk_test_runner
+description: Sequential test runner for kiosk sessions.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kiosk_core:
+    path: ../kiosk_core
+  kiosk_tests:
+    path: ../kiosk_tests
+  kiosk_l10n:
+    path: ../kiosk_l10n
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.0.0

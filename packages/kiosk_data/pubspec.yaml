@@ -1,0 +1,19 @@
+name: kiosk_data
+description: Firebase Auth and Firestore repositories for Kiosk.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  cloud_firestore: ^5.6.0
+  # cloud_functions: ^5.2.0  # re-enable when createPhysicianAccount is deployed
+  firebase_auth: ^5.5.0
+  firebase_core: ^3.12.0
+  kiosk_core:
+    path: ../kiosk_core
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

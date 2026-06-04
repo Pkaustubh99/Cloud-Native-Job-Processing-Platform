@@ -1,0 +1,222 @@
+import 'test_ids.dart';
+
+/// Defines all metric keys per test for admin visibility toggles.
+abstract final class MetricRegistry {
+  static List<String> keysForTest(String testId) {
+    switch (testId) {
+      case TestIds.phq9:
+        return _phq9Keys();
+      case TestIds.gad7:
+        return _gad7Keys();
+      case TestIds.asrm:
+        return _asrmKeys();
+      default:
+        return [];
+    }
+  }
+
+  static List<String> allKeys() {
+    return [
+      for (final id in TestIds.all) ...keysForTest(id),
+    ];
+  }
+
+  static List<String> _phq9Keys() {
+    final keys = <String>[
+      'phq9_totalScore',
+      'phq9_totalDurationMs',
+      'phq9_severityBand',
+    ];
+    for (var i = 1; i <= 9; i++) {
+      keys.addAll([
+        'phq9_item_${i}_value',
+        'phq9_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _gad7Keys() {
+    final keys = <String>[
+      'gad7_totalScore',
+      'gad7_totalDurationMs',
+      'gad7_severityBand',
+    ];
+    for (var i = 1; i <= 7; i++) {
+      keys.addAll([
+        'gad7_item_${i}_value',
+        'gad7_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  /// ASRM (Altman Self-Rating Mania Scale) — stub keys for future implementation.
+  static List<String> _asrmKeys() {
+    final keys = <String>[
+      'asrm_totalScore',
+      'asrm_totalDurationMs',
+    ];
+    for (var i = 1; i <= 5; i++) {
+      keys.addAll([
+        'asrm_item_${i}_value',
+        'asrm_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  /// Filters [metrics] map for physician view using flat visibility keys.
+  static Map<String, dynamic> filterMetrics(
+    Map<String, dynamic> metrics,
+    Map<String, bool> visibility, {
+    bool showAll = false,
+  }) {
+    if (showAll) return metrics;
+    return Map.fromEntries(
+      metrics.entries.where((e) => visibility[e.key] != false),
+    );
+  }
+
+  /// Flattens nested test result metrics into registry keys.
+  static Map<String, dynamic> flattenTestMetrics(
+    String testId,
+    Map<String, dynamic> metrics,
+  ) {
+    final flat = <String, dynamic>{};
+    final prefix = '${testId}_';
+
+    if (metrics['totalScore'] != null) {
+      flat['${prefix}totalScore'] = metrics['totalScore'];
+    }
+    if (metrics['totalDurationMs'] != null) {
+      flat['${prefix}totalDurationMs'] = metrics['totalDurationMs'];
+    }
+    if (metrics['severityBand'] != null) {
+      flat['${prefix}severityBand'] = metrics['severityBand'];
+    }
+
+    final items = metrics['items'] as List?;
+    if (items != null) {
+      for (final raw in items) {
+        if (raw is! Map) continue;
+        final index = raw['index'];
+        if (index == null) continue;
+        final i = index is int ? index : int.tryParse(index.toString()) ?? 0;
+        if (raw['value'] != null) {
+          flat['${prefix}item_${i}_value'] = raw['value'];
+        }
+        if (raw['responseTimeMs'] != null) {
+          flat['${prefix}item_${i}_responseTimeMs'] = raw['responseTimeMs'];
+        }
+      }
+    }
+    return flat;
+  }
+
+  /// User-facing label for a flat metric key (e.g. `phq9_item_3_responseTimeMs`).
+  static String displayLabel(String key) {
+    for (final testId in TestIds.all) {
+      final prefix = '${testId}_';
+      if (key.startsWith(prefix)) {
+        final suffix = key.substring(prefix.length);
+        return '${TestIds.displayName(testId)} — ${_suffixLabel(suffix)}';
+      }
+    }
+    return _titleCase(key.replaceAll('_', ' '));
+  }
+
+  /// Formatted value for display (durations, severity, Likert scores).
+  static String formatValue(String key, dynamic value) {
+    if (value == null) return '—';
+
+    if (key.endsWith('totalDurationMs') || key.endsWith('responseTimeMs')) {
+      if (value is num) {
+        if (value >= 1000) {
+          return '${(value / 1000).toStringAsFixed(1)} s';
+        }
+        return '${value.round()} ms';
+      }
+    }
+
+    if (key.endsWith('severityBand') && value is String) {
+      return _titleCase(value.replaceAll('_', ' '));
+    }
+
+    if (key.endsWith('_value') && value is int && value >= 0 && value <= 3) {
+      return '$value — ${_likertLabel(value)}';
+    }
+
+    return value.toString();
+  }
+
+  /// Sort order for metric cards (summary first, then items).
+  static int displaySortOrder(String key) {
+    if (key.endsWith('totalScore')) return 0;
+    if (key.endsWith('severityBand')) return 1;
+    if (key.endsWith('totalDurationMs')) return 2;
+    final item = RegExp(r'item_(\d+)_(value|responseTimeMs)$').firstMatch(key);
+    if (item != null) {
+      final index = int.parse(item.group(1)!);
+      final kind = item.group(2) == 'value' ? 0 : 1;
+      return 100 + index * 10 + kind;
+    }
+    return 1000;
+  }
+
+  static const _likertLabels = [
+    'Not at all',
+    'Several days',
+    'More than half the days',
+    'Nearly every day',
+  ];
+
+  static String _likertLabel(int value) =>
+      value < _likertLabels.length ? _likertLabels[value] : 'Unknown';
+
+  static String _suffixLabel(String suffix) {
+    final itemValue = RegExp(r'^item_(\d+)_value$').firstMatch(suffix);
+    if (itemValue != null) {
+      return 'Item ${itemValue.group(1)} score';
+    }
+
+    final itemTime = RegExp(r'^item_(\d+)_responseTimeMs$').firstMatch(suffix);
+    if (itemTime != null) {
+      return 'Item ${itemTime.group(1)} response time';
+    }
+
+    switch (suffix) {
+      case 'totalScore':
+        return 'Total score';
+      case 'totalDurationMs':
+        return 'Total duration';
+      case 'severityBand':
+        return 'Severity';
+      default:
+        return _titleCase(_splitCamel(suffix).join(' '));
+    }
+  }
+
+  static String _titleCase(String input) {
+    if (input.isEmpty) return input;
+    return input
+        .split(RegExp(r'\s+'))
+        .map(
+          (w) => w.isEmpty
+              ? w
+              : '${w[0].toUpperCase()}${w.substring(1).toLowerCase()}',
+        )
+        .join(' ');
+  }
+
+  static List<String> _splitCamel(String input) {
+    return input
+        .replaceAllMapped(
+          RegExp(r'([a-z])([A-Z])'),
+          (m) => '${m[1]} ${m[2]}',
+        )
+        .split(RegExp(r'[_\s]+'))
+        .where((s) => s.isNotEmpty)
+        .toList();
+  }
+}

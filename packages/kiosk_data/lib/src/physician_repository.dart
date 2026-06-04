@@ -1,0 +1,84 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:kiosk_core/kiosk_core.dart';
+
+import 'admin_physician_registration.dart';
+import 'collections.dart';
+
+class PhysicianRepository {
+  PhysicianRepository({
+    FirebaseFirestore? firestore,
+    AdminPhysicianRegistration? registration,
+  })  : _db = firestore ?? FirebaseFirestore.instance,
+        _registration = registration ?? AdminPhysicianRegistration();
+
+  final FirebaseFirestore _db;
+  final AdminPhysicianRegistration _registration;
+
+  Stream<List<Physician>> watchByClient(String clientId) {
+    return _db
+        .collection(FirestoreCollections.physicians)
+        .where('clientId', isEqualTo: clientId)
+        .snapshots()
+        .map(
+          (snap) => snap.docs
+              .map((d) => Physician.fromMap(d.id, d.data()))
+              .toList()
+            ..sort((a, b) => a.displayName.compareTo(b.displayName)),
+        );
+  }
+
+  Future<Physician?> getById(String physicianId) async {
+    final doc =
+        await _db.collection(FirestoreCollections.physicians).doc(physicianId).get();
+    if (!doc.exists) return null;
+    return Physician.fromMap(doc.id, doc.data()!);
+  }
+
+  /// Loads physician via `users/{uid}.physicianId` (works with security rules).
+  Future<Physician?> getByAuthUid(String uid) async {
+    final userDoc =
+        await _db.collection(FirestoreCollections.users).doc(uid).get();
+    if (!userDoc.exists) return null;
+
+    final userData = userDoc.data()!;
+    if (userData['role'] != 'physician') return null;
+
+    final physicianId = userData['physicianId'] as String?;
+    if (physicianId == null || physicianId.isEmpty) return null;
+
+    return getById(physicianId);
+  }
+
+  Future<void> updateEnabledTests({
+    required String physicianId,
+    required List<String> testIds,
+  }) {
+    return _db.collection(FirestoreCollections.physicians).doc(physicianId).update({
+      'enabledTestIds': testIds,
+    });
+  }
+
+  Future<void> updateMetricVisibility({
+    required String physicianId,
+    required Map<String, bool> visibility,
+  }) {
+    return _db.collection(FirestoreCollections.physicians).doc(physicianId).update({
+      'metricVisibility': visibility,
+    });
+  }
+
+  /// Creates Auth user + Firestore profile from the admin dashboard (no Cloud Functions).
+  Future<String> createPhysicianAccount({
+    required String clientId,
+    required String email,
+    required String displayName,
+    required String temporaryPassword,
+  }) {
+    return _registration.createPhysicianAccount(
+      clientId: clientId,
+      email: email,
+      displayName: displayName,
+      temporaryPassword: temporaryPassword,
+    );
+  }
+}

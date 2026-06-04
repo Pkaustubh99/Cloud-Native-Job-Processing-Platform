@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function userExists() {
+      return exists(userPath());
+    }
+
+    function userData() {
+      return get(userPath()).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userExists() && userData().role == 'admin';
+    }
+
+    function isPhysicianUser() {
+      return isSignedIn() && userExists() && userData().role == 'physician';
+    }
+
+    /// Physician user linked to this client (users/{uid}.clientId).
+    function canAccessClient(clientId) {
+      return isAdmin()
+        || (isPhysicianUser() && userData().clientId == clientId);
+    }
+
+    function ownsPhysician(physicianId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/physicians/$(physicianId))
+        && get(/databases/$(database)/documents/physicians/$(physicianId)).data.authUid
+          == request.auth.uid;
+    }
+
+    function physicianClientId(physicianId) {
+      return get(/databases/$(database)/documents/physicians/$(physicianId)).data.clientId;
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create: if isAdmin()
+        && request.resource.data.role == 'physician'
+        && request.resource.data.keys().hasAll(['role', 'physicianId', 'clientId', 'email']);
+      allow update, delete: if isAdmin();
+    }
+
+    match /clients/{clientId} {
+      allow read: if isAdmin() || canAccessClient(clientId);
+      allow write: if isAdmin();
+    }
+
+    match /physicians/{physicianId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.authUid == request.auth.uid)
+        || (isPhysicianUser() && userData().physicianId == physicianId);
+      allow update: if isAdmin()
+        || ownsPhysician(physicianId);
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll(
+          ['clientId', 'email', 'displayName', 'authUid', 'enabledTestIds']
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /participants/{participantId} {
+      // MVP: allow any signed-in app user to validate a participant ID.
+      // This avoids kiosk validation failures if users/{uid}.clientId is missing.
+      allow read: if isSignedIn();
+      // MVP: allow signed-in users to register participant IDs from dashboards.
+      // Tighten to role/client checks once all users/{uid} docs are guaranteed.
+      allow create: if isSignedIn();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /sessions/{sessionId} {
+      // MVP: allow signed-in users to read sessions/results.
+      // This avoids dashboard failures when users/{uid}.clientId is missing/mismatched.
+      allow read: if isSignedIn();
+      allow create: if isAdmin()
+        || (ownsPhysician(request.resource.data.physicianId)
+            && request.resource.data.clientId
+              == physicianClientId(request.resource.data.physicianId));
+      allow update: if isAdmin()
+        || (resource != null && ownsPhysician(resource.data.physicianId));
+
+      match /results/{testId} {
+        function sessionClientId() {
+          return get(/databases/$(database)/documents/sessions/$(sessionId)).data.clientId;
+        }
+        function sessionPhysicianId() {
+          return get(/databases/$(database)/documents/sessions/$(sessionId)).data.physicianId;
+        }
+        allow read: if isSignedIn();
+        allow write: if isAdmin() || ownsPhysician(sessionPhysicianId());
+      }
+    }
+  }
+}

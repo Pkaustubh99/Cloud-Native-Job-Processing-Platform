@@ -1,0 +1,32 @@
+{
+  "@@locale": "en",
+  "appTitle": "Kiosk",
+  "login": "Login",
+  "email": "Email",
+  "password": "Password",
+  "logout": "Logout",
+  "enterParticipantId": "Enter Participant ID",
+  "continueLabel": "Continue",
+  "languageEnglish": "English",
+  "languageHindi": "Hindi",
+  "selectLanguage": "Select language",
+  "phq9Title": "PHQ-9",
+  "gad7Title": "GAD-7",
+  "asrmTitle": "ASRM (coming soon)",
+  "questionProgress": "Question {current} of {total}",
+  "@questionProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "phq9Prompt": "Over the last 2 weeks, how often have you been bothered by the following?",
+  "gad7Prompt": "Over the last 2 weeks, how often have you been bothered by the following problems?",
+  "likertNotAtAll": "Not at all",
+  "likertSeveralDays": "Several days",
+  "likertMoreThanHalf": "More than half the days",
+  "likertNearlyEveryDay": "Nearly every day",
+  "sessionComplete": "Session complete. Thank you.",
+  "next": "Next",
+  "finish": "Finish"
+}

@@ -1,0 +1,20 @@
+name: kiosk_ui
+description: Shared UI widgets for Kiosk web apps.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kiosk_core:
+    path: ../kiosk_core
+  kiosk_data:
+    path: ../kiosk_data
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.0.0

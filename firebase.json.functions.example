@@ -1,0 +1,17 @@
+{
+  "_comment": "Copy this block into firebase.json when re-enabling Cloud Functions (Blaze plan required).",
+  "functions": [
+    {
+      "source": "firebase/functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": ["bash firebase/functions/scripts/build.sh"]
+    }
+  ]
+}
