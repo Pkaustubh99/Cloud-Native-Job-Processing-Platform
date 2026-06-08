@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  firebase_auth: ^5.5.0
   firebase_core: ^3.12.0
   kiosk_core:
     path: ../../packages/kiosk_core

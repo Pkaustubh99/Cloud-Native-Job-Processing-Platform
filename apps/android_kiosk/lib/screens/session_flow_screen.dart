@@ -4,7 +4,6 @@ import 'package:kiosk_data/kiosk_data.dart';
 import 'package:kiosk_l10n/gen_l10n/kiosk_localizations.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_test_runner/kiosk_test_runner.dart';
-import 'package:kiosk_tests/kiosk_tests.dart';
 
 enum _Step { locale, participantId, running, done }
 
@@ -200,6 +199,8 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
         testIds: _activeTestIds,
         locale: _locale.languageCode,
       );
+
+      if (!mounted) return;
 
       await runner.runSession(
         context: context,

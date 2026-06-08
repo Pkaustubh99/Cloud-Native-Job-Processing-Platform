@@ -1,13 +1,5 @@
 "use strict";
-// Cloud Functions DISABLED — see src/index.ts and scripts/create_physician_manual.md
+// Cloud Functions DISABLED — manual physician setup: scripts/create_physician_manual.md
+// To re-enable: uncomment IMPLEMENTATION below, restore firebase.json.functions.example, deploy functions.
 Object.defineProperty(exports, "__esModule", { value: true });
-
-// ---------------------------------------------------------------------------
-// IMPLEMENTATION (commented out)
-// ---------------------------------------------------------------------------
-// const admin = require("firebase-admin");
-// const { onCall, HttpsError } = require("firebase-functions/v2/https");
-// admin.initializeApp();
-// const db = admin.firestore();
-// const auth = admin.auth();
-// exports.createPhysicianAccount = onCall(async (request) => { ... });
+//# sourceMappingURL=index.js.map
