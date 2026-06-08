@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+
+import '../kiosk_test.dart';
+import '../test_context.dart';
+
+typedef GameBuilder = Widget Function();
+
+Future<TestRunResult> runGameTest({
+  required TestContext context,
+  required String testId,
+  required GameBuilder buildGame,
+}) async {
+  final startedAt = DateTime.now();
+  final metrics = await Navigator.of(context.navigatorContext)
+      .push<Map<String, dynamic>>(
+    MaterialPageRoute(builder: (_) => buildGame()),
+  );
+  if (metrics == null) {
+    throw StateError('Game $testId was cancelled');
+  }
+  return TestRunResult(
+    testId: testId,
+    metrics: {
+      ...metrics,
+      'totalDurationMs': DateTime.now().difference(startedAt).inMilliseconds,
+    },
+  );
+}

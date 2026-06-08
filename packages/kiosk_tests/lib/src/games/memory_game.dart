@@ -1,0 +1,329 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
+
+const _initialDigits = 3;
+const _digitDisplayMs = 1000;
+const _digitGapMs = 300;
+
+/// MindCheck digit span game.
+class MemoryGame extends StatefulWidget {
+  const MemoryGame({super.key});
+
+  @override
+  State<MemoryGame> createState() => _MemoryGameState();
+}
+
+class _MemoryGameState extends State<MemoryGame> {
+  final _rng = Random();
+  var _started = false;
+  var _trial = 0;
+  var _digitCount = _initialDigits;
+  var _correctTrials = 0;
+  var _longestSpan = 0;
+  final _reactionTimes = <int>[];
+  var _trialInLength = 1;
+
+  List<int> _sequence = [];
+  List<int> _userInput = [];
+  _MemPhase _phase = _MemPhase.showing;
+  var _digitIndex = -1;
+  String? _feedback;
+  DateTime? _recallStart;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_started) {
+      return GameInstructionScreen(
+        badgeLabel: 'Digit Span',
+        badgeIcon: Icons.tag,
+        title: 'Number Memory',
+        instructions:
+            'Watch the numbers appear one by one. Then enter them back in '
+            'the same order!',
+        subtitle: 'The sequence gets longer as you succeed.',
+        demo: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [5, 8, 2]
+              .map(
+                (d) => Container(
+                  width: 56,
+                  height: 56,
+                  margin: const EdgeInsets.symmetric(horizontal: 6),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: MindCheckColors.surface,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    '$d',
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+        onStart: () {
+          setState(() => _started = true);
+          _startTrial();
+        },
+      );
+    }
+
+    return MindCheckScaffold(
+      title: 'Digit Span Game',
+      trailing: Text('Trial ${_trial + 1}'),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            _statusBar(),
+            const SizedBox(height: 24),
+            Expanded(child: _displayArea()),
+            if (_phase == _MemPhase.input) _numberPad(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _statusBar() {
+    return MindCheckCard(
+      child: Text(
+        switch (_phase) {
+          _MemPhase.showing =>
+            '${_sequence.length} digits — watch carefully!',
+          _MemPhase.input =>
+            'Enter the numbers (${_userInput.length}/${_sequence.length})',
+          _MemPhase.feedback => _feedback == 'correct'
+              ? 'Perfect recall!'
+              : 'Not quite right',
+        },
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  Widget _displayArea() {
+    if (_phase == _MemPhase.showing &&
+        _digitIndex >= 0 &&
+        _digitIndex < _sequence.length) {
+      return Center(
+        child: Container(
+          width: 128,
+          height: 128,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: MindCheckColors.accent,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Text(
+            '${_sequence[_digitIndex]}',
+            style: const TextStyle(
+              fontSize: 56,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      );
+    }
+    if (_phase == _MemPhase.input) {
+      return Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        children: [
+          ..._userInput.map(
+            (d) => Container(
+              width: 52,
+              height: 52,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: MindCheckColors.surface,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text('$d', style: const TextStyle(fontSize: 22)),
+            ),
+          ),
+          if (_userInput.length < _sequence.length)
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: MindCheckColors.textPrimary.withValues(alpha: 0.2),
+                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+        ],
+      );
+    }
+    if (_phase == _MemPhase.feedback) {
+      return Center(
+        child: Icon(
+          _feedback == 'correct' ? Icons.check_circle : Icons.cancel,
+          size: 96,
+          color: _feedback == 'correct'
+              ? MindCheckColors.success
+              : MindCheckColors.error,
+        ),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+
+  Widget _numberPad() {
+    return Column(
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.center,
+          children: List.generate(10, (d) {
+            return SizedBox(
+              width: 64,
+              height: 52,
+              child: Material(
+                color: MindCheckColors.surface,
+                borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  onTap: _userInput.length < _sequence.length
+                      ? () => setState(() => _userInput = [..._userInput, d])
+                      : null,
+                  borderRadius: BorderRadius.circular(14),
+                  child: Center(
+                    child: Text('$d', style: const TextStyle(fontSize: 22)),
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+        const SizedBox(height: 12),
+        if (_userInput.isNotEmpty && _userInput.length < _sequence.length)
+          TextButton.icon(
+            onPressed: () =>
+                setState(() => _userInput = _userInput.sublist(0, _userInput.length - 1)),
+            icon: const Icon(Icons.backspace_outlined),
+            label: const Text('Delete Last'),
+          ),
+        if (_userInput.length == _sequence.length)
+          MindCheckPrimaryButton(
+            label: 'Submit Answer',
+            icon: Icons.check,
+            onPressed: _submit,
+          ),
+      ],
+    );
+  }
+
+  List<int> _generateSequence(int length) {
+    bool hasRun(List<int> seq) {
+      for (var i = 0; i < seq.length - 2; i++) {
+        final d1 = seq[i + 1] - seq[i];
+        final d2 = seq[i + 2] - seq[i + 1];
+        if ((d1 == 1 && d2 == 1) || (d1 == -1 && d2 == -1)) return true;
+      }
+      return false;
+    }
+
+    final pool = List.generate(9, (i) => i + 1);
+    for (var attempt = 0; attempt < 100; attempt++) {
+      pool.shuffle(_rng);
+      final candidate = pool.take(length).toList();
+      if (!hasRun(candidate)) return candidate;
+    }
+    pool.shuffle(_rng);
+    return pool.take(length).toList();
+  }
+
+  void _startTrial() {
+    _sequence = _generateSequence(_digitCount);
+    _userInput = [];
+    _digitIndex = -1;
+    _phase = _MemPhase.showing;
+    _feedback = null;
+    Future.delayed(const Duration(milliseconds: 500), _showNextDigit);
+  }
+
+  void _showNextDigit() {
+    if (!mounted) return;
+    if (_digitIndex + 1 >= _sequence.length) {
+      Future.delayed(const Duration(milliseconds: 1000), () {
+        if (!mounted) return;
+        setState(() {
+          _phase = _MemPhase.input;
+          _recallStart = DateTime.now();
+        });
+      });
+      return;
+    }
+    setState(() => _digitIndex++);
+    Future.delayed(
+      Duration(milliseconds: _digitDisplayMs + _digitGapMs),
+      _showNextDigit,
+    );
+  }
+
+  void _submit() {
+    final rt = DateTime.now().difference(_recallStart!).inMilliseconds;
+    _reactionTimes.add(rt);
+    final correct = List.generate(
+      _sequence.length,
+      (i) => _userInput[i] == _sequence[i],
+    ).every((x) => x);
+
+    setState(() {
+      _phase = _MemPhase.feedback;
+      _feedback = correct ? 'correct' : 'incorrect';
+    });
+
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      if (!mounted) return;
+      _trial++;
+      if (correct) {
+        _correctTrials++;
+        if (_digitCount > _longestSpan) _longestSpan = _digitCount;
+        if (_digitCount >= 9) {
+          _finish();
+        } else {
+          _digitCount++;
+          _trialInLength = 1;
+          _startTrial();
+        }
+      } else {
+        if (_trialInLength == 1) {
+          _trialInLength = 2;
+          _startTrial();
+        } else {
+          _finish();
+        }
+      }
+    });
+  }
+
+  void _finish() {
+    final total = _trial;
+    final accuracy =
+        total == 0 ? 0 : ((_correctTrials / total) * 100).round();
+    final avgRt = _reactionTimes.isEmpty
+        ? 0
+        : (_reactionTimes.reduce((a, b) => a + b) / _reactionTimes.length)
+            .round();
+    Navigator.of(context).pop({
+      'totalTrials': total,
+      'correctRecalls': _correctTrials,
+      'averageDigitSpan': _longestSpan,
+      'longestSpan': _longestSpan,
+      'averageReactionTime': avgRt,
+      'accuracy': accuracy,
+    });
+  }
+}
+
+enum _MemPhase { showing, input, feedback }

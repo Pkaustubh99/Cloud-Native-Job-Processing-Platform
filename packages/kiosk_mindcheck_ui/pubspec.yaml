@@ -1,0 +1,16 @@
+name: kiosk_mindcheck_ui
+description: MindCheck visual theme and shared widgets for kiosk tests/games.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.0.0

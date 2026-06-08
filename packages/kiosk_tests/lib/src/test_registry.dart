@@ -2,14 +2,26 @@ import 'package:kiosk_core/kiosk_core.dart';
 
 import 'kiosk_test.dart';
 import 'tests/asrm_test.dart';
+import 'tests/attention_test.dart';
+import 'tests/counting_test.dart';
 import 'tests/gad7_test.dart';
+import 'tests/go_no_go_test.dart';
+import 'tests/memory_test.dart';
 import 'tests/phq9_test.dart';
+import 'tests/pss_test.dart';
+import 'tests/rses_test.dart';
 
 abstract final class TestRegistry {
   static final Map<String, KioskTest> _tests = {
     TestIds.phq9: Phq9Test(),
     TestIds.gad7: Gad7Test(),
+    TestIds.pss: PssTest(),
+    TestIds.rses: RsesTest(),
     TestIds.asrm: AsrmTest(),
+    TestIds.goNoGo: GoNoGoTest(),
+    TestIds.attention: AttentionTest(),
+    TestIds.memory: MemoryTest(),
+    TestIds.counting: CountingTest(),
   };
 
   static KioskTest? get(String id) => _tests[id];
@@ -17,6 +29,13 @@ abstract final class TestRegistry {
   static List<KioskTest> resolveOrdered(List<String> enabledIds) {
     return [
       for (final id in enabledIds)
+        if (_tests[id]?.isActive == true) _tests[id]!,
+    ];
+  }
+
+  static List<KioskTest> allActive() {
+    return [
+      for (final id in TestIds.activeForSessions)
         if (_tests[id]?.isActive == true) _tests[id]!,
     ];
   }

@@ -11,12 +11,11 @@ class TestRunResult {
   final Map<String, dynamic> metrics;
 }
 
-/// Contract for each built-in test module.
+/// Contract for each built-in test or game module.
 abstract class KioskTest {
   String get id;
   String get displayName;
   bool get isActive;
 
-  /// Runs the test UI sequentially inside [context.navigatorContext].
   Future<TestRunResult> run(TestContext context);
 }

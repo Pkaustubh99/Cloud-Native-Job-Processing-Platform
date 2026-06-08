@@ -19,6 +19,8 @@ dependencies:
     path: ../../packages/kiosk_data
   kiosk_l10n:
     path: ../../packages/kiosk_l10n
+  kiosk_mindcheck_ui:
+    path: ../../packages/kiosk_mindcheck_ui
   kiosk_test_runner:
     path: ../../packages/kiosk_test_runner
   kiosk_tests:

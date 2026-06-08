@@ -8,8 +8,20 @@ abstract final class MetricRegistry {
         return _phq9Keys();
       case TestIds.gad7:
         return _gad7Keys();
+      case TestIds.pss:
+        return _pssKeys();
+      case TestIds.rses:
+        return _rsesKeys();
       case TestIds.asrm:
         return _asrmKeys();
+      case TestIds.goNoGo:
+        return _goNoGoKeys();
+      case TestIds.attention:
+        return _attentionKeys();
+      case TestIds.memory:
+        return _memoryKeys();
+      case TestIds.counting:
+        return _countingKeys();
       default:
         return [];
     }
@@ -51,6 +63,28 @@ abstract final class MetricRegistry {
     return keys;
   }
 
+  static List<String> _pssKeys() {
+    final keys = <String>['pss_totalScore', 'pss_totalDurationMs'];
+    for (var i = 1; i <= 10; i++) {
+      keys.addAll([
+        'pss_item_${i}_value',
+        'pss_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _rsesKeys() {
+    final keys = <String>['rses_totalScore', 'rses_totalDurationMs'];
+    for (var i = 1; i <= 10; i++) {
+      keys.addAll([
+        'rses_item_${i}_value',
+        'rses_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
   /// ASRM (Altman Self-Rating Mania Scale) — stub keys for future implementation.
   static List<String> _asrmKeys() {
     final keys = <String>[
@@ -65,6 +99,47 @@ abstract final class MetricRegistry {
     }
     return keys;
   }
+
+  static List<String> _goNoGoKeys() => [
+        'gonogo_totalTrials',
+        'gonogo_hits',
+        'gonogo_misses',
+        'gonogo_falseAlarms',
+        'gonogo_correctRejections',
+        'gonogo_averageReactionTime',
+        'gonogo_inhibitionScore',
+        'gonogo_totalDurationMs',
+      ];
+
+  static List<String> _attentionKeys() => [
+        'attention_totalTrials',
+        'attention_correctSequences',
+        'attention_longestSequence',
+        'attention_averageSpan',
+        'attention_accuracy',
+        'attention_averageReactionTime',
+        'attention_totalDurationMs',
+      ];
+
+  static List<String> _memoryKeys() => [
+        'memory_totalTrials',
+        'memory_correctRecalls',
+        'memory_averageDigitSpan',
+        'memory_longestSpan',
+        'memory_averageReactionTime',
+        'memory_accuracy',
+        'memory_totalDurationMs',
+      ];
+
+  static List<String> _countingKeys() => [
+        'counting_totalSteps',
+        'counting_correctSteps',
+        'counting_incorrectSteps',
+        'counting_averageReactionTime',
+        'counting_accuracy',
+        'counting_totalTime',
+        'counting_totalDurationMs',
+      ];
 
   /// Filters [metrics] map for physician view using flat visibility keys.
   static Map<String, dynamic> filterMetrics(
@@ -111,6 +186,15 @@ abstract final class MetricRegistry {
         }
       }
     }
+
+    for (final entry in metrics.entries) {
+      if (entry.key == 'items') continue;
+      final value = entry.value;
+      if (value is num || value is String || value is bool) {
+        flat['$prefix${entry.key}'] = value;
+      }
+    }
+
     return flat;
   }
 

@@ -224,6 +224,12 @@ abstract class KioskLocalizations {
   /// **'Session complete. Thank you.'**
   String get sessionComplete;
 
+  /// No description provided for @runningTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Running tests…'**
+  String get runningTests;
+
   /// No description provided for @next.
   ///
   /// In en, this message translates to:
@@ -235,6 +241,300 @@ abstract class KioskLocalizations {
   /// In en, this message translates to:
   /// **'Finish'**
   String get finish;
+
+  /// No description provided for @phq9Item1.
+  ///
+  /// In en, this message translates to:
+  /// **'Little interest or pleasure in doing things'**
+  String get phq9Item1;
+
+  /// No description provided for @phq9Item2.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling down, depressed, or hopeless'**
+  String get phq9Item2;
+
+  /// No description provided for @phq9Item3.
+  ///
+  /// In en, this message translates to:
+  /// **'Trouble falling or staying asleep, or sleeping too much'**
+  String get phq9Item3;
+
+  /// No description provided for @phq9Item4.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling tired or having little energy'**
+  String get phq9Item4;
+
+  /// No description provided for @phq9Item5.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor appetite or overeating'**
+  String get phq9Item5;
+
+  /// No description provided for @phq9Item6.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling bad about yourself — or that you are a failure or have let yourself or your family down'**
+  String get phq9Item6;
+
+  /// No description provided for @phq9Item7.
+  ///
+  /// In en, this message translates to:
+  /// **'Trouble concentrating on things, such as reading the newspaper or watching television'**
+  String get phq9Item7;
+
+  /// No description provided for @phq9Item8.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving or speaking so slowly that other people could have noticed — or the opposite, being so fidgety or restless that you have been moving around a lot more than usual'**
+  String get phq9Item8;
+
+  /// No description provided for @phq9Item9.
+  ///
+  /// In en, this message translates to:
+  /// **'Thoughts that you would be better off dead or of hurting yourself in some way'**
+  String get phq9Item9;
+
+  /// No description provided for @gad7Item1.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling nervous, anxious, or on edge'**
+  String get gad7Item1;
+
+  /// No description provided for @gad7Item2.
+  ///
+  /// In en, this message translates to:
+  /// **'Not being able to stop or control worrying'**
+  String get gad7Item2;
+
+  /// No description provided for @gad7Item3.
+  ///
+  /// In en, this message translates to:
+  /// **'Worrying too much about different things'**
+  String get gad7Item3;
+
+  /// No description provided for @gad7Item4.
+  ///
+  /// In en, this message translates to:
+  /// **'Trouble relaxing'**
+  String get gad7Item4;
+
+  /// No description provided for @gad7Item5.
+  ///
+  /// In en, this message translates to:
+  /// **'Being so restless that it is hard to sit still'**
+  String get gad7Item5;
+
+  /// No description provided for @gad7Item6.
+  ///
+  /// In en, this message translates to:
+  /// **'Becoming easily annoyed or irritable'**
+  String get gad7Item6;
+
+  /// No description provided for @gad7Item7.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling afraid, as if something awful might happen'**
+  String get gad7Item7;
+
+  /// No description provided for @pssTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PSS'**
+  String get pssTitle;
+
+  /// No description provided for @pssPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'In the last month, how often have you…'**
+  String get pssPrompt;
+
+  /// No description provided for @pssNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get pssNever;
+
+  /// No description provided for @pssAlmostNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost never'**
+  String get pssAlmostNever;
+
+  /// No description provided for @pssSometimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes'**
+  String get pssSometimes;
+
+  /// No description provided for @pssFairlyOften.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly often'**
+  String get pssFairlyOften;
+
+  /// No description provided for @pssVeryOften.
+  ///
+  /// In en, this message translates to:
+  /// **'Very often'**
+  String get pssVeryOften;
+
+  /// No description provided for @pssItem1.
+  ///
+  /// In en, this message translates to:
+  /// **'Been upset because of something that happened unexpectedly'**
+  String get pssItem1;
+
+  /// No description provided for @pssItem2.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt unable to control important things in your life'**
+  String get pssItem2;
+
+  /// No description provided for @pssItem3.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt nervous and stressed'**
+  String get pssItem3;
+
+  /// No description provided for @pssItem4.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt confident about your ability to handle personal problems'**
+  String get pssItem4;
+
+  /// No description provided for @pssItem5.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt that things were going your way'**
+  String get pssItem5;
+
+  /// No description provided for @pssItem6.
+  ///
+  /// In en, this message translates to:
+  /// **'Found that you could not cope with all the things you had to do'**
+  String get pssItem6;
+
+  /// No description provided for @pssItem7.
+  ///
+  /// In en, this message translates to:
+  /// **'Been able to control irritations in your life'**
+  String get pssItem7;
+
+  /// No description provided for @pssItem8.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt that you were on top of things'**
+  String get pssItem8;
+
+  /// No description provided for @pssItem9.
+  ///
+  /// In en, this message translates to:
+  /// **'Been angered by things outside of your control'**
+  String get pssItem9;
+
+  /// No description provided for @pssItem10.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt difficulties were piling up so high you could not overcome them'**
+  String get pssItem10;
+
+  /// No description provided for @rsesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RSES'**
+  String get rsesTitle;
+
+  /// No description provided for @rsesPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How much do you agree with the following?'**
+  String get rsesPrompt;
+
+  /// No description provided for @rsesStronglyDisagree.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongly disagree'**
+  String get rsesStronglyDisagree;
+
+  /// No description provided for @rsesDisagree.
+  ///
+  /// In en, this message translates to:
+  /// **'Disagree'**
+  String get rsesDisagree;
+
+  /// No description provided for @rsesAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree'**
+  String get rsesAgree;
+
+  /// No description provided for @rsesStronglyAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongly agree'**
+  String get rsesStronglyAgree;
+
+  /// No description provided for @rsesItem1.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel that I am a person of worth, at least on an equal plane with others'**
+  String get rsesItem1;
+
+  /// No description provided for @rsesItem2.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel that I have a number of good qualities'**
+  String get rsesItem2;
+
+  /// No description provided for @rsesItem3.
+  ///
+  /// In en, this message translates to:
+  /// **'All in all, I am inclined to feel that I am a failure'**
+  String get rsesItem3;
+
+  /// No description provided for @rsesItem4.
+  ///
+  /// In en, this message translates to:
+  /// **'I am able to do things as well as most other people'**
+  String get rsesItem4;
+
+  /// No description provided for @rsesItem5.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel I do not have much to be proud of'**
+  String get rsesItem5;
+
+  /// No description provided for @rsesItem6.
+  ///
+  /// In en, this message translates to:
+  /// **'I take a positive attitude toward myself'**
+  String get rsesItem6;
+
+  /// No description provided for @rsesItem7.
+  ///
+  /// In en, this message translates to:
+  /// **'On the whole, I am satisfied with myself'**
+  String get rsesItem7;
+
+  /// No description provided for @rsesItem8.
+  ///
+  /// In en, this message translates to:
+  /// **'I wish I could have more respect for myself'**
+  String get rsesItem8;
+
+  /// No description provided for @rsesItem9.
+  ///
+  /// In en, this message translates to:
+  /// **'I certainly feel useless at times'**
+  String get rsesItem9;
+
+  /// No description provided for @rsesItem10.
+  ///
+  /// In en, this message translates to:
+  /// **'At times I think I am no good at all'**
+  String get rsesItem10;
 }
 
 class _KioskLocalizationsDelegate

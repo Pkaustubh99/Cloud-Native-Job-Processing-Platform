@@ -76,8 +76,169 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get sessionComplete => 'Session complete. Thank you.';
 
   @override
+  String get runningTests => 'Running tests…';
+
+  @override
   String get next => 'Next';
 
   @override
   String get finish => 'Finish';
+
+  @override
+  String get phq9Item1 => 'Little interest or pleasure in doing things';
+
+  @override
+  String get phq9Item2 => 'Feeling down, depressed, or hopeless';
+
+  @override
+  String get phq9Item3 =>
+      'Trouble falling or staying asleep, or sleeping too much';
+
+  @override
+  String get phq9Item4 => 'Feeling tired or having little energy';
+
+  @override
+  String get phq9Item5 => 'Poor appetite or overeating';
+
+  @override
+  String get phq9Item6 =>
+      'Feeling bad about yourself — or that you are a failure or have let yourself or your family down';
+
+  @override
+  String get phq9Item7 =>
+      'Trouble concentrating on things, such as reading the newspaper or watching television';
+
+  @override
+  String get phq9Item8 =>
+      'Moving or speaking so slowly that other people could have noticed — or the opposite, being so fidgety or restless that you have been moving around a lot more than usual';
+
+  @override
+  String get phq9Item9 =>
+      'Thoughts that you would be better off dead or of hurting yourself in some way';
+
+  @override
+  String get gad7Item1 => 'Feeling nervous, anxious, or on edge';
+
+  @override
+  String get gad7Item2 => 'Not being able to stop or control worrying';
+
+  @override
+  String get gad7Item3 => 'Worrying too much about different things';
+
+  @override
+  String get gad7Item4 => 'Trouble relaxing';
+
+  @override
+  String get gad7Item5 => 'Being so restless that it is hard to sit still';
+
+  @override
+  String get gad7Item6 => 'Becoming easily annoyed or irritable';
+
+  @override
+  String get gad7Item7 => 'Feeling afraid, as if something awful might happen';
+
+  @override
+  String get pssTitle => 'PSS';
+
+  @override
+  String get pssPrompt => 'In the last month, how often have you…';
+
+  @override
+  String get pssNever => 'Never';
+
+  @override
+  String get pssAlmostNever => 'Almost never';
+
+  @override
+  String get pssSometimes => 'Sometimes';
+
+  @override
+  String get pssFairlyOften => 'Fairly often';
+
+  @override
+  String get pssVeryOften => 'Very often';
+
+  @override
+  String get pssItem1 =>
+      'Been upset because of something that happened unexpectedly';
+
+  @override
+  String get pssItem2 => 'Felt unable to control important things in your life';
+
+  @override
+  String get pssItem3 => 'Felt nervous and stressed';
+
+  @override
+  String get pssItem4 =>
+      'Felt confident about your ability to handle personal problems';
+
+  @override
+  String get pssItem5 => 'Felt that things were going your way';
+
+  @override
+  String get pssItem6 =>
+      'Found that you could not cope with all the things you had to do';
+
+  @override
+  String get pssItem7 => 'Been able to control irritations in your life';
+
+  @override
+  String get pssItem8 => 'Felt that you were on top of things';
+
+  @override
+  String get pssItem9 => 'Been angered by things outside of your control';
+
+  @override
+  String get pssItem10 =>
+      'Felt difficulties were piling up so high you could not overcome them';
+
+  @override
+  String get rsesTitle => 'RSES';
+
+  @override
+  String get rsesPrompt => 'How much do you agree with the following?';
+
+  @override
+  String get rsesStronglyDisagree => 'Strongly disagree';
+
+  @override
+  String get rsesDisagree => 'Disagree';
+
+  @override
+  String get rsesAgree => 'Agree';
+
+  @override
+  String get rsesStronglyAgree => 'Strongly agree';
+
+  @override
+  String get rsesItem1 =>
+      'I feel that I am a person of worth, at least on an equal plane with others';
+
+  @override
+  String get rsesItem2 => 'I feel that I have a number of good qualities';
+
+  @override
+  String get rsesItem3 =>
+      'All in all, I am inclined to feel that I am a failure';
+
+  @override
+  String get rsesItem4 => 'I am able to do things as well as most other people';
+
+  @override
+  String get rsesItem5 => 'I feel I do not have much to be proud of';
+
+  @override
+  String get rsesItem6 => 'I take a positive attitude toward myself';
+
+  @override
+  String get rsesItem7 => 'On the whole, I am satisfied with myself';
+
+  @override
+  String get rsesItem8 => 'I wish I could have more respect for myself';
+
+  @override
+  String get rsesItem9 => 'I certainly feel useless at times';
+
+  @override
+  String get rsesItem10 => 'At times I think I am no good at all';
 }

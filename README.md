@@ -6,11 +6,27 @@ Monorepo for a clinical kiosk system:
 |-----|------|---------|
 | **Admin dashboard** (web) | `apps/admin_web` | Clients, physicians, metric visibility, full participant data |
 | **Physician dashboard** (web) | `apps/physician_web` | Session test selection, filtered participant metrics |
-| **Android kiosk** | `apps/android_kiosk` | Physician login → participant ID → PHQ-9 / GAD-7 sequence |
+| **Android kiosk** | `apps/android_kiosk` | Physician login → participant ID → sequential MindCheck tests/games |
 
-Shared packages: `kiosk_core`, `kiosk_data`, `kiosk_tests`, `kiosk_test_runner`, `kiosk_l10n`, `kiosk_ui`.
+Shared packages: `kiosk_core`, `kiosk_data`, `kiosk_tests`, `kiosk_test_runner`, `kiosk_l10n`, `kiosk_ui`, `kiosk_mindcheck_ui`.
 
-Built-in tests: **PHQ-9**, **GAD-7** (active). **ASRM** (Altman Self-Rating Mania Scale) is stubbed (`isActive: false`).
+Reference UI/logic: `mindcheck-pwa/` (React PWA, not imported at runtime).
+
+### Built-in modules (Flutter ports)
+
+| Type | ID | Name |
+|------|-----|------|
+| Questionnaire | `phq9` | PHQ-9 |
+| Questionnaire | `gad7` | GAD-7 |
+| Questionnaire | `pss` | Perceived Stress Scale |
+| Questionnaire | `rses` | Rosenberg Self-Esteem Scale |
+| Game | `gonogo` | Focus Game (Go/No-Go) |
+| Game | `attention` | Spatial Span |
+| Game | `memory` | Digit Span |
+| Game | `counting` | Count Backward (serial 7s) |
+| Stub | `asrm` | ASRM (inactive) |
+
+Physicians enable/disable modules per session from the physician dashboard.
 
 ---
 

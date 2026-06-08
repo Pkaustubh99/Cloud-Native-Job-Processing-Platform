@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
+import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 import 'app.dart';
 import 'firebase_options.dart';
@@ -23,10 +24,7 @@ class KioskApp extends StatelessWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: KioskLocalizations.supportedLocales,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        useMaterial3: true,
-      ),
+      theme: MindCheckTheme.light(),
       home: const KioskRoot(),
     );
   }

@@ -1,34 +1,46 @@
 import 'package:flutter/material.dart';
+import 'package:kiosk_l10n/kiosk_l10n.dart';
 
-import 'likert_question_screen.dart';
+import 'question_screen.dart';
 
-/// Runs a 0–3 Likert questionnaire; returns standard metrics payload.
-Future<Map<String, dynamic>> runLikertQuestionnaire({
+Future<Map<String, dynamic>> runQuestionnaire({
   required BuildContext navigatorContext,
+  required Locale locale,
+  required KioskLocalizations l10n,
   required String title,
   required String prompt,
   required List<String> itemLabels,
+  required List<String> optionLabels,
+  int Function(List<int> rawValues)? scoreFromValues,
   String Function(int score)? severityBandForScore,
 }) async {
   final startedAt = DateTime.now();
   final items = <Map<String, dynamic>>[];
+  final rawValues = <int>[];
 
   for (var i = 0; i < itemLabels.length; i++) {
     final index = i + 1;
-    final result = await Navigator.of(navigatorContext).push<LikertAnswerResult>(
+    final result = await Navigator.of(navigatorContext).push<QuestionAnswer>(
       MaterialPageRoute(
-        builder: (_) => LikertQuestionScreen(
-          title: title,
-          prompt: prompt,
-          itemLabel: itemLabels[i],
-          questionIndex: index,
-          totalQuestions: itemLabels.length,
+        builder: (_) => Localizations.override(
+          context: navigatorContext,
+          locale: locale,
+          child: QuestionScreen(
+            title: title,
+            prompt: prompt,
+            itemLabel: itemLabels[i],
+            options: optionLabels,
+            questionIndex: index,
+            totalQuestions: itemLabels.length,
+            progress: index / itemLabels.length,
+          ),
         ),
       ),
     );
     if (result == null) {
       throw StateError('Questionnaire cancelled at item $index');
     }
+    rawValues.add(result.value);
     items.add({
       'index': index,
       'value': result.value,
@@ -36,11 +48,10 @@ Future<Map<String, dynamic>> runLikertQuestionnaire({
     });
   }
 
-  final totalScore = items.fold<int>(
-    0,
-    (sum, item) => sum + (item['value'] as int),
-  );
   final totalDurationMs = DateTime.now().difference(startedAt).inMilliseconds;
+  final totalScore = scoreFromValues != null
+      ? scoreFromValues(rawValues)
+      : rawValues.fold<int>(0, (a, b) => a + b);
 
   return {
     'items': items,
@@ -51,7 +62,10 @@ Future<Map<String, dynamic>> runLikertQuestionnaire({
   };
 }
 
-String phq9SeverityBand(int score) {
+int phq9SeverityBandScore(List<int> values) =>
+    values.fold(0, (a, b) => a + b);
+
+String phq9SeverityLabel(int score) {
   if (score <= 4) return 'minimal';
   if (score <= 9) return 'mild';
   if (score <= 14) return 'moderate';
@@ -59,9 +73,27 @@ String phq9SeverityBand(int score) {
   return 'severe';
 }
 
-String gad7SeverityBand(int score) {
+String gad7SeverityLabel(int score) {
   if (score <= 4) return 'minimal';
   if (score <= 9) return 'mild';
   if (score <= 14) return 'moderate';
   return 'severe';
+}
+
+int calculatePssScore(List<int> answers) {
+  const reversed = {3, 4, 6, 7};
+  var total = 0;
+  for (var i = 0; i < answers.length; i++) {
+    total += reversed.contains(i) ? 4 - answers[i] : answers[i];
+  }
+  return total;
+}
+
+int calculateRsesScore(List<int> answers) {
+  const negative = {2, 4, 7, 8, 9};
+  var total = 0;
+  for (var i = 0; i < answers.length; i++) {
+    total += negative.contains(i) ? 3 - answers[i] : answers[i];
+  }
+  return total;
 }

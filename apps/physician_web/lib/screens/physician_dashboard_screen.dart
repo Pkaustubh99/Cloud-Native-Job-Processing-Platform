@@ -21,10 +21,11 @@ class PhysicianDashboardScreen extends StatefulWidget {
 }
 
 class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
-  late String _testId;
   late List<String> _enabledTests;
   String? _participantId;
   String? _sessionId;
+  List<String> _sessionTestIds = [];
+  String? _testId;
   Map<String, dynamic>? _metrics;
   var _loadingMetrics = false;
   String? _metricsError;
@@ -35,9 +36,6 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
     _enabledTests = widget.physician.enabledTestIds
         .where(TestIds.isActive)
         .toList();
-    _testId = _enabledTests.isNotEmpty
-        ? _enabledTests.first
-        : TestIds.phq9;
   }
 
   @override
@@ -70,65 +68,28 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
         label: const Text('Add participant'),
       ),
       body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: 320,
+            width: 280,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: DropdownButtonFormField<String>(
-                    initialValue: _enabledTests.contains(_testId)
-                        ? _testId
-                        : _enabledTests.firstOrNull,
-                    decoration: const InputDecoration(
-                      labelText: 'Test',
-                      border: OutlineInputBorder(),
-                    ),
-                    items: _enabledTests
-                        .map(
-                          (id) => DropdownMenuItem(
-                            value: id,
-                            child: Text(TestIds.displayName(id)),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (v) {
-                      if (v == null) return;
-                      setState(() {
-                        _testId = v;
-                        _sessionId = null;
-                        _metrics = null;
-                        _metricsError = null;
-                      });
-                      final sessionId = _sessionId;
-                      if (sessionId != null) {
-                        _loadMetrics(sessions, sessionId);
-                      }
-                    },
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
                   child: Text(
-                    'Participants (all at your organization)',
+                    'Participants',
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
                 Expanded(
+                  flex: 2,
                   child: StreamBuilder<List<Participant>>(
                     stream: participants.watchByClient(clientId),
                     builder: (context, snap) {
                       if (snap.hasError) {
-                        return Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: Text(
-                              'Error loading participants:\n${snap.error}',
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
+                        return const Center(
+                          child: Text('Error loading participants'),
                         );
                       }
                       if (!snap.hasData) {
@@ -142,9 +103,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                           child: Padding(
                             padding: EdgeInsets.all(12),
                             child: Text(
-                              'No participants registered.\n'
-                              'Tap “Add participant” to register IDs '
-                              'before kiosk use.',
+                              'No participants yet.\nTap “Add participant”.',
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -155,23 +114,30 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                         itemBuilder: (context, i) {
                           final p = list[i];
                           return ListTile(
+                            dense: true,
                             selected: p.id == _participantId,
-                            title: Text(p.id),
-                            onTap: () => setState(() {
-                              _participantId = p.id;
-                              _sessionId = null;
-                              _metrics = null;
-                              _metricsError = null;
-                            }),
+                            title: Text(
+                              p.id,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            onTap: () => _selectParticipant(p.id),
                           );
                         },
                       );
                     },
                   ),
                 ),
-                if (_participantId != null)
+                if (_participantId != null) ...[
+                  const Divider(height: 1),
                   Padding(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+                    child: Text(
+                      'Sessions',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
                     child: StreamBuilder<List<KioskSession>>(
                       stream: sessions.watchSessionsForParticipant(
                         clientId: clientId,
@@ -180,70 +146,155 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                       ),
                       builder: (context, snap) {
                         if (!snap.hasData) {
-                          return const LinearProgressIndicator();
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
                         }
                         final sessionList = snap.data!;
                         if (sessionList.isEmpty) {
-                          return const Text(
-                            'No sessions for this participant yet.',
+                          return const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(12),
+                              child: Text(
+                                'No sessions yet',
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
                           );
                         }
-                        final selected = sessionList.any(
-                          (s) => s.id == _sessionId,
-                        )
-                            ? _sessionId
-                            : sessionList.first.id;
-                        if (_sessionId != selected) {
-                          WidgetsBinding.instance.addPostFrameCallback((_) {
-                            if (!mounted) return;
-                            setState(() => _sessionId = selected);
-                            _loadMetrics(sessions, selected!);
-                          });
-                        }
-                        return DropdownButtonFormField<String>(
-                          initialValue: selected,
-                          decoration: const InputDecoration(
-                            labelText: 'Session',
-                            border: OutlineInputBorder(),
-                          ),
-                          items: sessionList
-                              .map(
-                                (s) => DropdownMenuItem(
-                                  value: s.id,
-                                  child: Text(_sessionLabel(s)),
-                                ),
-                              )
-                              .toList(),
-                          onChanged: (value) {
-                            if (value == null) return;
-                            setState(() => _sessionId = value);
-                            _loadMetrics(sessions, value);
+
+                        _autoSelectSessionIfNeeded(sessionList, sessions);
+
+                        return ListView.builder(
+                          itemCount: sessionList.length,
+                          itemBuilder: (context, i) {
+                            final session = sessionList[i];
+                            return ListTile(
+                              dense: true,
+                              selected: session.id == _sessionId,
+                              title: Text('Session ${i + 1}'),
+                              onTap: () => _selectSession(session, sessions),
+                            );
                           },
                         );
                       },
                     ),
                   ),
+                ],
               ],
             ),
           ),
           const VerticalDivider(width: 1),
-          Expanded(child: _buildMetricsPane()),
+          Expanded(child: _buildMainPanel(sessions)),
         ],
       ),
     );
   }
 
-  Widget _buildMetricsPane() {
+  void _autoSelectSessionIfNeeded(
+    List<KioskSession> sessionList,
+    SessionRepository sessions,
+  ) {
+    if (sessionList.any((s) => s.id == _sessionId)) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || sessionList.isEmpty) return;
+      _selectSession(sessionList.first, sessions);
+    });
+  }
+
+  void _selectParticipant(String participantId) {
+    setState(() {
+      _participantId = participantId;
+      _sessionId = null;
+      _sessionTestIds = [];
+      _testId = null;
+      _metrics = null;
+      _metricsError = null;
+    });
+  }
+
+  void _selectSession(KioskSession session, SessionRepository sessions) {
+    final tests = session.testIds.where(TestIds.isActive).toList();
+    final testId = tests.contains(_testId)
+        ? _testId!
+        : (tests.isNotEmpty ? tests.first : null);
+
+    setState(() {
+      _sessionId = session.id;
+      _sessionTestIds = tests;
+      _testId = testId;
+      _metrics = null;
+      _metricsError = null;
+    });
+
+    if (testId != null) {
+      _loadMetrics(sessions, session.id, testId);
+    }
+  }
+
+  Widget _buildMainPanel(SessionRepository sessions) {
     if (_participantId == null) {
-      return const Center(
-        child: Text('Select a participant to view sessions'),
-      );
+      return const Center(child: Text('Select a participant'));
     }
     if (_sessionId == null) {
+      return const Center(child: Text('Select a session'));
+    }
+    if (_sessionTestIds.isEmpty) {
       return const Center(
-        child: Text('Select a session'),
+        child: Text('This session has no tests configured'),
       );
     }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: Text(
+            'Participant: $_participantId',
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: DropdownButtonFormField<String>(
+            key: ValueKey('$_sessionId-$_testId'),
+            initialValue: _sessionTestIds.contains(_testId)
+                ? _testId
+                : _sessionTestIds.first,
+            decoration: const InputDecoration(
+              labelText: 'Test',
+              border: OutlineInputBorder(),
+              isDense: true,
+            ),
+            isExpanded: true,
+            items: _sessionTestIds
+                .map(
+                  (id) => DropdownMenuItem(
+                    value: id,
+                    child: Text(
+                      TestIds.displayName(id),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                )
+                .toList(),
+            onChanged: (value) {
+              if (value == null || _sessionId == null) return;
+              setState(() => _testId = value);
+              _loadMetrics(sessions, _sessionId!, value);
+            },
+          ),
+        ),
+        const SizedBox(height: 8),
+        Expanded(child: _buildMetricsContent()),
+      ],
+    );
+  }
+
+  Widget _buildMetricsContent() {
     if (_loadingMetrics) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -256,25 +307,31 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
       );
     }
     if (_metrics == null) {
+      final testName = _testId == null
+          ? 'this test'
+          : TestIds.displayName(_testId!);
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Text(
-            'No ${TestIds.displayName(_testId)} results for $_participantId yet.\n'
-            'This session does not include that test yet.',
+            'No $testName results for this session yet.',
             textAlign: TextAlign.center,
           ),
         ),
       );
     }
     return MetricsPanel(
-      testId: _testId,
+      testId: _testId!,
       rawMetrics: _metrics!,
       metricVisibility: widget.physician.metricVisibility,
     );
   }
 
-  Future<void> _loadMetrics(SessionRepository sessions, String sessionId) async {
+  Future<void> _loadMetrics(
+    SessionRepository sessions,
+    String sessionId,
+    String testId,
+  ) async {
     setState(() {
       _metrics = null;
       _metricsError = null;
@@ -283,11 +340,12 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
     try {
       final m = await sessions.getMetricsForSessionTest(
         sessionId: sessionId,
-        testId: _testId,
+        testId: testId,
       );
       if (mounted) {
         setState(() {
           _sessionId = sessionId;
+          _testId = testId;
           _metrics = m;
           _loadingMetrics = false;
         });
@@ -302,15 +360,6 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
     }
   }
 
-  String _sessionLabel(KioskSession session) {
-    final startedAt = session.startedAt;
-    final tests = session.testIds.map(TestIds.displayName).join(', ');
-    if (startedAt == null) {
-      return '${session.id} • $tests';
-    }
-    return '${startedAt.toLocal()} • $tests';
-  }
-
   Future<void> _showTestSettings() async {
     final selected = List<String>.from(_enabledTests);
     await showDialog<void>(
@@ -318,29 +367,31 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           title: const Text('Tests for kiosk session'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final id in TestIds.activeForSessions)
-                CheckboxListTile(
-                  title: Text(TestIds.displayName(id)),
-                  value: selected.contains(id),
-                  onChanged: (v) {
-                    setDialogState(() {
-                      if (v == true) {
-                        selected.add(id);
-                      } else {
-                        selected.remove(id);
-                      }
-                    });
-                  },
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final id in TestIds.activeForSessions)
+                  CheckboxListTile(
+                    title: Text(TestIds.displayName(id)),
+                    value: selected.contains(id),
+                    onChanged: (v) {
+                      setDialogState(() {
+                        if (v == true) {
+                          selected.add(id);
+                        } else {
+                          selected.remove(id);
+                        }
+                      });
+                    },
+                  ),
+                const ListTile(
+                  title: Text('ASRM'),
+                  subtitle: Text('Inactive — coming later'),
+                  enabled: false,
                 ),
-              const ListTile(
-                title: Text('ASRM'),
-                subtitle: Text('Inactive — coming later'),
-                enabled: false,
-              ),
-            ],
+              ],
+            ),
           ),
           actions: [
             TextButton(
@@ -362,8 +413,4 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
       ),
     );
   }
-}
-
-extension _FirstOrNull<E> on List<E> {
-  E? get firstOrNull => isEmpty ? null : first;
 }

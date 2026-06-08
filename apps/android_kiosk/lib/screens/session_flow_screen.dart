@@ -32,10 +32,29 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
       .where(TestIds.isActive)
       .toList();
 
+  KioskLocalizations get _l10n {
+    if (_step == _Step.locale) {
+      return lookupKioskLocalizations(const Locale('en'));
+    }
+    return lookupKioskLocalizations(_locale);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final l10n = KioskLocalizations.of(context)!;
+    final scaffold = _buildScaffold(_l10n);
 
+    if (_step == _Step.locale) {
+      return scaffold;
+    }
+
+    return Localizations.override(
+      context: context,
+      locale: _locale,
+      child: scaffold,
+    );
+  }
+
+  Widget _buildScaffold(KioskLocalizations l10n) {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.appTitle),
@@ -55,11 +74,11 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
               child: switch (_step) {
                 _Step.locale => _buildLocaleStep(l10n),
                 _Step.participantId => _buildParticipantStep(l10n),
-                _Step.running => const Column(
+                _Step.running => Column(
                     children: [
-                      CircularProgressIndicator(),
-                      SizedBox(height: 16),
-                      Text('Running tests…'),
+                      const CircularProgressIndicator(),
+                      const SizedBox(height: 16),
+                      Text(l10n.runningTests),
                     ],
                   ),
                 _Step.done => Column(

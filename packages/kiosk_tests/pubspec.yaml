@@ -1,5 +1,5 @@
 name: kiosk_tests
-description: Built-in kiosk tests (PHQ-9, GAD-7, ASRM stub).
+description: MindCheck tests and cognitive games for Kiosk Android.
 version: 0.1.0
 publish_to: none
 
@@ -13,6 +13,8 @@ dependencies:
     path: ../kiosk_core
   kiosk_l10n:
     path: ../kiosk_l10n
+  kiosk_mindcheck_ui:
+    path: ../kiosk_mindcheck_ui
 
 dev_dependencies:
   flutter_test:
