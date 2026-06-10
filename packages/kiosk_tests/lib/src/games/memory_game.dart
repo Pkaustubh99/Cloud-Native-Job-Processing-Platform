@@ -178,6 +178,8 @@ class _MemoryGameState extends State<MemoryGame> {
   }
 
   Widget _numberPad() {
+    final isFull = _userInput.length == _sequence.length;
+
     return Column(
       children: [
         Wrap(
@@ -192,7 +194,7 @@ class _MemoryGameState extends State<MemoryGame> {
                 color: MindCheckColors.surface,
                 borderRadius: BorderRadius.circular(14),
                 child: InkWell(
-                  onTap: _userInput.length < _sequence.length
+                  onTap: !isFull
                       ? () => setState(() => _userInput = [..._userInput, d])
                       : null,
                   borderRadius: BorderRadius.circular(14),
@@ -205,19 +207,37 @@ class _MemoryGameState extends State<MemoryGame> {
           }),
         ),
         const SizedBox(height: 12),
-        if (_userInput.isNotEmpty && _userInput.length < _sequence.length)
-          TextButton.icon(
-            onPressed: () =>
-                setState(() => _userInput = _userInput.sublist(0, _userInput.length - 1)),
-            icon: const Icon(Icons.backspace_outlined),
-            label: const Text('Delete Last'),
+        if (_userInput.isNotEmpty) ...[
+          Row(
+            children: [
+              Expanded(
+                child: TextButton(
+                  onPressed: () => setState(() => _userInput = []),
+                  child: const Text('Clear'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextButton.icon(
+                  onPressed: () => setState(
+                    () => _userInput =
+                        _userInput.sublist(0, _userInput.length - 1),
+                  ),
+                  icon: const Icon(Icons.backspace_outlined, size: 18),
+                  label: Text(isFull ? 'Edit' : 'Delete Last'),
+                ),
+              ),
+            ],
           ),
-        if (_userInput.length == _sequence.length)
-          MindCheckPrimaryButton(
-            label: 'Submit Answer',
-            icon: Icons.check,
-            onPressed: _submit,
-          ),
+          if (isFull) ...[
+            const SizedBox(height: 8),
+            MindCheckPrimaryButton(
+              label: 'Submit Answer',
+              icon: Icons.check,
+              onPressed: _submit,
+            ),
+          ],
+        ],
       ],
     );
   }
@@ -243,30 +263,42 @@ class _MemoryGameState extends State<MemoryGame> {
   }
 
   void _startTrial() {
-    _sequence = _generateSequence(_digitCount);
-    _userInput = [];
-    _digitIndex = -1;
-    _phase = _MemPhase.showing;
-    _feedback = null;
-    Future.delayed(const Duration(milliseconds: 500), _showNextDigit);
+    setState(() {
+      _sequence = _generateSequence(_digitCount);
+      _userInput = [];
+      _digitIndex = -1;
+      _phase = _MemPhase.showing;
+      _feedback = null;
+    });
+    Future.delayed(
+      const Duration(milliseconds: 500),
+      () => _showDigitAt(0),
+    );
   }
 
-  void _showNextDigit() {
-    if (!mounted) return;
-    if (_digitIndex + 1 >= _sequence.length) {
-      Future.delayed(const Duration(milliseconds: 1000), () {
-        if (!mounted) return;
-        setState(() {
-          _phase = _MemPhase.input;
-          _recallStart = DateTime.now();
-        });
-      });
-      return;
-    }
-    setState(() => _digitIndex++);
+  /// Shows each digit in sequence, matching MindCheck PWA timing.
+  void _showDigitAt(int index) {
+    if (!mounted || _phase != _MemPhase.showing) return;
+
+    setState(() => _digitIndex = index);
+
     Future.delayed(
       Duration(milliseconds: _digitDisplayMs + _digitGapMs),
-      _showNextDigit,
+      () {
+        if (!mounted || _phase != _MemPhase.showing) return;
+
+        if (index + 1 >= _sequence.length) {
+          Future.delayed(const Duration(milliseconds: 1000), () {
+            if (!mounted) return;
+            setState(() {
+              _phase = _MemPhase.input;
+              _recallStart = DateTime.now();
+            });
+          });
+        } else {
+          _showDigitAt(index + 1);
+        }
+      },
     );
   }
 
@@ -292,13 +324,15 @@ class _MemoryGameState extends State<MemoryGame> {
         if (_digitCount >= 9) {
           _finish();
         } else {
-          _digitCount++;
-          _trialInLength = 1;
+          setState(() {
+            _digitCount++;
+            _trialInLength = 1;
+          });
           _startTrial();
         }
       } else {
         if (_trialInLength == 1) {
-          _trialInLength = 2;
+          setState(() => _trialInLength = 2);
           _startTrial();
         } else {
           _finish();
