@@ -4,6 +4,7 @@ import 'package:kiosk_data/kiosk_data.dart';
 import 'package:kiosk_l10n/gen_l10n/kiosk_localizations.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_test_runner/kiosk_test_runner.dart';
+import 'package:kiosk_tests/kiosk_tests.dart';
 
 enum _Step { locale, participantId, running, done }
 
@@ -27,10 +28,21 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
   final _participantController = TextEditingController();
   var _busy = false;
   String? _error;
+  late Physician _physician;
 
-  List<String> get _activeTestIds => widget.physician.enabledTestIds
-      .where(TestIds.isActive)
-      .toList();
+  @override
+  void initState() {
+    super.initState();
+    _physician = widget.physician;
+  }
+
+  @override
+  void didUpdateWidget(SessionFlowScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_step != _Step.running) {
+      _physician = widget.physician;
+    }
+  }
 
   KioskLocalizations get _l10n {
     if (_step == _Step.locale) {
@@ -190,32 +202,47 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
     final participantId = _participantController.text.trim();
     if (participantId.isEmpty) return;
 
-    if (_activeTestIds.isEmpty) {
-      setState(() => _error = 'No tests enabled for this physician.');
-      return;
-    }
-
     setState(() {
       _busy = true;
       _error = null;
-      _step = _Step.running;
     });
 
-    final participants = ParticipantRepository();
-    final sessions = SessionRepository();
-    final runner = SequentialTestRunner();
-
     try {
+      final physicians = PhysicianRepository();
+      final refreshed = await physicians.getByIdFromServer(_physician.id);
+      if (!mounted) return;
+      if (refreshed != null) {
+        setState(() => _physician = refreshed);
+      }
+
+      final runnableTestIds =
+          TestRegistry.resolveRunnableIds(_physician.enabledTestIds);
+      if (runnableTestIds.isEmpty) {
+        setState(() {
+          _error =
+              'No tests enabled for this physician '
+              '(configured: ${_physician.enabledTestIds.join(', ')}). '
+              'Enable tests in the physician dashboard, then try again.';
+        });
+        return;
+      }
+
+      setState(() => _step = _Step.running);
+
+      final participants = ParticipantRepository();
+      final sessions = SessionRepository();
+      final runner = SequentialTestRunner();
+
       await participants.requireRegisteredParticipant(
         participantId: participantId,
-        clientId: widget.physician.clientId,
+        clientId: _physician.clientId,
       );
 
       final sessionId = await sessions.startSession(
         participantId: participantId,
-        physicianId: widget.physician.id,
-        clientId: widget.physician.clientId,
-        testIds: _activeTestIds,
+        physicianId: _physician.id,
+        clientId: _physician.clientId,
+        testIds: runnableTestIds,
         locale: _locale.languageCode,
       );
 
@@ -225,13 +252,13 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
         context: context,
         locale: _locale,
         l10n: lookupKioskLocalizations(_locale),
-        enabledTestIds: _activeTestIds,
+        enabledTestIds: runnableTestIds,
         onTestCompleted: (result) => sessions.saveTestResult(
           sessionId: sessionId,
           testId: result.testId,
           participantId: participantId,
-          physicianId: widget.physician.id,
-          clientId: widget.physician.clientId,
+          physicianId: _physician.id,
+          clientId: _physician.clientId,
           metrics: result.metrics,
         ),
       );

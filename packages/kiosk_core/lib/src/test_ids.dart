@@ -35,6 +35,66 @@ abstract final class TestIds {
 
   static bool isGame(String id) => games.contains(id);
 
+  /// Maps Firestore / manual entry values to a canonical test id.
+  static String? canonicalId(String raw) {
+    final normalized = raw.trim().toLowerCase();
+    if (normalized.isEmpty) return null;
+
+    for (final id in all) {
+      if (normalized == id) return id;
+    }
+
+    const aliases = <String, String>{
+      'phq-9': phq9,
+      'phq_9': phq9,
+      'gad-7': gad7,
+      'gad_7': gad7,
+      'go-no-go': goNoGo,
+      'go_nogo': goNoGo,
+      'go-no go': goNoGo,
+      'spatial span': attention,
+      'spatialspan': attention,
+      'digit span': memory,
+      'digitspan': memory,
+      'counting game': counting,
+    };
+    return aliases[normalized];
+  }
+
+  /// Parses physician `enabledTestIds` from Firestore (array, CSV string, etc.).
+  static List<String> parseEnabledTestIds(dynamic raw) {
+    final parsed = <String>[];
+
+    void addRaw(String value) {
+      final id = canonicalId(value);
+      if (id != null && !parsed.contains(id)) {
+        parsed.add(id);
+      }
+    }
+
+    if (raw == null) {
+      return List<String>.from(activeForSessions);
+    }
+    if (raw is String) {
+      for (final part in raw.split(',')) {
+        addRaw(part);
+      }
+    } else if (raw is List) {
+      for (final item in raw) {
+        addRaw(item.toString());
+      }
+    } else if (raw is Map) {
+      for (final value in raw.values) {
+        addRaw(value.toString());
+      }
+    }
+
+    if (parsed.isEmpty) {
+      return List<String>.from(activeForSessions);
+    }
+    return parsed;
+  }
+
   /// Human-readable name for dashboards.
   static String displayName(String id) {
     switch (id) {

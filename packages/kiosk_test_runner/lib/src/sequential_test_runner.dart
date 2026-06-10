@@ -15,10 +15,14 @@ class SequentialTestRunner {
     KioskLocalizations? l10n,
   }) async {
     final labels = l10n ?? lookupKioskLocalizations(locale);
-    final tests = TestRegistry.resolveOrdered(enabledTestIds);
+    final runnableIds = TestRegistry.resolveRunnableIds(enabledTestIds);
+    final tests = TestRegistry.resolveOrdered(runnableIds);
 
     if (tests.isEmpty) {
-      throw StateError('No active tests configured for this session.');
+      throw StateError(
+        'No runnable tests for this session '
+        '(configured: ${enabledTestIds.join(', ')}).',
+      );
     }
 
     final testContext = TestContext(

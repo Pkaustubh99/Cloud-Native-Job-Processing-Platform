@@ -32,8 +32,8 @@ class Physician {
       email: data['email'] as String? ?? '',
       displayName: data['displayName'] as String? ?? '',
       authUid: data['authUid'] as String? ?? '',
-      enabledTestIds: List<String>.from(
-        data['enabledTestIds'] as List? ?? TestIds.activeForSessions,
+      enabledTestIds: TestIds.parseEnabledTestIds(
+        data['enabledTestIds'] ?? data['enabledTests'],
       ),
       metricVisibility: Map<String, bool>.from(
         (data['metricVisibility'] as Map?)?.map(

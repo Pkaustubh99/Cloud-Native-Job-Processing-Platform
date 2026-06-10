@@ -14,6 +14,26 @@ void main() {
     );
   });
 
+  test('TestIds.parseEnabledTestIds falls back when list is empty', () {
+    expect(TestIds.parseEnabledTestIds([]), contains(TestIds.phq9));
+    expect(TestIds.parseEnabledTestIds(null), contains(TestIds.phq9));
+  });
+
+  test('TestIds.parseEnabledTestIds normalizes aliases and whitespace', () {
+    expect(
+      TestIds.parseEnabledTestIds([' PHQ-9 ', 'gad7']),
+      orderedEquals([TestIds.phq9, TestIds.gad7]),
+    );
+  });
+
+  test('Physician.fromMap reads enabledTests alias field', () {
+    final physician = Physician.fromMap('p1', {
+      'clientId': 'c1',
+      'enabledTests': ['phq9', 'gad7'],
+    });
+    expect(physician.enabledTestIds, orderedEquals([TestIds.phq9, TestIds.gad7]));
+  });
+
   test('MetricRegistry displayLabel formats keys', () {
     expect(
       MetricRegistry.displayLabel('phq9_item_3_responseTimeMs'),

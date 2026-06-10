@@ -18,4 +18,18 @@ void main() {
     expect(TestRegistry.get(TestIds.pss)?.isActive, isTrue);
     expect(TestRegistry.get(TestIds.rses)?.isActive, isTrue);
   });
+
+  test('resolveRunnableIds falls back to defaults when configured ids are unknown', () {
+    expect(
+      TestRegistry.resolveRunnableIds(['PHQ-9', 'not-a-real-test']),
+      contains(TestIds.phq9),
+    );
+  });
+
+  test('resolveRunnableIds preserves physician order', () {
+    expect(
+      TestRegistry.resolveRunnableIds([TestIds.gad7, TestIds.phq9]),
+      orderedEquals([TestIds.gad7, TestIds.phq9]),
+    );
+  });
 }

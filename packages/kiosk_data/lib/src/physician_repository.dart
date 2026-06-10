@@ -34,6 +34,16 @@ class PhysicianRepository {
     return Physician.fromMap(doc.id, doc.data()!);
   }
 
+  /// Bypasses local Firestore cache — used before starting a kiosk session.
+  Future<Physician?> getByIdFromServer(String physicianId) async {
+    final doc = await _db
+        .collection(FirestoreCollections.physicians)
+        .doc(physicianId)
+        .get(const GetOptions(source: Source.server));
+    if (!doc.exists) return null;
+    return Physician.fromMap(doc.id, doc.data()!);
+  }
+
   /// Loads physician via `users/{uid}.physicianId` (works with security rules).
   Future<Physician?> getByAuthUid(String uid) async {
     final userDoc =
@@ -47,6 +57,38 @@ class PhysicianRepository {
     if (physicianId == null || physicianId.isEmpty) return null;
 
     return getById(physicianId);
+  }
+
+  /// Live physician profile (enabled tests, visibility) for kiosk / dashboards.
+  Stream<Physician?> watchByAuthUid(String uid) async* {
+    final userDoc =
+        await _db.collection(FirestoreCollections.users).doc(uid).get();
+    if (!userDoc.exists) {
+      yield null;
+      return;
+    }
+
+    final userData = userDoc.data()!;
+    if (userData['role'] != 'physician') {
+      yield null;
+      return;
+    }
+
+    final physicianId = userData['physicianId'] as String?;
+    if (physicianId == null || physicianId.isEmpty) {
+      yield null;
+      return;
+    }
+
+    yield* _db
+        .collection(FirestoreCollections.physicians)
+        .doc(physicianId)
+        .snapshots()
+        .map(
+          (snap) => snap.exists
+              ? Physician.fromMap(snap.id, snap.data()!)
+              : null,
+        );
   }
 
   Future<void> updateEnabledTests({

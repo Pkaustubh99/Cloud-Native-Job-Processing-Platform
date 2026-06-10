@@ -33,6 +33,17 @@ abstract final class TestRegistry {
     ];
   }
 
+  /// IDs the kiosk can actually run, preserving physician order.
+  static List<String> resolveRunnableIds(List<String> configuredIds) {
+    final runnable = resolveOrdered(configuredIds);
+    if (runnable.isNotEmpty) {
+      return runnable.map((test) => test.id).toList();
+    }
+    return resolveOrdered(TestIds.activeForSessions)
+        .map((test) => test.id)
+        .toList();
+  }
+
   static List<KioskTest> allActive() {
     return [
       for (final id in TestIds.activeForSessions)
