@@ -9,10 +9,11 @@ class ParticipantRepository {
 
   final FirebaseFirestore _db;
 
-  /// Register a participant for a client (admin or physician dashboard only).
+  /// Register a participant for a client (manual dashboard flow).
   Future<void> createParticipant({
     required String participantId,
     required String clientId,
+    String displayName = '',
   }) async {
     final ref = _db.collection(FirestoreCollections.participants).doc(participantId);
     final existing = await ref.get();
@@ -27,27 +28,63 @@ class ParticipantRepository {
     }
     await ref.set({
       'clientId': clientId,
+      'displayName': displayName.trim(),
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
 
-  /// Kiosk: participant must exist and belong to the physician's client.
-  Future<void> requireRegisteredParticipant({
+  /// Kiosk: create participant on first use, or validate existing client.
+  Future<Participant> ensureParticipant({
     required String participantId,
     required String clientId,
   }) async {
     final ref = _db.collection(FirestoreCollections.participants).doc(participantId);
     final existing = await ref.get();
     if (!existing.exists) {
-      throw StateError(
-        'Participant ID is not registered. '
-        'Add this ID from the physician or admin dashboard first.',
-      );
+      await ref.set({
+        'clientId': clientId,
+        'displayName': '',
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      return Participant(id: participantId, clientId: clientId);
     }
+
     final data = existing.data()!;
     if (data['clientId'] != clientId) {
       throw StateError('Participant ID is not valid for this organization.');
     }
+    return Participant.fromMap(participantId, data);
+  }
+
+  Future<void> updateDisplayName({
+    required String participantId,
+    required String clientId,
+    required String displayName,
+  }) async {
+    final ref = _db.collection(FirestoreCollections.participants).doc(participantId);
+    final existing = await ref.get();
+    if (!existing.exists) {
+      throw StateError('Participant not found.');
+    }
+    if (existing.data()?['clientId'] != clientId) {
+      throw StateError('Participant is not in your organization.');
+    }
+    await ref.update({'displayName': displayName.trim()});
+  }
+
+  Future<void> deleteParticipant({
+    required String participantId,
+    required String clientId,
+  }) async {
+    final ref = _db.collection(FirestoreCollections.participants).doc(participantId);
+    final existing = await ref.get();
+    if (!existing.exists) {
+      throw StateError('Participant not found.');
+    }
+    if (existing.data()?['clientId'] != clientId) {
+      throw StateError('Participant is not in your organization.');
+    }
+    await ref.delete();
   }
 
   Stream<List<Participant>> watchByClient(String clientId) {
@@ -59,7 +96,7 @@ class ParticipantRepository {
           (snap) => snap.docs
               .map((d) => Participant.fromMap(d.id, d.data()))
               .toList()
-            ..sort((a, b) => a.id.compareTo(b.id)),
+            ..sort(_compareParticipants),
         );
   }
 
@@ -68,7 +105,13 @@ class ParticipantRepository {
       (snap) => snap.docs
           .map((d) => Participant.fromMap(d.id, d.data()))
           .toList()
-        ..sort((a, b) => a.id.compareTo(b.id)),
+        ..sort(_compareParticipants),
     );
+  }
+
+  static int _compareParticipants(Participant a, Participant b) {
+    final byLabel = a.label.toLowerCase().compareTo(b.label.toLowerCase());
+    if (byLabel != 0) return byLabel;
+    return a.id.compareTo(b.id);
   }
 }

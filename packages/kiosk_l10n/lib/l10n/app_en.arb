@@ -78,5 +78,74 @@
   "rsesItem7": "On the whole, I am satisfied with myself",
   "rsesItem8": "I wish I could have more respect for myself",
   "rsesItem9": "I certainly feel useless at times",
-  "rsesItem10": "At times I think I am no good at all"
+  "rsesItem10": "At times I think I am no good at all",
+  "gameStartChallenge": "Start Challenge",
+  "gameTrial": "Trial {current}",
+  "@gameTrial": {
+    "placeholders": {
+      "current": {"type": "int"}
+    }
+  },
+  "gameProgressFraction": "{current} / {total}",
+  "@gameProgressFraction": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "gameClear": "Clear",
+  "gameDeleteLast": "Delete Last",
+  "gameEdit": "Edit",
+  "gameSubmitAnswer": "Submit Answer",
+  "goNoGoBadge": "Response Control",
+  "goNoGoTitle": "Go / No-Go",
+  "goNoGoInstructions": "When you see a yellow circle, tap as fast as you can!\n\nWhen you see a black square, do not tap!",
+  "goNoGoTapDemo": "TAP!",
+  "goNoGoWaitDemo": "WAIT!",
+  "goNoGoGameTitle": "Focus Game",
+  "goNoGoHint": "Tap for yellow circle · Do not tap for black square",
+  "memoryBadge": "Digit Span",
+  "memoryTitle": "Number Memory",
+  "memoryInstructions": "Watch the numbers appear one by one. Then enter them back in the same order!",
+  "memorySubtitle": "The sequence gets longer as you succeed.",
+  "memoryGameTitle": "Digit Span Game",
+  "memoryWatchDigits": "{count} digits — watch carefully!",
+  "@memoryWatchDigits": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "memoryEnterNumbers": "Enter the numbers ({entered}/{total})",
+  "@memoryEnterNumbers": {
+    "placeholders": {
+      "entered": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "memoryPerfectRecall": "Perfect recall!",
+  "memoryNotQuiteRight": "Not quite right",
+  "attentionBadge": "Spatial Span",
+  "attentionTitle": "Memory Grid",
+  "attentionInstructions": "Watch the orange squares flash in sequence, then tap them back in the same order!",
+  "attentionSubtitle": "Test your spatial working memory and attention.",
+  "attentionGameTitle": "Spatial Span Game",
+  "attentionWatchSequence": "Watch carefully! Remember the sequence…",
+  "attentionYourTurn": "Your turn! Tap squares in order ({entered}/{total})",
+  "@attentionYourTurn": {
+    "placeholders": {
+      "entered": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "attentionPerfect": "Perfect! Sequence length: {length}",
+  "@attentionPerfect": {
+    "placeholders": {
+      "length": {"type": "int"}
+    }
+  },
+  "attentionNotQuite": "Not quite! Next trial…",
+  "countingBadge": "Focus & Calculation",
+  "countingTitle": "Count Backward",
+  "countingInstructions": "You'll start from a number and subtract 7 each time.\n\nTake your time. There is no rush.",
+  "countingSubtractFrom": "Subtract 7 from"
 }

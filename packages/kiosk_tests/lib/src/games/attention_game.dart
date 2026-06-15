@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 const _gridSize = 4;
@@ -37,15 +38,16 @@ class _AttentionGameState extends State<AttentionGame> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = KioskLocalizations.of(context)!;
+
     if (!_started) {
       return GameInstructionScreen(
-        badgeLabel: 'Spatial Span',
+        badgeLabel: l10n.attentionBadge,
         badgeIcon: Icons.grid_on,
-        title: 'Memory Grid',
-        instructions:
-            'Watch the orange squares flash in sequence, then tap them back '
-            'in the same order!',
-        subtitle: 'Test your spatial working memory and attention.',
+        title: l10n.attentionTitle,
+        instructions: l10n.attentionInstructions,
+        subtitle: l10n.attentionSubtitle,
+        startButtonLabel: l10n.gameStartChallenge,
         demo: _demoGrid(),
         onStart: () {
           setState(() => _started = true);
@@ -55,14 +57,14 @@ class _AttentionGameState extends State<AttentionGame> {
     }
 
     return MindCheckScaffold(
-      title: 'Spatial Span Game',
+      title: l10n.attentionGameTitle,
       progress: min((_trial + 1) * 0.08, 0.95),
-      trailing: Text('Trial ${_trial + 1}'),
+      trailing: Text(l10n.gameTrial(_trial + 1)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            _statusCard(),
+            _statusCard(l10n),
             const SizedBox(height: 16),
             Expanded(child: _grid()),
             if (_phase == _Phase.input)
@@ -89,7 +91,7 @@ class _AttentionGameState extends State<AttentionGame> {
     );
   }
 
-  Widget _statusCard() {
+  Widget _statusCard(KioskLocalizations l10n) {
     final isFeedback = _phase == _Phase.feedback;
     Color bg = MindCheckColors.surface;
     if (isFeedback) {
@@ -108,12 +110,14 @@ class _AttentionGameState extends State<AttentionGame> {
       child: Center(
         child: Text(
           switch (_phase) {
-            _Phase.showing => 'Watch carefully! Remember the sequence…',
-            _Phase.input =>
-              'Your turn! Tap squares in order (${_userSequence.length}/${_sequence.length})',
+            _Phase.showing => l10n.attentionWatchSequence,
+            _Phase.input => l10n.attentionYourTurn(
+                _userSequence.length,
+                _sequence.length,
+              ),
             _Phase.feedback => _feedback == 'correct'
-                ? 'Perfect! Sequence length: ${_sequence.length}'
-                : 'Not quite! Next trial…',
+                ? l10n.attentionPerfect(_sequence.length)
+                : l10n.attentionNotQuite,
           },
           textAlign: TextAlign.center,
         ),

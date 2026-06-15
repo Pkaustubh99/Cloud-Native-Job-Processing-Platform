@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 const _totalSteps = 5;
@@ -38,14 +39,15 @@ class _CountingGameState extends State<CountingGame> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = KioskLocalizations.of(context)!;
+
     if (!_started) {
       return GameInstructionScreen(
-        badgeLabel: 'Focus & Calculation',
+        badgeLabel: l10n.countingBadge,
         badgeIcon: Icons.calculate,
-        title: 'Count Backward',
-        instructions:
-            "You'll start from a number and subtract 7 each time.\n\n"
-            'Take your time. There is no rush.',
+        title: l10n.countingTitle,
+        instructions: l10n.countingInstructions,
+        startButtonLabel: l10n.gameStartChallenge,
         demo: MindCheckCard(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -69,15 +71,15 @@ class _CountingGameState extends State<CountingGame> {
     }
 
     return MindCheckScaffold(
-      title: 'Count Backward',
+      title: l10n.countingTitle,
       progress: (_step + 1) / _totalSteps,
-      trailing: Text('${_step + 1} / $_totalSteps'),
+      trailing: Text(l10n.gameProgressFraction(_step + 1, _totalSteps)),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
             Text(
-              'Subtract 7 from',
+              l10n.countingSubtractFrom,
               style: TextStyle(
                 color: MindCheckColors.textPrimary.withValues(alpha: 0.6),
               ),
@@ -106,14 +108,14 @@ class _CountingGameState extends State<CountingGame> {
               ),
             ),
             const SizedBox(height: 16),
-            if (!_showingFeedback) Expanded(child: _pad()),
+            if (!_showingFeedback) Expanded(child: _pad(l10n)),
           ],
         ),
       ),
     );
   }
 
-  Widget _pad() {
+  Widget _pad(KioskLocalizations l10n) {
     Widget key(String label, VoidCallback onTap) {
       return Material(
         color: MindCheckColors.surface,
@@ -145,7 +147,7 @@ class _CountingGameState extends State<CountingGame> {
         ),
         Row(
           children: [
-            Expanded(child: SizedBox(height: 52, child: key('Clear', () => setState(() => _input = '')))),
+            Expanded(child: SizedBox(height: 52, child: key(l10n.gameClear, () => setState(() => _input = '')))),
             const SizedBox(width: 10),
             Expanded(child: SizedBox(height: 52, child: key('0', () => setState(() { if (_input.length < 3) _input += '0'; })))),
             const SizedBox(width: 10),
@@ -154,7 +156,7 @@ class _CountingGameState extends State<CountingGame> {
         ),
         const SizedBox(height: 12),
         MindCheckPrimaryButton(
-          label: 'Submit Answer',
+          label: l10n.gameSubmitAnswer,
           onPressed: _input.isEmpty ? null : _submit,
         ),
       ],

@@ -32,6 +32,24 @@ service cloud.firestore {
         || (isPhysicianUser() && userData().clientId == clientId);
     }
 
+    /// Client for a physician via users/{uid}.physicianId → physicians/{id}.clientId.
+    function physicianMatchesClient(clientId) {
+      return isPhysicianUser()
+        && userData().physicianId != null
+        && exists(
+          /databases/$(database)/documents/physicians/$(userData().physicianId)
+        )
+        && get(
+          /databases/$(database)/documents/physicians/$(userData().physicianId)
+        ).data.clientId == clientId;
+    }
+
+    function canManageParticipantsForClient(clientId) {
+      return isAdmin()
+        || (isPhysicianUser() && userData().clientId == clientId)
+        || physicianMatchesClient(clientId);
+    }
+
     function ownsPhysician(physicianId) {
       return isSignedIn()
         && exists(/databases/$(database)/documents/physicians/$(physicianId))
@@ -70,14 +88,11 @@ service cloud.firestore {
     }
 
     match /participants/{participantId} {
-      // MVP: allow any signed-in app user to validate a participant ID.
-      // This avoids kiosk validation failures if users/{uid}.clientId is missing.
       allow read: if isSignedIn();
-      // MVP: allow signed-in users to register participant IDs from dashboards.
-      // Tighten to role/client checks once all users/{uid} docs are guaranteed.
       allow create: if isSignedIn();
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+      allow update: if canManageParticipantsForClient(resource.data.clientId)
+        && request.resource.data.clientId == resource.data.clientId;
+      allow delete: if canManageParticipantsForClient(resource.data.clientId);
     }
 
     match /sessions/{sessionId} {

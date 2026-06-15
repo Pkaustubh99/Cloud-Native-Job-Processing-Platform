@@ -535,6 +535,222 @@ abstract class KioskLocalizations {
   /// In en, this message translates to:
   /// **'At times I think I am no good at all'**
   String get rsesItem10;
+
+  /// No description provided for @gameStartChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Challenge'**
+  String get gameStartChallenge;
+
+  /// No description provided for @gameTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial {current}'**
+  String gameTrial(int current);
+
+  /// No description provided for @gameProgressFraction.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String gameProgressFraction(int current, int total);
+
+  /// No description provided for @gameClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get gameClear;
+
+  /// No description provided for @gameDeleteLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Last'**
+  String get gameDeleteLast;
+
+  /// No description provided for @gameEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get gameEdit;
+
+  /// No description provided for @gameSubmitAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Answer'**
+  String get gameSubmitAnswer;
+
+  /// No description provided for @goNoGoBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Response Control'**
+  String get goNoGoBadge;
+
+  /// No description provided for @goNoGoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go / No-Go'**
+  String get goNoGoTitle;
+
+  /// No description provided for @goNoGoInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'When you see a yellow circle, tap as fast as you can!\n\nWhen you see a black square, do not tap!'**
+  String get goNoGoInstructions;
+
+  /// No description provided for @goNoGoTapDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'TAP!'**
+  String get goNoGoTapDemo;
+
+  /// No description provided for @goNoGoWaitDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'WAIT!'**
+  String get goNoGoWaitDemo;
+
+  /// No description provided for @goNoGoGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus Game'**
+  String get goNoGoGameTitle;
+
+  /// No description provided for @goNoGoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap for yellow circle · Do not tap for black square'**
+  String get goNoGoHint;
+
+  /// No description provided for @memoryBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit Span'**
+  String get memoryBadge;
+
+  /// No description provided for @memoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Memory'**
+  String get memoryTitle;
+
+  /// No description provided for @memoryInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the numbers appear one by one. Then enter them back in the same order!'**
+  String get memoryInstructions;
+
+  /// No description provided for @memorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The sequence gets longer as you succeed.'**
+  String get memorySubtitle;
+
+  /// No description provided for @memoryGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit Span Game'**
+  String get memoryGameTitle;
+
+  /// No description provided for @memoryWatchDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} digits — watch carefully!'**
+  String memoryWatchDigits(int count);
+
+  /// No description provided for @memoryEnterNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the numbers ({entered}/{total})'**
+  String memoryEnterNumbers(int entered, int total);
+
+  /// No description provided for @memoryPerfectRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect recall!'**
+  String get memoryPerfectRecall;
+
+  /// No description provided for @memoryNotQuiteRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite right'**
+  String get memoryNotQuiteRight;
+
+  /// No description provided for @attentionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Spatial Span'**
+  String get attentionBadge;
+
+  /// No description provided for @attentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory Grid'**
+  String get attentionTitle;
+
+  /// No description provided for @attentionInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the orange squares flash in sequence, then tap them back in the same order!'**
+  String get attentionInstructions;
+
+  /// No description provided for @attentionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test your spatial working memory and attention.'**
+  String get attentionSubtitle;
+
+  /// No description provided for @attentionGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spatial Span Game'**
+  String get attentionGameTitle;
+
+  /// No description provided for @attentionWatchSequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch carefully! Remember the sequence…'**
+  String get attentionWatchSequence;
+
+  /// No description provided for @attentionYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn! Tap squares in order ({entered}/{total})'**
+  String attentionYourTurn(int entered, int total);
+
+  /// No description provided for @attentionPerfect.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect! Sequence length: {length}'**
+  String attentionPerfect(int length);
+
+  /// No description provided for @attentionNotQuite.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite! Next trial…'**
+  String get attentionNotQuite;
+
+  /// No description provided for @countingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus & Calculation'**
+  String get countingBadge;
+
+  /// No description provided for @countingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Count Backward'**
+  String get countingTitle;
+
+  /// No description provided for @countingInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll start from a number and subtract 7 each time.\n\nTake your time. There is no rush.'**
+  String get countingInstructions;
+
+  /// No description provided for @countingSubtractFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract 7 from'**
+  String get countingSubtractFrom;
 }
 
 class _KioskLocalizationsDelegate

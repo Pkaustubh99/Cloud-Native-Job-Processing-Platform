@@ -59,14 +59,6 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => showRegisterParticipantDialog(
-          context,
-          clientId: clientId,
-        ),
-        icon: const Icon(Icons.person_add),
-        label: const Text('Add participant'),
-      ),
       body: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -103,7 +95,8 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                           child: Padding(
                             padding: EdgeInsets.all(12),
                             child: Text(
-                              'No participants yet.\nTap “Add participant”.',
+                              'No participants yet.\n'
+                              'They appear here after their first kiosk session.',
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -113,14 +106,22 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                         itemCount: list.length,
                         itemBuilder: (context, i) {
                           final p = list[i];
-                          return ListTile(
-                            dense: true,
+                          return ParticipantListTile(
+                            participant: p,
+                            clientId: clientId,
                             selected: p.id == _participantId,
-                            title: Text(
-                              p.id,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            onTap: () => _selectParticipant(p.id),
+                            onTap: () => _selectParticipant(p),
+                            onDeleted: () {
+                              if (_participantId == p.id) {
+                                setState(() {
+                                  _participantId = null;
+                                  _sessionId = null;
+                                  _sessionTestIds = [];
+                                  _testId = null;
+                                  _metrics = null;
+                                });
+                              }
+                            },
                           );
                         },
                       );
@@ -203,9 +204,9 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
     });
   }
 
-  void _selectParticipant(String participantId) {
+  void _selectParticipant(Participant participant) {
     setState(() {
-      _participantId = participantId;
+      _participantId = participant.id;
       _sessionId = null;
       _sessionTestIds = [];
       _testId = null;
@@ -246,51 +247,63 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
       );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-          child: Text(
-            'Participant: $_participantId',
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: DropdownButtonFormField<String>(
-            key: ValueKey('$_sessionId-$_testId'),
-            initialValue: _sessionTestIds.contains(_testId)
-                ? _testId
-                : _sessionTestIds.first,
-            decoration: const InputDecoration(
-              labelText: 'Test',
-              border: OutlineInputBorder(),
-              isDense: true,
+    return StreamBuilder<List<Participant>>(
+      stream: ParticipantRepository().watchByClient(widget.physician.clientId),
+      builder: (context, snap) {
+        final participant = snap.data
+            ?.where((p) => p.id == _participantId)
+            .firstOrNull;
+        final header = participant == null
+            ? 'Participant: $_participantId'
+            : 'Participant: ${participant.label}';
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Text(
+                header,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
-            isExpanded: true,
-            items: _sessionTestIds
-                .map(
-                  (id) => DropdownMenuItem(
-                    value: id,
-                    child: Text(
-                      TestIds.displayName(id),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                )
-                .toList(),
-            onChanged: (value) {
-              if (value == null || _sessionId == null) return;
-              setState(() => _testId = value);
-              _loadMetrics(sessions, _sessionId!, value);
-            },
-          ),
-        ),
-        const SizedBox(height: 8),
-        Expanded(child: _buildMetricsContent()),
-      ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: DropdownButtonFormField<String>(
+                key: ValueKey('$_sessionId-$_testId'),
+                initialValue: _sessionTestIds.contains(_testId)
+                    ? _testId
+                    : _sessionTestIds.first,
+                decoration: const InputDecoration(
+                  labelText: 'Test',
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+                isExpanded: true,
+                items: _sessionTestIds
+                    .map(
+                      (id) => DropdownMenuItem(
+                        value: id,
+                        child: Text(
+                          TestIds.displayName(id),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (value) {
+                  if (value == null || _sessionId == null) return;
+                  setState(() => _testId = value);
+                  _loadMetrics(sessions, _sessionId!, value);
+                },
+              ),
+            ),
+            const SizedBox(height: 8),
+            Expanded(child: _buildMetricsContent()),
+          ],
+        );
+      },
     );
   }
 

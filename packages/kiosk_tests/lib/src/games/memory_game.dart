@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 const _initialDigits = 3;
@@ -34,15 +35,16 @@ class _MemoryGameState extends State<MemoryGame> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = KioskLocalizations.of(context)!;
+
     if (!_started) {
       return GameInstructionScreen(
-        badgeLabel: 'Digit Span',
+        badgeLabel: l10n.memoryBadge,
         badgeIcon: Icons.tag,
-        title: 'Number Memory',
-        instructions:
-            'Watch the numbers appear one by one. Then enter them back in '
-            'the same order!',
-        subtitle: 'The sequence gets longer as you succeed.',
+        title: l10n.memoryTitle,
+        instructions: l10n.memoryInstructions,
+        subtitle: l10n.memorySubtitle,
+        startButtonLabel: l10n.gameStartChallenge,
         demo: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [5, 8, 2]
@@ -75,33 +77,35 @@ class _MemoryGameState extends State<MemoryGame> {
     }
 
     return MindCheckScaffold(
-      title: 'Digit Span Game',
-      trailing: Text('Trial ${_trial + 1}'),
+      title: l10n.memoryGameTitle,
+      trailing: Text(l10n.gameTrial(_trial + 1)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            _statusBar(),
+            _statusBar(l10n),
             const SizedBox(height: 24),
             Expanded(child: _displayArea()),
-            if (_phase == _MemPhase.input) _numberPad(),
+            if (_phase == _MemPhase.input) _numberPad(l10n),
           ],
         ),
       ),
     );
   }
 
-  Widget _statusBar() {
+  Widget _statusBar(KioskLocalizations l10n) {
     return MindCheckCard(
       child: Text(
         switch (_phase) {
           _MemPhase.showing =>
-            '${_sequence.length} digits — watch carefully!',
-          _MemPhase.input =>
-            'Enter the numbers (${_userInput.length}/${_sequence.length})',
+            l10n.memoryWatchDigits(_sequence.length),
+          _MemPhase.input => l10n.memoryEnterNumbers(
+              _userInput.length,
+              _sequence.length,
+            ),
           _MemPhase.feedback => _feedback == 'correct'
-              ? 'Perfect recall!'
-              : 'Not quite right',
+              ? l10n.memoryPerfectRecall
+              : l10n.memoryNotQuiteRight,
         },
         textAlign: TextAlign.center,
       ),
@@ -177,7 +181,7 @@ class _MemoryGameState extends State<MemoryGame> {
     return const SizedBox.shrink();
   }
 
-  Widget _numberPad() {
+  Widget _numberPad(KioskLocalizations l10n) {
     final isFull = _userInput.length == _sequence.length;
 
     return Column(
@@ -213,7 +217,7 @@ class _MemoryGameState extends State<MemoryGame> {
               Expanded(
                 child: TextButton(
                   onPressed: () => setState(() => _userInput = []),
-                  child: const Text('Clear'),
+                  child: Text(l10n.gameClear),
                 ),
               ),
               const SizedBox(width: 8),
@@ -224,7 +228,7 @@ class _MemoryGameState extends State<MemoryGame> {
                         _userInput.sublist(0, _userInput.length - 1),
                   ),
                   icon: const Icon(Icons.backspace_outlined, size: 18),
-                  label: Text(isFull ? 'Edit' : 'Delete Last'),
+                  label: Text(isFull ? l10n.gameEdit : l10n.gameDeleteLast),
                 ),
               ),
             ],
@@ -232,7 +236,7 @@ class _MemoryGameState extends State<MemoryGame> {
           if (isFull) ...[
             const SizedBox(height: 8),
             MindCheckPrimaryButton(
-              label: 'Submit Answer',
+              label: l10n.gameSubmitAnswer,
               icon: Icons.check,
               onPressed: _submit,
             ),

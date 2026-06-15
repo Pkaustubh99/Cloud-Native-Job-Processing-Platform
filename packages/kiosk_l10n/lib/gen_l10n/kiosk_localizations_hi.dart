@@ -239,4 +239,128 @@ class KioskLocalizationsHi extends KioskLocalizations {
 
   @override
   String get rsesItem10 => 'कभी-कभी मुझे लगता है कि मैं बिल्कुल अच्छा नहीं हूँ';
+
+  @override
+  String get gameStartChallenge => 'चुनौती शुरू करें';
+
+  @override
+  String gameTrial(int current) {
+    return 'प्रयास $current';
+  }
+
+  @override
+  String gameProgressFraction(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get gameClear => 'साफ़ करें';
+
+  @override
+  String get gameDeleteLast => 'आखिरी हटाएँ';
+
+  @override
+  String get gameEdit => 'संपादित करें';
+
+  @override
+  String get gameSubmitAnswer => 'उत्तर जमा करें';
+
+  @override
+  String get goNoGoBadge => 'प्रतिक्रिया नियंत्रण';
+
+  @override
+  String get goNoGoTitle => 'गो / नो-गो';
+
+  @override
+  String get goNoGoInstructions =>
+      'जब पीला गोला दिखे, जितनी जल्दी हो सके टैप करें!\n\nजब काला वर्ग दिखे, टैप न करें!';
+
+  @override
+  String get goNoGoTapDemo => 'टैप करें!';
+
+  @override
+  String get goNoGoWaitDemo => 'रुकें!';
+
+  @override
+  String get goNoGoGameTitle => 'ध्यान खेल';
+
+  @override
+  String get goNoGoHint => 'पीले गोले पर टैप करें · काले वर्ग पर टैप न करें';
+
+  @override
+  String get memoryBadge => 'अंक श्रृंखला';
+
+  @override
+  String get memoryTitle => 'संख्या स्मृति';
+
+  @override
+  String get memoryInstructions =>
+      'संख्याएँ एक-एक करके दिखेंगी। फिर उन्हें उसी क्रम में दर्ज करें!';
+
+  @override
+  String get memorySubtitle => 'सफल होने पर श्रृंखला लंबी होती जाएगी।';
+
+  @override
+  String get memoryGameTitle => 'अंक श्रृंखला खेल';
+
+  @override
+  String memoryWatchDigits(int count) {
+    return '$count अंक — ध्यान से देखें!';
+  }
+
+  @override
+  String memoryEnterNumbers(int entered, int total) {
+    return 'संख्याएँ दर्ज करें ($entered/$total)';
+  }
+
+  @override
+  String get memoryPerfectRecall => 'बिल्कुल सही याद!';
+
+  @override
+  String get memoryNotQuiteRight => 'पूरी तरह सही नहीं';
+
+  @override
+  String get attentionBadge => 'स्थानिक श्रृंखला';
+
+  @override
+  String get attentionTitle => 'स्मृति ग्रिड';
+
+  @override
+  String get attentionInstructions =>
+      'नारंगी वर्ग क्रम से चमकेंगे, फिर उन्हें उसी क्रम में टैप करें!';
+
+  @override
+  String get attentionSubtitle => 'अपनी स्थानिक कार्य स्मृति और ध्यान जाँचें।';
+
+  @override
+  String get attentionGameTitle => 'स्थानिक श्रृंखला खेल';
+
+  @override
+  String get attentionWatchSequence => 'ध्यान से देखें! क्रम याद रखें…';
+
+  @override
+  String attentionYourTurn(int entered, int total) {
+    return 'आपकी बारी! क्रम में वर्ग टैप करें ($entered/$total)';
+  }
+
+  @override
+  String attentionPerfect(int length) {
+    return 'बिल्कुल सही! श्रृंखला लंबाई: $length';
+  }
+
+  @override
+  String get attentionNotQuite => 'पूरी तरह नहीं! अगला प्रयास…';
+
+  @override
+  String get countingBadge => 'ध्यान और गणना';
+
+  @override
+  String get countingTitle => 'पीछे गिनती';
+
+  @override
+  String get countingInstructions =>
+      'आप एक संख्या से शुरू करेंगे और हर बार 7 घटाएँगे।\n\nअपना समय लें। कोई जल्दी नहीं है।';
+
+  @override
+  String get countingSubtractFrom => '7 घटाएँ इससे';
 }

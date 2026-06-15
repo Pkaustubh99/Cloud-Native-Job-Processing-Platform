@@ -233,7 +233,7 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
       final sessions = SessionRepository();
       final runner = SequentialTestRunner();
 
-      await participants.requireRegisteredParticipant(
+      await participants.ensureParticipant(
         participantId: participantId,
         clientId: _physician.clientId,
       );

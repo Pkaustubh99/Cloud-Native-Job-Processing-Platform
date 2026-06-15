@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
-import 'package:kiosk_ui/kiosk_ui.dart';
-
 import 'participants_admin_screen.dart';
 import 'physician_detail_screen.dart';
 
@@ -27,30 +25,10 @@ class ClientDetailScreen extends StatelessWidget {
             ],
           ),
         ),
-        floatingActionButton: Builder(
-          builder: (context) {
-            final tab = DefaultTabController.of(context);
-            return ListenableBuilder(
-              listenable: tab,
-              builder: (context, _) {
-                if (tab.index == 1) {
-                  return FloatingActionButton.extended(
-                    onPressed: () => showRegisterParticipantDialog(
-                      context,
-                      clientId: client.id,
-                    ),
-                    icon: const Icon(Icons.person_add),
-                    label: const Text('Add participant'),
-                  );
-                }
-                return FloatingActionButton(
-                  onPressed: () => _addPhysician(context, physicians),
-                  tooltip: 'Add physician',
-                  child: const Icon(Icons.person_add),
-                );
-              },
-            );
-          },
+        floatingActionButton: FloatingActionButton(
+          onPressed: () => _addPhysician(context, physicians),
+          tooltip: 'Add physician',
+          child: const Icon(Icons.person_add),
         ),
         body: TabBarView(
           children: [

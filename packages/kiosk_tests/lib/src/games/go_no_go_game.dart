@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 const _totalTrials = 20;
@@ -150,20 +151,21 @@ class _GoNoGoGameState extends State<GoNoGoGame> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = KioskLocalizations.of(context)!;
+
     if (!_started) {
       return GameInstructionScreen(
-        badgeLabel: 'Response Control',
+        badgeLabel: l10n.goNoGoBadge,
         badgeIcon: Icons.bolt,
-        title: 'Go / No-Go',
-        instructions:
-            'When you see a yellow circle, tap as fast as you can!\n\n'
-            'When you see a black square, do not tap!',
+        title: l10n.goNoGoTitle,
+        instructions: l10n.goNoGoInstructions,
+        startButtonLabel: l10n.gameStartChallenge,
         demo: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _demoShape(circle: true, label: 'TAP!'),
+            _demoShape(circle: true, label: l10n.goNoGoTapDemo),
             const SizedBox(width: 24),
-            _demoShape(circle: false, label: 'WAIT!'),
+            _demoShape(circle: false, label: l10n.goNoGoWaitDemo),
           ],
         ),
         onStart: _begin,
@@ -171,10 +173,10 @@ class _GoNoGoGameState extends State<GoNoGoGame> {
     }
 
     return MindCheckScaffold(
-      title: 'Focus Game',
+      title: l10n.goNoGoGameTitle,
       progress: (_trial + 1) / _totalTrials,
       trailing: Text(
-        '${_trial + 1} / $_totalTrials',
+        l10n.gameProgressFraction(_trial + 1, _totalTrials),
         style: TextStyle(
           color: MindCheckColors.textPrimary.withValues(alpha: 0.7),
         ),
@@ -184,9 +186,7 @@ class _GoNoGoGameState extends State<GoNoGoGame> {
           Padding(
             padding: const EdgeInsets.all(16),
             child: MindCheckCard(
-              child: const Text(
-                'Tap for yellow circle · Do not tap for black square',
-              ),
+              child: Text(l10n.goNoGoHint),
             ),
           ),
           Expanded(

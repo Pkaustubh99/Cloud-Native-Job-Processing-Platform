@@ -1,64 +1,50 @@
-# Register a participant (before Android kiosk)
+# Participants (automatic registration)
 
 Participants belong to a **client** (organization), not a single physician.  
 All physicians under that client see the same participant list.
 
-The Android kiosk **only validates** the ID — it does **not** create participants.
+## Android kiosk (primary flow)
 
----
+1. Physician signs in on the kiosk.
+2. Participant enters their ID and starts a session.
+3. If the ID is new, a `participants/{id}` document is **created automatically**.
+4. The participant appears on the **physician dashboard** without manual registration.
 
-## Option A — Admin dashboard
+Physicians can then **edit display names** or **delete** participants from the dashboard (⋮ menu on each row).
 
-1. **Clients** → your client → **Participants** tab.
-2. **Add participant** → enter global ID (e.g. `P-001`).
-
-## Option B — Physician dashboard
-
-1. Sign in to **physician_web**.
-2. **Add participant** (bottom-right) → same ID format.
-3. All colleagues at your organization will see the same ID in their dashboard.
-
-## Option C — Firebase Console
+## Firestore document shape
 
 Collection: `participants`  
-Document ID: `P-001`
+Document ID: participant ID (e.g. `P-001`)
 
 ```json
 {
   "clientId": "YOUR_CLIENT_ID",
+  "displayName": "",
+  "createdAt": "<server timestamp>"
+}
+```
+
+`displayName` is optional and can be set from the physician dashboard.
+
+## Manual creation (optional)
+
+Only needed for pre-seeding IDs in Firebase Console before first kiosk use:
+
+```json
+{
+  "clientId": "YOUR_CLIENT_ID",
+  "displayName": "Optional name",
   "createdAt": "<server timestamp>"
 }
 ```
 
 Do **not** set `physicianId` (legacy field; no longer used).
 
----
+## Deploy Firestore rules
 
-## Migrate existing participants
-
-If older docs only have `physicianId`, add `clientId` from that physician’s `physicians/{id}.clientId` and remove `physicianId`.
-
----
-
-## Physician `users` document
-
-Physicians need `users/{authUid}` with:
-
-```json
-{
-  "role": "physician",
-  "physicianId": "...",
-  "clientId": "SAME_AS_PARTICIPANT",
-  "email": "..."
-}
-```
-
-`clientId` must match participants and is required for dashboard + rules.
-
----
-
-## Deploy rules after changes
+After pulling participant edit/delete changes, deploy rules:
 
 ```bash
-firebase deploy --only firestore:rules,firestore:indexes
+firebase deploy --only firestore:rules
 ```

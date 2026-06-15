@@ -13,7 +13,13 @@ Future<TestRunResult> runGameTest({
   final startedAt = DateTime.now();
   final metrics = await Navigator.of(context.navigatorContext)
       .push<Map<String, dynamic>>(
-    MaterialPageRoute(builder: (_) => buildGame()),
+    MaterialPageRoute(
+      builder: (_) => Localizations.override(
+        context: context.navigatorContext,
+        locale: context.locale,
+        child: buildGame(),
+      ),
+    ),
   );
   if (metrics == null) {
     throw StateError('Game $testId was cancelled');

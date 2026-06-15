@@ -28,33 +28,15 @@ class ParticipantsAdminScreen extends StatelessWidget {
         }
         final list = snap.data!;
         if (list.isEmpty) {
-          return Center(
+          return const Center(
             child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'No participants for this client yet.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Register IDs here before kiosk use. '
-                    'All physicians under this client will see the same list.',
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  FilledButton.icon(
-                    onPressed: () => showRegisterParticipantDialog(
-                      context,
-                      clientId: client.id,
-                    ),
-                    icon: const Icon(Icons.person_add),
-                    label: const Text('Add participant'),
-                  ),
-                ],
+              padding: EdgeInsets.all(24),
+              child: Text(
+                'No participants for this client yet.\n\n'
+                'Participants are created automatically when they '
+                'enter their ID on the Android kiosk.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16),
               ),
             ),
           );
@@ -63,19 +45,16 @@ class ParticipantsAdminScreen extends StatelessWidget {
           itemCount: list.length,
           itemBuilder: (context, i) {
             final p = list[i];
-            return ListTile(
-              title: Text(p.id),
-              subtitle: Text('Client: ${p.clientId}'),
-              trailing: IconButton(
-                icon: const Icon(Icons.copy),
-                tooltip: 'Copy ID',
-                onPressed: () {
-                  Clipboard.setData(ClipboardData(text: p.id));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Copied ${p.id}')),
-                  );
-                },
-              ),
+            return ParticipantListTile(
+              participant: p,
+              clientId: client.id,
+              dense: false,
+              onTap: () {
+                Clipboard.setData(ClipboardData(text: p.id));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Copied ID ${p.id}')),
+                );
+              },
             );
           },
         );

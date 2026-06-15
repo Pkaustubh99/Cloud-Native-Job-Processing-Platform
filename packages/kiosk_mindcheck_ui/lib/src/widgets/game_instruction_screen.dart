@@ -13,6 +13,7 @@ class GameInstructionScreen extends StatelessWidget {
     required this.title,
     required this.instructions,
     required this.onStart,
+    required this.startButtonLabel,
     this.badgeIcon,
     this.demo,
     this.subtitle,
@@ -21,6 +22,7 @@ class GameInstructionScreen extends StatelessWidget {
   final String badgeLabel;
   final String title;
   final String instructions;
+  final String startButtonLabel;
   final String? subtitle;
   final VoidCallback onStart;
   final IconData? badgeIcon;
@@ -74,7 +76,7 @@ class GameInstructionScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   MindCheckPrimaryButton(
-                    label: 'Start Challenge',
+                    label: startButtonLabel,
                     icon: Icons.arrow_forward,
                     onPressed: onStart,
                   ),

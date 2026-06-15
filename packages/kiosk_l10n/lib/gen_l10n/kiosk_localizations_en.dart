@@ -241,4 +241,131 @@ class KioskLocalizationsEn extends KioskLocalizations {
 
   @override
   String get rsesItem10 => 'At times I think I am no good at all';
+
+  @override
+  String get gameStartChallenge => 'Start Challenge';
+
+  @override
+  String gameTrial(int current) {
+    return 'Trial $current';
+  }
+
+  @override
+  String gameProgressFraction(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get gameClear => 'Clear';
+
+  @override
+  String get gameDeleteLast => 'Delete Last';
+
+  @override
+  String get gameEdit => 'Edit';
+
+  @override
+  String get gameSubmitAnswer => 'Submit Answer';
+
+  @override
+  String get goNoGoBadge => 'Response Control';
+
+  @override
+  String get goNoGoTitle => 'Go / No-Go';
+
+  @override
+  String get goNoGoInstructions =>
+      'When you see a yellow circle, tap as fast as you can!\n\nWhen you see a black square, do not tap!';
+
+  @override
+  String get goNoGoTapDemo => 'TAP!';
+
+  @override
+  String get goNoGoWaitDemo => 'WAIT!';
+
+  @override
+  String get goNoGoGameTitle => 'Focus Game';
+
+  @override
+  String get goNoGoHint =>
+      'Tap for yellow circle · Do not tap for black square';
+
+  @override
+  String get memoryBadge => 'Digit Span';
+
+  @override
+  String get memoryTitle => 'Number Memory';
+
+  @override
+  String get memoryInstructions =>
+      'Watch the numbers appear one by one. Then enter them back in the same order!';
+
+  @override
+  String get memorySubtitle => 'The sequence gets longer as you succeed.';
+
+  @override
+  String get memoryGameTitle => 'Digit Span Game';
+
+  @override
+  String memoryWatchDigits(int count) {
+    return '$count digits — watch carefully!';
+  }
+
+  @override
+  String memoryEnterNumbers(int entered, int total) {
+    return 'Enter the numbers ($entered/$total)';
+  }
+
+  @override
+  String get memoryPerfectRecall => 'Perfect recall!';
+
+  @override
+  String get memoryNotQuiteRight => 'Not quite right';
+
+  @override
+  String get attentionBadge => 'Spatial Span';
+
+  @override
+  String get attentionTitle => 'Memory Grid';
+
+  @override
+  String get attentionInstructions =>
+      'Watch the orange squares flash in sequence, then tap them back in the same order!';
+
+  @override
+  String get attentionSubtitle =>
+      'Test your spatial working memory and attention.';
+
+  @override
+  String get attentionGameTitle => 'Spatial Span Game';
+
+  @override
+  String get attentionWatchSequence =>
+      'Watch carefully! Remember the sequence…';
+
+  @override
+  String attentionYourTurn(int entered, int total) {
+    return 'Your turn! Tap squares in order ($entered/$total)';
+  }
+
+  @override
+  String attentionPerfect(int length) {
+    return 'Perfect! Sequence length: $length';
+  }
+
+  @override
+  String get attentionNotQuite => 'Not quite! Next trial…';
+
+  @override
+  String get countingBadge => 'Focus & Calculation';
+
+  @override
+  String get countingTitle => 'Count Backward';
+
+  @override
+  String get countingInstructions =>
+      'You\'ll start from a number and subtract 7 each time.\n\nTake your time. There is no rush.';
+
+  @override
+  String get countingSubtractFrom => 'Subtract 7 from';
 }

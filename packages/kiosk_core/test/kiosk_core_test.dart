@@ -26,6 +26,18 @@ void main() {
     );
   });
 
+  test('Participant.label uses displayName when set', () {
+    const withName = Participant(
+      id: 'P-001',
+      clientId: 'c1',
+      displayName: 'Alex',
+    );
+    expect(withName.label, 'Alex');
+
+    const idOnly = Participant(id: 'P-002', clientId: 'c1');
+    expect(idOnly.label, 'P-002');
+  });
+
   test('Physician.fromMap reads enabledTests alias field', () {
     final physician = Physician.fromMap('p1', {
       'clientId': 'c1',
