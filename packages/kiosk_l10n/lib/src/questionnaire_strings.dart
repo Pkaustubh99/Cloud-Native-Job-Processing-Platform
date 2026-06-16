@@ -117,6 +117,27 @@ extension QuestionnaireStrings on KioskLocalizations {
         rsesStronglyAgree,
       ];
 
+  List<String> get k10Items => [
+        k10Item1,
+        k10Item2,
+        k10Item3,
+        k10Item4,
+        k10Item5,
+        k10Item6,
+        k10Item7,
+        k10Item8,
+        k10Item9,
+        k10Item10,
+      ];
+
+  List<String> get k10Options => [
+        k10NoneOfTheTime,
+        k10ALittleOfTheTime,
+        k10SomeOfTheTime,
+        k10MostOfTheTime,
+        k10AllOfTheTime,
+      ];
+
   List<String> get likert4Options => [
         likertNotAtAll,
         likertSeveralDays,

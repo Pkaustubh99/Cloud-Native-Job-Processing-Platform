@@ -8,6 +8,7 @@ import 'tests/gad7_test.dart';
 import 'tests/ghq12_test.dart';
 import 'tests/ghq28_test.dart';
 import 'tests/go_no_go_test.dart';
+import 'tests/k10_test.dart';
 import 'tests/memory_test.dart';
 import 'tests/phq9_test.dart';
 import 'tests/pss_test.dart';
@@ -21,6 +22,7 @@ abstract final class TestRegistry {
     TestIds.gad7: Gad7Test(),
     TestIds.pss: PssTest(),
     TestIds.rses: RsesTest(),
+    TestIds.k10: K10Test(),
     TestIds.asrm: AsrmTest(),
     TestIds.goNoGo: GoNoGoTest(),
     TestIds.attention: AttentionTest(),

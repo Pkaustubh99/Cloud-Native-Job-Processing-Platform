@@ -16,6 +16,8 @@ abstract final class MetricRegistry {
         return _pssKeys();
       case TestIds.rses:
         return _rsesKeys();
+      case TestIds.k10:
+        return _k10Keys();
       case TestIds.asrm:
         return _asrmKeys();
       case TestIds.goNoGo:
@@ -115,6 +117,21 @@ abstract final class MetricRegistry {
       keys.addAll([
         'rses_item_${i}_value',
         'rses_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _k10Keys() {
+    final keys = <String>[
+      'k10_totalScore',
+      'k10_totalDurationMs',
+      'k10_severityBand',
+    ];
+    for (var i = 1; i <= 10; i++) {
+      keys.addAll([
+        'k10_item_${i}_value',
+        'k10_item_${i}_responseTimeMs',
       ]);
     }
     return keys;
@@ -262,12 +279,18 @@ abstract final class MetricRegistry {
       return _titleCase(value.replaceAll('_', ' '));
     }
 
-    if (key.endsWith('_value') && value is int && value >= 0 && value <= 3) {
+    if (key.endsWith('_value') && value is int && value >= 0 && value <= 4) {
       if (key.startsWith('${TestIds.ghq12}_') ||
           key.startsWith('${TestIds.ghq28}_')) {
         return '$value — ${_ghq12OptionLabel(value)}';
       }
-      return '$value — ${_likertLabel(value)}';
+      if (key.startsWith('${TestIds.k10}_') ||
+          key.startsWith('${TestIds.pss}_')) {
+        return '$value — ${_frequencyOptionLabel(value)}';
+      }
+      if (value <= 3) {
+        return '$value — ${_likertLabel(value)}';
+      }
     }
 
     return value.toString();
@@ -297,6 +320,19 @@ abstract final class MetricRegistry {
   static String _ghq12OptionLabel(int value) => value < _ghq12OptionLabels.length
       ? _ghq12OptionLabels[value]
       : 'Unknown';
+
+  static const _frequencyOptionLabels = [
+    'None of the time',
+    'A little of the time',
+    'Some of the time',
+    'Most of the time',
+    'All of the time',
+  ];
+
+  static String _frequencyOptionLabel(int value) =>
+      value < _frequencyOptionLabels.length
+          ? _frequencyOptionLabels[value]
+          : 'Unknown';
 
   static const _likertLabels = [
     'Not at all',

@@ -824,6 +824,108 @@ abstract class KioskLocalizations {
   /// **'At times I think I am no good at all'**
   String get rsesItem10;
 
+  /// No description provided for @k10Title.
+  ///
+  /// In en, this message translates to:
+  /// **'K10'**
+  String get k10Title;
+
+  /// No description provided for @k10Prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'In the past 30 days, about how often did you feel the following?'**
+  String get k10Prompt;
+
+  /// No description provided for @k10NoneOfTheTime.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the time'**
+  String get k10NoneOfTheTime;
+
+  /// No description provided for @k10ALittleOfTheTime.
+  ///
+  /// In en, this message translates to:
+  /// **'A little of the time'**
+  String get k10ALittleOfTheTime;
+
+  /// No description provided for @k10SomeOfTheTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of the time'**
+  String get k10SomeOfTheTime;
+
+  /// No description provided for @k10MostOfTheTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Most of the time'**
+  String get k10MostOfTheTime;
+
+  /// No description provided for @k10AllOfTheTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All of the time'**
+  String get k10AllOfTheTime;
+
+  /// No description provided for @k10Item1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired out for no good reason?'**
+  String get k10Item1;
+
+  /// No description provided for @k10Item2.
+  ///
+  /// In en, this message translates to:
+  /// **'Nervous?'**
+  String get k10Item2;
+
+  /// No description provided for @k10Item3.
+  ///
+  /// In en, this message translates to:
+  /// **'So nervous that nothing could calm you down?'**
+  String get k10Item3;
+
+  /// No description provided for @k10Item4.
+  ///
+  /// In en, this message translates to:
+  /// **'Hopeless?'**
+  String get k10Item4;
+
+  /// No description provided for @k10Item5.
+  ///
+  /// In en, this message translates to:
+  /// **'Restless or fidgety?'**
+  String get k10Item5;
+
+  /// No description provided for @k10Item6.
+  ///
+  /// In en, this message translates to:
+  /// **'So restless you could not sit still?'**
+  String get k10Item6;
+
+  /// No description provided for @k10Item7.
+  ///
+  /// In en, this message translates to:
+  /// **'Depressed?'**
+  String get k10Item7;
+
+  /// No description provided for @k10Item8.
+  ///
+  /// In en, this message translates to:
+  /// **'That everything was an effort?'**
+  String get k10Item8;
+
+  /// No description provided for @k10Item9.
+  ///
+  /// In en, this message translates to:
+  /// **'So sad that nothing could cheer you up?'**
+  String get k10Item9;
+
+  /// No description provided for @k10Item10.
+  ///
+  /// In en, this message translates to:
+  /// **'Worthless?'**
+  String get k10Item10;
+
   /// No description provided for @gameStartChallenge.
   ///
   /// In en, this message translates to:

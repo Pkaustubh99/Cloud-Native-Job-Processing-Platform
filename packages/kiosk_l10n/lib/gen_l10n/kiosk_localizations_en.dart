@@ -401,6 +401,58 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get rsesItem10 => 'At times I think I am no good at all';
 
   @override
+  String get k10Title => 'K10';
+
+  @override
+  String get k10Prompt =>
+      'In the past 30 days, about how often did you feel the following?';
+
+  @override
+  String get k10NoneOfTheTime => 'None of the time';
+
+  @override
+  String get k10ALittleOfTheTime => 'A little of the time';
+
+  @override
+  String get k10SomeOfTheTime => 'Some of the time';
+
+  @override
+  String get k10MostOfTheTime => 'Most of the time';
+
+  @override
+  String get k10AllOfTheTime => 'All of the time';
+
+  @override
+  String get k10Item1 => 'Tired out for no good reason?';
+
+  @override
+  String get k10Item2 => 'Nervous?';
+
+  @override
+  String get k10Item3 => 'So nervous that nothing could calm you down?';
+
+  @override
+  String get k10Item4 => 'Hopeless?';
+
+  @override
+  String get k10Item5 => 'Restless or fidgety?';
+
+  @override
+  String get k10Item6 => 'So restless you could not sit still?';
+
+  @override
+  String get k10Item7 => 'Depressed?';
+
+  @override
+  String get k10Item8 => 'That everything was an effort?';
+
+  @override
+  String get k10Item9 => 'So sad that nothing could cheer you up?';
+
+  @override
+  String get k10Item10 => 'Worthless?';
+
+  @override
   String get gameStartChallenge => 'Start Challenge';
 
   @override

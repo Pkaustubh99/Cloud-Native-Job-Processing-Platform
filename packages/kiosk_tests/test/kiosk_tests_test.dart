@@ -27,6 +27,10 @@ void main() {
     expect(TestRegistry.get(TestIds.rses)?.isActive, isTrue);
   });
 
+  test('K10 questionnaire is active', () {
+    expect(TestRegistry.get(TestIds.k10)?.isActive, isTrue);
+  });
+
   test('resolveRunnableIds does not fall back to defaults', () {
     expect(
       TestRegistry.resolveRunnableIds(['not-a-real-test']),

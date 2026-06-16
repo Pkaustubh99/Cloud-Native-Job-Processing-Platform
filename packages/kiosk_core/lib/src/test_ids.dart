@@ -7,6 +7,7 @@ abstract final class TestIds {
   static const gad7 = 'gad7';
   static const pss = 'pss';
   static const rses = 'rses';
+  static const k10 = 'k10';
   static const asrm = 'asrm';
 
   // Cognitive games
@@ -15,7 +16,7 @@ abstract final class TestIds {
   static const memory = 'memory';
   static const counting = 'counting';
 
-  static const questionnaires = [ghq12, ghq28, phq9, gad7, pss, rses, asrm];
+  static const questionnaires = [ghq12, ghq28, phq9, gad7, pss, rses, k10, asrm];
 
   static const games = [goNoGo, attention, memory, counting];
 
@@ -29,6 +30,7 @@ abstract final class TestIds {
     gad7,
     pss,
     rses,
+    k10,
     goNoGo,
     attention,
     memory,
@@ -57,6 +59,8 @@ abstract final class TestIds {
       'phq_9': phq9,
       'gad-7': gad7,
       'gad_7': gad7,
+      'k-10': k10,
+      'k_10': k10,
       'go-no-go': goNoGo,
       'go_nogo': goNoGo,
       'go-no go': goNoGo,
@@ -180,6 +184,8 @@ abstract final class TestIds {
         return 'PSS';
       case rses:
         return 'RSES';
+      case k10:
+        return 'K10';
       case asrm:
         return 'ASRM';
       case goNoGo:

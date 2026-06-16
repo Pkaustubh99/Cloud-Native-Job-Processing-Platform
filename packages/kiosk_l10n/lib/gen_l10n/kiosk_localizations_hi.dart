@@ -392,6 +392,58 @@ class KioskLocalizationsHi extends KioskLocalizations {
   String get rsesItem10 => 'कभी-कभी मुझे लगता है कि मैं बिल्कुल अच्छा नहीं हूँ';
 
   @override
+  String get k10Title => 'K10';
+
+  @override
+  String get k10Prompt =>
+      'पिछले 30 दिनों में, आपने निम्न को कितनी बार महसूस किया?';
+
+  @override
+  String get k10NoneOfTheTime => 'कभी नहीं';
+
+  @override
+  String get k10ALittleOfTheTime => 'थोड़ा समय';
+
+  @override
+  String get k10SomeOfTheTime => 'कुछ समय';
+
+  @override
+  String get k10MostOfTheTime => 'अधिकांश समय';
+
+  @override
+  String get k10AllOfTheTime => 'हर समय';
+
+  @override
+  String get k10Item1 => 'बिना कारण थकान महसूस करना';
+
+  @override
+  String get k10Item2 => 'घबराहट महसूस करना';
+
+  @override
+  String get k10Item3 => 'इतनी घबराहट कि कुछ भी शांत न कर सके';
+
+  @override
+  String get k10Item4 => 'निराशा महसूस करना';
+
+  @override
+  String get k10Item5 => 'बेचैनी या बेचैन होना';
+
+  @override
+  String get k10Item6 => 'इतनी बेचैनी कि शांत बैठ न सकें';
+
+  @override
+  String get k10Item7 => 'उदासी महसूस करना';
+
+  @override
+  String get k10Item8 => 'सब कुछ प्रयास लगना';
+
+  @override
+  String get k10Item9 => 'इतनी उदासी कि कुछ भी खुश न कर सके';
+
+  @override
+  String get k10Item10 => 'बेकार महसूस करना';
+
+  @override
   String get gameStartChallenge => 'चुनौती शुरू करें';
 
   @override

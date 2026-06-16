@@ -139,3 +139,13 @@ int calculateRsesScore(List<int> answers) {
   }
   return total;
 }
+
+int calculateK10Score(List<int> answers) =>
+    answers.fold<int>(0, (sum, value) => sum + value);
+
+String k10SeverityLabel(int score) {
+  if (score <= 19) return 'low';
+  if (score <= 24) return 'mild';
+  if (score <= 29) return 'moderate';
+  return 'severe';
+}
