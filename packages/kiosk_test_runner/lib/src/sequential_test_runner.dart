@@ -15,8 +15,7 @@ class SequentialTestRunner {
     KioskLocalizations? l10n,
   }) async {
     final labels = l10n ?? lookupKioskLocalizations(locale);
-    final runnableIds = TestRegistry.resolveRunnableIds(enabledTestIds);
-    final tests = TestRegistry.resolveOrdered(runnableIds);
+    final tests = TestRegistry.resolveOrdered(enabledTestIds);
 
     if (tests.isEmpty) {
       throw StateError(

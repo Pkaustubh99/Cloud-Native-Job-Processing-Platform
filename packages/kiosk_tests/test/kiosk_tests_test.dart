@@ -3,6 +3,14 @@ import 'package:kiosk_tests/kiosk_tests.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('registry includes GHQ-12', () {
+    expect(TestRegistry.get(TestIds.ghq12)?.isActive, isTrue);
+  });
+
+  test('registry includes GHQ-28', () {
+    expect(TestRegistry.get(TestIds.ghq28)?.isActive, isTrue);
+  });
+
   test('registry includes MindCheck games', () {
     expect(TestRegistry.get(TestIds.goNoGo)?.isActive, isTrue);
     expect(TestRegistry.get(TestIds.attention)?.isActive, isTrue);
@@ -19,10 +27,17 @@ void main() {
     expect(TestRegistry.get(TestIds.rses)?.isActive, isTrue);
   });
 
-  test('resolveRunnableIds falls back to defaults when configured ids are unknown', () {
+  test('resolveRunnableIds does not fall back to defaults', () {
     expect(
-      TestRegistry.resolveRunnableIds(['PHQ-9', 'not-a-real-test']),
-      contains(TestIds.phq9),
+      TestRegistry.resolveRunnableIds(['not-a-real-test']),
+      isEmpty,
+    );
+  });
+
+  test('resolveRunnableIds returns only configured tests', () {
+    expect(
+      TestRegistry.resolveRunnableIds([TestIds.ghq28]),
+      orderedEquals([TestIds.ghq28]),
     );
   });
 

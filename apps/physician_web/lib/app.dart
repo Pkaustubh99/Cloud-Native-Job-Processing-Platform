@@ -6,42 +6,24 @@ import 'package:kiosk_data/kiosk_data.dart';
 import 'screens/login_screen.dart';
 import 'screens/physician_dashboard_screen.dart';
 
-class PhysicianRoot extends StatefulWidget {
+class PhysicianRoot extends StatelessWidget {
   const PhysicianRoot({super.key});
 
   @override
-  State<PhysicianRoot> createState() => _PhysicianRootState();
-}
-
-class _PhysicianRootState extends State<PhysicianRoot> {
-  final _auth = AuthRepository();
-  final _physicians = PhysicianRepository();
-
-  Future<Physician?>? _physicianFuture;
-  String? _loadedUid;
-
-  void _loadPhysician(String uid) {
-    if (_loadedUid == uid) return;
-    _loadedUid = uid;
-    _physicianFuture = _physicians.getByAuthUid(uid);
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final auth = AuthRepository();
+    final physicians = PhysicianRepository();
+
     return StreamBuilder<User?>(
-      stream: _auth.authStateChanges(),
+      stream: auth.authStateChanges(),
       builder: (context, authSnap) {
         final user = authSnap.data;
         if (user == null) {
-          _loadedUid = null;
-          _physicianFuture = null;
-          return LoginScreen(onSignIn: _auth.signIn);
+          return LoginScreen(onSignIn: auth.signIn);
         }
 
-        _loadPhysician(user.uid);
-
-        return FutureBuilder<Physician?>(
-          future: _physicianFuture,
+        return StreamBuilder<Physician?>(
+          stream: physicians.watchByAuthUid(user.uid),
           builder: (context, physSnap) {
             if (physSnap.connectionState == ConnectionState.waiting) {
               return const Scaffold(
@@ -65,7 +47,7 @@ class _PhysicianRootState extends State<PhysicianRoot> {
                         ),
                         const SizedBox(height: 16),
                         TextButton(
-                          onPressed: _auth.signOut,
+                          onPressed: auth.signOut,
                           child: const Text('Sign out'),
                         ),
                       ],
@@ -103,7 +85,7 @@ class _PhysicianRootState extends State<PhysicianRoot> {
                         ),
                         const SizedBox(height: 16),
                         TextButton(
-                          onPressed: _auth.signOut,
+                          onPressed: auth.signOut,
                           child: const Text('Sign out'),
                         ),
                       ],
@@ -115,8 +97,8 @@ class _PhysicianRootState extends State<PhysicianRoot> {
 
             return PhysicianDashboardScreen(
               physician: physician,
-              onSignOut: _auth.signOut,
-              onUpdateTests: (ids) => _physicians.updateEnabledTests(
+              onSignOut: auth.signOut,
+              onUpdateTests: (ids) => physicians.updateEnabledTests(
                 physicianId: physician.id,
                 testIds: ids,
               ),

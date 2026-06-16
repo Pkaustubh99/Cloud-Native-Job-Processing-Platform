@@ -21,7 +21,6 @@ class PhysicianDashboardScreen extends StatefulWidget {
 }
 
 class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
-  late List<String> _enabledTests;
   String? _participantId;
   String? _sessionId;
   List<String> _sessionTestIds = [];
@@ -30,13 +29,9 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
   var _loadingMetrics = false;
   String? _metricsError;
 
-  @override
-  void initState() {
-    super.initState();
-    _enabledTests = widget.physician.enabledTestIds
-        .where(TestIds.isActive)
-        .toList();
-  }
+  List<String> get _enabledTests => widget.physician.enabledTestIds
+      .where(TestIds.isActive)
+      .toList();
 
   @override
   Widget build(BuildContext context) {
@@ -416,8 +411,24 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                   ? null
                   : () async {
                       Navigator.pop(ctx);
-                      setState(() => _enabledTests = List.from(selected));
-                      await widget.onUpdateTests(selected);
+                      try {
+                        await widget.onUpdateTests(
+                          TestIds.normalizeEnabledTestIds(selected),
+                        );
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Session tests saved'),
+                          ),
+                        );
+                      } catch (e) {
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Could not save tests: $e'),
+                          ),
+                        );
+                      }
                     },
               child: const Text('Save'),
             ),

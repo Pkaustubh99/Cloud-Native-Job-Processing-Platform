@@ -28,6 +28,8 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
   final _participantController = TextEditingController();
   var _busy = false;
   String? _error;
+  String? _pendingTestSummary;
+  var _loadingPendingTests = false;
   late Physician _physician;
 
   @override
@@ -133,10 +135,15 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
         ),
         const SizedBox(height: 24),
         FilledButton.tonal(
-          onPressed: () => setState(() {
-            _locale = const Locale('en');
-            _step = _Step.participantId;
-          }),
+          onPressed: () {
+            setState(() {
+              _locale = const Locale('en');
+              _step = _Step.participantId;
+              _pendingTestSummary = null;
+              _error = null;
+            });
+            _loadPendingTests();
+          },
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(l10n.languageEnglish),
@@ -144,10 +151,15 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
         ),
         const SizedBox(height: 12),
         FilledButton.tonal(
-          onPressed: () => setState(() {
-            _locale = const Locale('hi');
-            _step = _Step.participantId;
-          }),
+          onPressed: () {
+            setState(() {
+              _locale = const Locale('hi');
+              _step = _Step.participantId;
+              _pendingTestSummary = null;
+              _error = null;
+            });
+            _loadPendingTests();
+          },
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(l10n.languageHindi),
@@ -165,6 +177,17 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
           style: Theme.of(context).textTheme.titleLarge,
           textAlign: TextAlign.center,
         ),
+        if (_loadingPendingTests) ...[
+          const SizedBox(height: 12),
+          const LinearProgressIndicator(),
+        ] else if (_pendingTestSummary != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            'Tests for this session: $_pendingTestSummary',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+        ],
         const SizedBox(height: 24),
         TextField(
           controller: _participantController,
@@ -198,6 +221,32 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
     );
   }
 
+  Future<void> _loadPendingTests() async {
+    setState(() {
+      _loadingPendingTests = true;
+      _error = null;
+    });
+
+    try {
+      final physicians = PhysicianRepository();
+      final configuredTestIds =
+          await physicians.fetchEnabledTestIdsFromServer(_physician.id);
+      if (!mounted) return;
+
+      final runnableTestIds =
+          TestRegistry.resolveRunnableIds(configuredTestIds);
+      setState(() {
+        _pendingTestSummary = runnableTestIds.isEmpty
+            ? 'none configured'
+            : runnableTestIds.map(TestIds.displayName).join(', ');
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _loadingPendingTests = false);
+    }
+  }
+
   Future<void> _startSession() async {
     final participantId = _participantController.text.trim();
     if (participantId.isEmpty) return;
@@ -209,19 +258,17 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
 
     try {
       final physicians = PhysicianRepository();
-      final refreshed = await physicians.getByIdFromServer(_physician.id);
+      final configuredTestIds =
+          await physicians.fetchEnabledTestIdsFromServer(_physician.id);
       if (!mounted) return;
-      if (refreshed != null) {
-        setState(() => _physician = refreshed);
-      }
 
       final runnableTestIds =
-          TestRegistry.resolveRunnableIds(_physician.enabledTestIds);
+          TestRegistry.resolveRunnableIds(configuredTestIds);
       if (runnableTestIds.isEmpty) {
         setState(() {
           _error =
               'No tests enabled for this physician '
-              '(configured: ${_physician.enabledTestIds.join(', ')}). '
+              '(configured: ${configuredTestIds.join(', ')}). '
               'Enable tests in the physician dashboard, then try again.';
         });
         return;

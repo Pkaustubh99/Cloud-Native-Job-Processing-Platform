@@ -48,6 +48,164 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get asrmTitle => 'ASRM (coming soon)';
 
   @override
+  String get ghq12Title => 'GHQ-12';
+
+  @override
+  String get ghq12Prompt =>
+      'We should like to know how your health has been in general over the past few weeks. Please answer all questions by selecting the option that best describes how you have been feeling.';
+
+  @override
+  String get ghq12NotAtAll => 'Not at all';
+
+  @override
+  String get ghq12NoMoreThanUsual => 'No more than usual';
+
+  @override
+  String get ghq12RatherMoreThanUsual => 'Rather more than usual';
+
+  @override
+  String get ghq12MuchMoreThanUsual => 'Much more than usual';
+
+  @override
+  String get ghq12Item1 =>
+      'Been able to concentrate on whatever you\'re doing?';
+
+  @override
+  String get ghq12Item2 => 'Lost much sleep over worry?';
+
+  @override
+  String get ghq12Item3 => 'Felt that you are playing a useful part in things?';
+
+  @override
+  String get ghq12Item4 => 'Felt capable of making decisions about things?';
+
+  @override
+  String get ghq12Item5 => 'Felt constantly under strain?';
+
+  @override
+  String get ghq12Item6 => 'Felt you couldn\'t overcome your difficulties?';
+
+  @override
+  String get ghq12Item7 =>
+      'Been able to enjoy your normal day-to-day activities?';
+
+  @override
+  String get ghq12Item8 => 'Been able to face up to your problems?';
+
+  @override
+  String get ghq12Item9 => 'Been feeling unhappy and depressed?';
+
+  @override
+  String get ghq12Item10 => 'Been losing confidence in yourself?';
+
+  @override
+  String get ghq12Item11 => 'Been thinking of yourself as a worthless person?';
+
+  @override
+  String get ghq12Item12 =>
+      'Been feeling reasonably happy, all things considered?';
+
+  @override
+  String get ghq28Title => 'GHQ-28';
+
+  @override
+  String get ghq28Prompt =>
+      'Over the last few weeks, have you experienced the following?';
+
+  @override
+  String get ghq28Item1 => 'Been feeling perfectly well and in good health?';
+
+  @override
+  String get ghq28Item2 => 'Been feeling in need of a good tonic?';
+
+  @override
+  String get ghq28Item3 => 'Been feeling run down and out of sorts?';
+
+  @override
+  String get ghq28Item4 => 'Felt that you are ill?';
+
+  @override
+  String get ghq28Item5 => 'Been getting any pains in your head?';
+
+  @override
+  String get ghq28Item6 =>
+      'Been getting a feeling of tightness or pressure in your head?';
+
+  @override
+  String get ghq28Item7 => 'Been having hot or cold spells?';
+
+  @override
+  String get ghq28Item8 => 'Lost much sleep over worry?';
+
+  @override
+  String get ghq28Item9 => 'Had difficulty in staying asleep once you are off?';
+
+  @override
+  String get ghq28Item10 => 'Felt constantly under strain?';
+
+  @override
+  String get ghq28Item11 => 'Been getting edgy and bad-tempered?';
+
+  @override
+  String get ghq28Item12 =>
+      'Been getting scared or panicky for no good reason?';
+
+  @override
+  String get ghq28Item13 => 'Found everything getting on top of you?';
+
+  @override
+  String get ghq28Item14 => 'Been feeling nervous and strung-up all the time?';
+
+  @override
+  String get ghq28Item15 => 'Been managing to keep yourself busy and occupied?';
+
+  @override
+  String get ghq28Item16 => 'Been taking longer over the things you do?';
+
+  @override
+  String get ghq28Item17 => 'Felt on the whole you were doing things well?';
+
+  @override
+  String get ghq28Item18 =>
+      'Been satisfied with the way you\'ve carried out your task?';
+
+  @override
+  String get ghq28Item19 =>
+      'Felt that you are playing a useful part in things?';
+
+  @override
+  String get ghq28Item20 => 'Felt capable of making decisions about things?';
+
+  @override
+  String get ghq28Item21 => 'Been thinking of yourself as a worthless person?';
+
+  @override
+  String get ghq28Item22 => 'Felt that life is entirely hopeless?';
+
+  @override
+  String get ghq28Item23 => 'Felt that life isn\'t worth living?';
+
+  @override
+  String get ghq28Item24 =>
+      'Thought of the possibility that you might make away with yourself?';
+
+  @override
+  String get ghq28Item25 =>
+      'Found at times you couldn\'t do anything because your nerves were too bad?';
+
+  @override
+  String get ghq28Item26 =>
+      'Found yourself wishing you were dead and away from it all?';
+
+  @override
+  String get ghq28Item27 =>
+      'Found that the idea of taking your own life kept coming into your mind?';
+
+  @override
+  String get ghq28Item28 =>
+      'Found yourself feeling life is not worth the trouble?';
+
+  @override
   String questionProgress(int current, int total) {
     return 'Question $current of $total';
   }

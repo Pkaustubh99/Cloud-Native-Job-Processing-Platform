@@ -4,6 +4,10 @@ import 'test_ids.dart';
 abstract final class MetricRegistry {
   static List<String> keysForTest(String testId) {
     switch (testId) {
+      case TestIds.ghq12:
+        return _ghq12Keys();
+      case TestIds.ghq28:
+        return _ghq28Keys();
       case TestIds.phq9:
         return _phq9Keys();
       case TestIds.gad7:
@@ -31,6 +35,37 @@ abstract final class MetricRegistry {
     return [
       for (final id in TestIds.all) ...keysForTest(id),
     ];
+  }
+
+  static List<String> _ghq12Keys() {
+    final keys = <String>[
+      'ghq12_totalScore',
+      'ghq12_likertTotalScore',
+      'ghq12_totalDurationMs',
+      'ghq12_severityBand',
+    ];
+    for (var i = 1; i <= 12; i++) {
+      keys.addAll([
+        'ghq12_item_${i}_value',
+        'ghq12_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _ghq28Keys() {
+    final keys = <String>[
+      'ghq28_totalScore',
+      'ghq28_totalDurationMs',
+      'ghq28_severityBand',
+    ];
+    for (var i = 1; i <= 28; i++) {
+      keys.addAll([
+        'ghq28_item_${i}_value',
+        'ghq28_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
   }
 
   static List<String> _phq9Keys() {
@@ -228,6 +263,10 @@ abstract final class MetricRegistry {
     }
 
     if (key.endsWith('_value') && value is int && value >= 0 && value <= 3) {
+      if (key.startsWith('${TestIds.ghq12}_') ||
+          key.startsWith('${TestIds.ghq28}_')) {
+        return '$value — ${_ghq12OptionLabel(value)}';
+      }
       return '$value — ${_likertLabel(value)}';
     }
 
@@ -247,6 +286,17 @@ abstract final class MetricRegistry {
     }
     return 1000;
   }
+
+  static const _ghq12OptionLabels = [
+    'Not at all',
+    'No more than usual',
+    'Rather more than usual',
+    'Much more than usual',
+  ];
+
+  static String _ghq12OptionLabel(int value) => value < _ghq12OptionLabels.length
+      ? _ghq12OptionLabels[value]
+      : 'Unknown';
 
   static const _likertLabels = [
     'Not at all',

@@ -91,13 +91,41 @@ class PhysicianRepository {
         );
   }
 
+  Stream<Physician?> watchById(String physicianId) {
+    return _db
+        .collection(FirestoreCollections.physicians)
+        .doc(physicianId)
+        .snapshots()
+        .map(
+          (snap) => snap.exists
+              ? Physician.fromMap(snap.id, snap.data()!)
+              : null,
+        );
+  }
+
+  /// Authoritative enabled-test list for kiosk sessions (server only).
+  Future<List<String>> fetchEnabledTestIdsFromServer(String physicianId) async {
+    final doc = await _db
+        .collection(FirestoreCollections.physicians)
+        .doc(physicianId)
+        .get(const GetOptions(source: Source.server));
+    if (!doc.exists) {
+      throw StateError('Physician profile not found.');
+    }
+    return TestIds.kioskEnabledTestIdsFromPhysicianData(doc.data()!);
+  }
+
   Future<void> updateEnabledTests({
     required String physicianId,
     required List<String> testIds,
   }) {
-    return _db.collection(FirestoreCollections.physicians).doc(physicianId).update({
-      'enabledTestIds': testIds,
-    });
+    final normalized = TestIds.normalizeEnabledTestIds(testIds);
+    final ref =
+        _db.collection(FirestoreCollections.physicians).doc(physicianId);
+    return ref.set({
+      'enabledTestIds': normalized,
+      'enabledTests': FieldValue.delete(),
+    }, SetOptions(merge: true));
   }
 
   Future<void> updateMetricVisibility({

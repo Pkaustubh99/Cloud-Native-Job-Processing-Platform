@@ -32,9 +32,7 @@ class Physician {
       email: data['email'] as String? ?? '',
       displayName: data['displayName'] as String? ?? '',
       authUid: data['authUid'] as String? ?? '',
-      enabledTestIds: TestIds.parseEnabledTestIds(
-        data['enabledTestIds'] ?? data['enabledTests'],
-      ),
+      enabledTestIds: TestIds.enabledTestIdsFromPhysicianData(data),
       metricVisibility: Map<String, bool>.from(
         (data['metricVisibility'] as Map?)?.map(
               (k, v) => MapEntry(k.toString(), v == true),

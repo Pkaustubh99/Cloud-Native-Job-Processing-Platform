@@ -176,6 +176,294 @@ abstract class KioskLocalizations {
   /// **'ASRM (coming soon)'**
   String get asrmTitle;
 
+  /// No description provided for @ghq12Title.
+  ///
+  /// In en, this message translates to:
+  /// **'GHQ-12'**
+  String get ghq12Title;
+
+  /// No description provided for @ghq12Prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'We should like to know how your health has been in general over the past few weeks. Please answer all questions by selecting the option that best describes how you have been feeling.'**
+  String get ghq12Prompt;
+
+  /// No description provided for @ghq12NotAtAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at all'**
+  String get ghq12NotAtAll;
+
+  /// No description provided for @ghq12NoMoreThanUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'No more than usual'**
+  String get ghq12NoMoreThanUsual;
+
+  /// No description provided for @ghq12RatherMoreThanUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'Rather more than usual'**
+  String get ghq12RatherMoreThanUsual;
+
+  /// No description provided for @ghq12MuchMoreThanUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'Much more than usual'**
+  String get ghq12MuchMoreThanUsual;
+
+  /// No description provided for @ghq12Item1.
+  ///
+  /// In en, this message translates to:
+  /// **'Been able to concentrate on whatever you\'re doing?'**
+  String get ghq12Item1;
+
+  /// No description provided for @ghq12Item2.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost much sleep over worry?'**
+  String get ghq12Item2;
+
+  /// No description provided for @ghq12Item3.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt that you are playing a useful part in things?'**
+  String get ghq12Item3;
+
+  /// No description provided for @ghq12Item4.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt capable of making decisions about things?'**
+  String get ghq12Item4;
+
+  /// No description provided for @ghq12Item5.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt constantly under strain?'**
+  String get ghq12Item5;
+
+  /// No description provided for @ghq12Item6.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt you couldn\'t overcome your difficulties?'**
+  String get ghq12Item6;
+
+  /// No description provided for @ghq12Item7.
+  ///
+  /// In en, this message translates to:
+  /// **'Been able to enjoy your normal day-to-day activities?'**
+  String get ghq12Item7;
+
+  /// No description provided for @ghq12Item8.
+  ///
+  /// In en, this message translates to:
+  /// **'Been able to face up to your problems?'**
+  String get ghq12Item8;
+
+  /// No description provided for @ghq12Item9.
+  ///
+  /// In en, this message translates to:
+  /// **'Been feeling unhappy and depressed?'**
+  String get ghq12Item9;
+
+  /// No description provided for @ghq12Item10.
+  ///
+  /// In en, this message translates to:
+  /// **'Been losing confidence in yourself?'**
+  String get ghq12Item10;
+
+  /// No description provided for @ghq12Item11.
+  ///
+  /// In en, this message translates to:
+  /// **'Been thinking of yourself as a worthless person?'**
+  String get ghq12Item11;
+
+  /// No description provided for @ghq12Item12.
+  ///
+  /// In en, this message translates to:
+  /// **'Been feeling reasonably happy, all things considered?'**
+  String get ghq12Item12;
+
+  /// No description provided for @ghq28Title.
+  ///
+  /// In en, this message translates to:
+  /// **'GHQ-28'**
+  String get ghq28Title;
+
+  /// No description provided for @ghq28Prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the last few weeks, have you experienced the following?'**
+  String get ghq28Prompt;
+
+  /// No description provided for @ghq28Item1.
+  ///
+  /// In en, this message translates to:
+  /// **'Been feeling perfectly well and in good health?'**
+  String get ghq28Item1;
+
+  /// No description provided for @ghq28Item2.
+  ///
+  /// In en, this message translates to:
+  /// **'Been feeling in need of a good tonic?'**
+  String get ghq28Item2;
+
+  /// No description provided for @ghq28Item3.
+  ///
+  /// In en, this message translates to:
+  /// **'Been feeling run down and out of sorts?'**
+  String get ghq28Item3;
+
+  /// No description provided for @ghq28Item4.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt that you are ill?'**
+  String get ghq28Item4;
+
+  /// No description provided for @ghq28Item5.
+  ///
+  /// In en, this message translates to:
+  /// **'Been getting any pains in your head?'**
+  String get ghq28Item5;
+
+  /// No description provided for @ghq28Item6.
+  ///
+  /// In en, this message translates to:
+  /// **'Been getting a feeling of tightness or pressure in your head?'**
+  String get ghq28Item6;
+
+  /// No description provided for @ghq28Item7.
+  ///
+  /// In en, this message translates to:
+  /// **'Been having hot or cold spells?'**
+  String get ghq28Item7;
+
+  /// No description provided for @ghq28Item8.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost much sleep over worry?'**
+  String get ghq28Item8;
+
+  /// No description provided for @ghq28Item9.
+  ///
+  /// In en, this message translates to:
+  /// **'Had difficulty in staying asleep once you are off?'**
+  String get ghq28Item9;
+
+  /// No description provided for @ghq28Item10.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt constantly under strain?'**
+  String get ghq28Item10;
+
+  /// No description provided for @ghq28Item11.
+  ///
+  /// In en, this message translates to:
+  /// **'Been getting edgy and bad-tempered?'**
+  String get ghq28Item11;
+
+  /// No description provided for @ghq28Item12.
+  ///
+  /// In en, this message translates to:
+  /// **'Been getting scared or panicky for no good reason?'**
+  String get ghq28Item12;
+
+  /// No description provided for @ghq28Item13.
+  ///
+  /// In en, this message translates to:
+  /// **'Found everything getting on top of you?'**
+  String get ghq28Item13;
+
+  /// No description provided for @ghq28Item14.
+  ///
+  /// In en, this message translates to:
+  /// **'Been feeling nervous and strung-up all the time?'**
+  String get ghq28Item14;
+
+  /// No description provided for @ghq28Item15.
+  ///
+  /// In en, this message translates to:
+  /// **'Been managing to keep yourself busy and occupied?'**
+  String get ghq28Item15;
+
+  /// No description provided for @ghq28Item16.
+  ///
+  /// In en, this message translates to:
+  /// **'Been taking longer over the things you do?'**
+  String get ghq28Item16;
+
+  /// No description provided for @ghq28Item17.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt on the whole you were doing things well?'**
+  String get ghq28Item17;
+
+  /// No description provided for @ghq28Item18.
+  ///
+  /// In en, this message translates to:
+  /// **'Been satisfied with the way you\'ve carried out your task?'**
+  String get ghq28Item18;
+
+  /// No description provided for @ghq28Item19.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt that you are playing a useful part in things?'**
+  String get ghq28Item19;
+
+  /// No description provided for @ghq28Item20.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt capable of making decisions about things?'**
+  String get ghq28Item20;
+
+  /// No description provided for @ghq28Item21.
+  ///
+  /// In en, this message translates to:
+  /// **'Been thinking of yourself as a worthless person?'**
+  String get ghq28Item21;
+
+  /// No description provided for @ghq28Item22.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt that life is entirely hopeless?'**
+  String get ghq28Item22;
+
+  /// No description provided for @ghq28Item23.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt that life isn\'t worth living?'**
+  String get ghq28Item23;
+
+  /// No description provided for @ghq28Item24.
+  ///
+  /// In en, this message translates to:
+  /// **'Thought of the possibility that you might make away with yourself?'**
+  String get ghq28Item24;
+
+  /// No description provided for @ghq28Item25.
+  ///
+  /// In en, this message translates to:
+  /// **'Found at times you couldn\'t do anything because your nerves were too bad?'**
+  String get ghq28Item25;
+
+  /// No description provided for @ghq28Item26.
+  ///
+  /// In en, this message translates to:
+  /// **'Found yourself wishing you were dead and away from it all?'**
+  String get ghq28Item26;
+
+  /// No description provided for @ghq28Item27.
+  ///
+  /// In en, this message translates to:
+  /// **'Found that the idea of taking your own life kept coming into your mind?'**
+  String get ghq28Item27;
+
+  /// No description provided for @ghq28Item28.
+  ///
+  /// In en, this message translates to:
+  /// **'Found yourself feeling life is not worth the trouble?'**
+  String get ghq28Item28;
+
   /// No description provided for @questionProgress.
   ///
   /// In en, this message translates to:

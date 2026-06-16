@@ -1,6 +1,59 @@
 import '../gen_l10n/kiosk_localizations.dart';
 
 extension QuestionnaireStrings on KioskLocalizations {
+  List<String> get ghq12Items => [
+        ghq12Item1,
+        ghq12Item2,
+        ghq12Item3,
+        ghq12Item4,
+        ghq12Item5,
+        ghq12Item6,
+        ghq12Item7,
+        ghq12Item8,
+        ghq12Item9,
+        ghq12Item10,
+        ghq12Item11,
+        ghq12Item12,
+      ];
+
+  List<String> get ghq12Options => [
+        ghq12NotAtAll,
+        ghq12NoMoreThanUsual,
+        ghq12RatherMoreThanUsual,
+        ghq12MuchMoreThanUsual,
+      ];
+
+  List<String> get ghq28Items => [
+        ghq28Item1,
+        ghq28Item2,
+        ghq28Item3,
+        ghq28Item4,
+        ghq28Item5,
+        ghq28Item6,
+        ghq28Item7,
+        ghq28Item8,
+        ghq28Item9,
+        ghq28Item10,
+        ghq28Item11,
+        ghq28Item12,
+        ghq28Item13,
+        ghq28Item14,
+        ghq28Item15,
+        ghq28Item16,
+        ghq28Item17,
+        ghq28Item18,
+        ghq28Item19,
+        ghq28Item20,
+        ghq28Item21,
+        ghq28Item22,
+        ghq28Item23,
+        ghq28Item24,
+        ghq28Item25,
+        ghq28Item26,
+        ghq28Item27,
+        ghq28Item28,
+      ];
+
   List<String> get phq9Items => [
         phq9Item1,
         phq9Item2,
