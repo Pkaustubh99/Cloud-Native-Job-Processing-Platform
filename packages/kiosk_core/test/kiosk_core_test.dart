@@ -9,6 +9,7 @@ void main() {
   test('TestIds active sessions exclude asrm stub', () {
     expect(TestIds.activeForSessions, contains('phq9'));
     expect(TestIds.activeForSessions, contains(TestIds.k10));
+    expect(TestIds.activeForSessions, contains(TestIds.dass21));
     expect(TestIds.activeForSessions, isNot(contains('asrm')));
   });
 

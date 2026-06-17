@@ -629,7 +629,7 @@ abstract class KioskLocalizations {
   /// No description provided for @pssTitle.
   ///
   /// In en, this message translates to:
-  /// **'PSS'**
+  /// **'Perceived Stress Scale'**
   String get pssTitle;
 
   /// No description provided for @pssPrompt.
@@ -926,6 +926,570 @@ abstract class KioskLocalizations {
   /// **'Worthless?'**
   String get k10Item10;
 
+  /// No description provided for @dass21Title.
+  ///
+  /// In en, this message translates to:
+  /// **'DASS-21'**
+  String get dass21Title;
+
+  /// No description provided for @dass21Prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read each statement and select how much it applied to you over the past week.'**
+  String get dass21Prompt;
+
+  /// No description provided for @dass21NotAtAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not apply to me at all'**
+  String get dass21NotAtAll;
+
+  /// No description provided for @dass21SomeDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to me to some degree, or some of the time'**
+  String get dass21SomeDegree;
+
+  /// No description provided for @dass21ConsiderableDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to me to a considerable degree, or a good part of the time'**
+  String get dass21ConsiderableDegree;
+
+  /// No description provided for @dass21VeryMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to me very much, or most of the time'**
+  String get dass21VeryMuch;
+
+  /// No description provided for @dass21Item1.
+  ///
+  /// In en, this message translates to:
+  /// **'I found it hard to wind down'**
+  String get dass21Item1;
+
+  /// No description provided for @dass21Item2.
+  ///
+  /// In en, this message translates to:
+  /// **'I was aware of dryness of my mouth'**
+  String get dass21Item2;
+
+  /// No description provided for @dass21Item3.
+  ///
+  /// In en, this message translates to:
+  /// **'I couldn\'t seem to experience any positive feeling at all'**
+  String get dass21Item3;
+
+  /// No description provided for @dass21Item4.
+  ///
+  /// In en, this message translates to:
+  /// **'I experienced breathing difficulty (e.g. excessively rapid breathing, breathlessness in the absence of physical exertion)'**
+  String get dass21Item4;
+
+  /// No description provided for @dass21Item5.
+  ///
+  /// In en, this message translates to:
+  /// **'I found it difficult to work up the initiative to do things'**
+  String get dass21Item5;
+
+  /// No description provided for @dass21Item6.
+  ///
+  /// In en, this message translates to:
+  /// **'I tended to over-react to situations'**
+  String get dass21Item6;
+
+  /// No description provided for @dass21Item7.
+  ///
+  /// In en, this message translates to:
+  /// **'I experienced trembling (e.g. in the hands)'**
+  String get dass21Item7;
+
+  /// No description provided for @dass21Item8.
+  ///
+  /// In en, this message translates to:
+  /// **'I felt that I was using a lot of nervous energy'**
+  String get dass21Item8;
+
+  /// No description provided for @dass21Item9.
+  ///
+  /// In en, this message translates to:
+  /// **'I was worried about situations in which I might panic and make a fool of myself'**
+  String get dass21Item9;
+
+  /// No description provided for @dass21Item10.
+  ///
+  /// In en, this message translates to:
+  /// **'I felt that I had nothing to look forward to'**
+  String get dass21Item10;
+
+  /// No description provided for @dass21Item11.
+  ///
+  /// In en, this message translates to:
+  /// **'I found myself getting agitated'**
+  String get dass21Item11;
+
+  /// No description provided for @dass21Item12.
+  ///
+  /// In en, this message translates to:
+  /// **'I found it difficult to relax'**
+  String get dass21Item12;
+
+  /// No description provided for @dass21Item13.
+  ///
+  /// In en, this message translates to:
+  /// **'I felt down-hearted and blue'**
+  String get dass21Item13;
+
+  /// No description provided for @dass21Item14.
+  ///
+  /// In en, this message translates to:
+  /// **'I was intolerant of anything that kept me from getting on with what I was doing'**
+  String get dass21Item14;
+
+  /// No description provided for @dass21Item15.
+  ///
+  /// In en, this message translates to:
+  /// **'I felt I was close to panic'**
+  String get dass21Item15;
+
+  /// No description provided for @dass21Item16.
+  ///
+  /// In en, this message translates to:
+  /// **'I was unable to become enthusiastic about anything'**
+  String get dass21Item16;
+
+  /// No description provided for @dass21Item17.
+  ///
+  /// In en, this message translates to:
+  /// **'I felt I wasn\'t worth much as a person'**
+  String get dass21Item17;
+
+  /// No description provided for @dass21Item18.
+  ///
+  /// In en, this message translates to:
+  /// **'I felt that I was rather touchy'**
+  String get dass21Item18;
+
+  /// No description provided for @dass21Item19.
+  ///
+  /// In en, this message translates to:
+  /// **'I was aware of the action of my heart in the absence of physical exertion (e.g. sense of heart rate increase, heart missing a beat)'**
+  String get dass21Item19;
+
+  /// No description provided for @dass21Item20.
+  ///
+  /// In en, this message translates to:
+  /// **'I felt scared without any good reason'**
+  String get dass21Item20;
+
+  /// No description provided for @dass21Item21.
+  ///
+  /// In en, this message translates to:
+  /// **'I felt that life was meaningless'**
+  String get dass21Item21;
+
+  /// No description provided for @yesNoNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get yesNoNo;
+
+  /// No description provided for @yesNoYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yesNoYes;
+
+  /// No description provided for @auditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AUDIT'**
+  String get auditTitle;
+
+  /// No description provided for @auditPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Please answer the following questions about your use of alcoholic beverages during the past year.'**
+  String get auditPrompt;
+
+  /// No description provided for @auditFreqNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get auditFreqNever;
+
+  /// No description provided for @auditFreqMonthlyOrLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly or less'**
+  String get auditFreqMonthlyOrLess;
+
+  /// No description provided for @auditFreqTwoToFourPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'2–4 times a month'**
+  String get auditFreqTwoToFourPerMonth;
+
+  /// No description provided for @auditFreqTwoToThreePerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'2–3 times a week'**
+  String get auditFreqTwoToThreePerWeek;
+
+  /// No description provided for @auditFreqFourOrMorePerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'4 or more times a week'**
+  String get auditFreqFourOrMorePerWeek;
+
+  /// No description provided for @auditDrinksOneOrTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'1 or 2'**
+  String get auditDrinksOneOrTwo;
+
+  /// No description provided for @auditDrinksThreeOrFour.
+  ///
+  /// In en, this message translates to:
+  /// **'3 or 4'**
+  String get auditDrinksThreeOrFour;
+
+  /// No description provided for @auditDrinksFiveOrSix.
+  ///
+  /// In en, this message translates to:
+  /// **'5 or 6'**
+  String get auditDrinksFiveOrSix;
+
+  /// No description provided for @auditDrinksSevenToNine.
+  ///
+  /// In en, this message translates to:
+  /// **'7 to 9'**
+  String get auditDrinksSevenToNine;
+
+  /// No description provided for @auditDrinksTenOrMore.
+  ///
+  /// In en, this message translates to:
+  /// **'10 or more'**
+  String get auditDrinksTenOrMore;
+
+  /// No description provided for @auditConcernNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get auditConcernNo;
+
+  /// No description provided for @auditConcernYesNotLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, but not in the last year'**
+  String get auditConcernYesNotLastYear;
+
+  /// No description provided for @auditConcernYesLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, during the last year'**
+  String get auditConcernYesLastYear;
+
+  /// No description provided for @auditItem1.
+  ///
+  /// In en, this message translates to:
+  /// **'How often do you have a drink containing alcohol?'**
+  String get auditItem1;
+
+  /// No description provided for @auditItem2.
+  ///
+  /// In en, this message translates to:
+  /// **'How many drinks containing alcohol do you have on a typical day when you are drinking?'**
+  String get auditItem2;
+
+  /// No description provided for @auditItem3.
+  ///
+  /// In en, this message translates to:
+  /// **'How often do you have six or more drinks on one occasion?'**
+  String get auditItem3;
+
+  /// No description provided for @auditItem4.
+  ///
+  /// In en, this message translates to:
+  /// **'How often during the last year have you found that you were not able to stop drinking once you had started?'**
+  String get auditItem4;
+
+  /// No description provided for @auditItem5.
+  ///
+  /// In en, this message translates to:
+  /// **'How often during the last year have you failed to do what was normally expected of you because of drinking?'**
+  String get auditItem5;
+
+  /// No description provided for @auditItem6.
+  ///
+  /// In en, this message translates to:
+  /// **'How often during the last year have you needed a first drink in the morning to get yourself going after a heavy drinking session?'**
+  String get auditItem6;
+
+  /// No description provided for @auditItem7.
+  ///
+  /// In en, this message translates to:
+  /// **'How often during the last year have you had a feeling of guilt or remorse after drinking?'**
+  String get auditItem7;
+
+  /// No description provided for @auditItem8.
+  ///
+  /// In en, this message translates to:
+  /// **'How often during the last year have you been unable to remember what happened the night before because of your drinking?'**
+  String get auditItem8;
+
+  /// No description provided for @auditItem9.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you or someone else been injured because of your drinking?'**
+  String get auditItem9;
+
+  /// No description provided for @auditItem10.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a relative, friend, doctor, or other health worker been concerned about your drinking or suggested you cut down?'**
+  String get auditItem10;
+
+  /// No description provided for @dast10Title.
+  ///
+  /// In en, this message translates to:
+  /// **'DAST-10'**
+  String get dast10Title;
+
+  /// No description provided for @dast10Prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The following questions refer to your use of drugs (not including alcohol or tobacco) during the past 12 months.'**
+  String get dast10Prompt;
+
+  /// No description provided for @dast10Item1.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you used drugs other than those required for medical reasons?'**
+  String get dast10Item1;
+
+  /// No description provided for @dast10Item2.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you abuse more than one drug at a time?'**
+  String get dast10Item2;
+
+  /// No description provided for @dast10Item3.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you always able to stop using drugs when you want to?'**
+  String get dast10Item3;
+
+  /// No description provided for @dast10Item4.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you had blackouts or flashbacks as a result of drug use?'**
+  String get dast10Item4;
+
+  /// No description provided for @dast10Item5.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you feel bad or guilty about your drug use?'**
+  String get dast10Item5;
+
+  /// No description provided for @dast10Item6.
+  ///
+  /// In en, this message translates to:
+  /// **'Does your spouse (or parents) ever complain about your involvement with drugs?'**
+  String get dast10Item6;
+
+  /// No description provided for @dast10Item7.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you neglected your family because of your use of drugs?'**
+  String get dast10Item7;
+
+  /// No description provided for @dast10Item8.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you engaged in illegal activities in order to obtain drugs?'**
+  String get dast10Item8;
+
+  /// No description provided for @dast10Item9.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you ever experienced withdrawal symptoms when you stopped taking drugs?'**
+  String get dast10Item9;
+
+  /// No description provided for @dast10Item10.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you had medical problems as a result of your drug use?'**
+  String get dast10Item10;
+
+  /// No description provided for @srq20Title.
+  ///
+  /// In en, this message translates to:
+  /// **'SRQ-20'**
+  String get srq20Title;
+
+  /// No description provided for @srq20Prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'In the past 30 days, have you experienced the following?'**
+  String get srq20Prompt;
+
+  /// No description provided for @srq20Item1.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you often have headaches?'**
+  String get srq20Item1;
+
+  /// No description provided for @srq20Item2.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your appetite poor?'**
+  String get srq20Item2;
+
+  /// No description provided for @srq20Item3.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you sleep badly?'**
+  String get srq20Item3;
+
+  /// No description provided for @srq20Item4.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you easily frightened?'**
+  String get srq20Item4;
+
+  /// No description provided for @srq20Item5.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you feel nervous, tense or worried?'**
+  String get srq20Item5;
+
+  /// No description provided for @srq20Item6.
+  ///
+  /// In en, this message translates to:
+  /// **'Are your hands shaking?'**
+  String get srq20Item6;
+
+  /// No description provided for @srq20Item7.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have poor digestion?'**
+  String get srq20Item7;
+
+  /// No description provided for @srq20Item8.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have trouble thinking clearly?'**
+  String get srq20Item8;
+
+  /// No description provided for @srq20Item9.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you unhappy?'**
+  String get srq20Item9;
+
+  /// No description provided for @srq20Item10.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you cry more than usual?'**
+  String get srq20Item10;
+
+  /// No description provided for @srq20Item11.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you find it difficult to enjoy your daily activities?'**
+  String get srq20Item11;
+
+  /// No description provided for @srq20Item12.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you find it difficult to make decisions?'**
+  String get srq20Item12;
+
+  /// No description provided for @srq20Item13.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your daily work suffering? (Include work at home)'**
+  String get srq20Item13;
+
+  /// No description provided for @srq20Item14.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you unable to play a useful part in life?'**
+  String get srq20Item14;
+
+  /// No description provided for @srq20Item15.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you lost interest in things?'**
+  String get srq20Item15;
+
+  /// No description provided for @srq20Item16.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you feel you are a worthless person?'**
+  String get srq20Item16;
+
+  /// No description provided for @srq20Item17.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the future look hopeless?'**
+  String get srq20Item17;
+
+  /// No description provided for @srq20Item18.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you find it difficult to get on with people?'**
+  String get srq20Item18;
+
+  /// No description provided for @srq20Item19.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you feel tired all the time?'**
+  String get srq20Item19;
+
+  /// No description provided for @srq20Item20.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have uncomfortable feelings in your stomach?'**
+  String get srq20Item20;
+
+  /// No description provided for @cageAidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CAGE-AID'**
+  String get cageAidTitle;
+
+  /// No description provided for @cageAidPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Please answer the following questions about alcohol and drug use.'**
+  String get cageAidPrompt;
+
+  /// No description provided for @cageAidItem1.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you ever felt you ought to cut down on your drinking or drug use?'**
+  String get cageAidItem1;
+
+  /// No description provided for @cageAidItem2.
+  ///
+  /// In en, this message translates to:
+  /// **'Have people annoyed you by criticizing your drinking or drug use?'**
+  String get cageAidItem2;
+
+  /// No description provided for @cageAidItem3.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you felt bad or guilty about your drinking or drug use?'**
+  String get cageAidItem3;
+
+  /// No description provided for @cageAidItem4.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you ever had a drink or used drugs first thing in the morning to steady your nerves or get rid of a hangover?'**
+  String get cageAidItem4;
+
   /// No description provided for @gameStartChallenge.
   ///
   /// In en, this message translates to:
@@ -1141,6 +1705,288 @@ abstract class KioskLocalizations {
   /// In en, this message translates to:
   /// **'Subtract 7 from'**
   String get countingSubtractFrom;
+
+  /// No description provided for @gameAccuracyPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% accuracy'**
+  String gameAccuracyPercent(int percent);
+
+  /// No description provided for @middleFishBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention'**
+  String get middleFishBadge;
+
+  /// No description provided for @middleFishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle Fish'**
+  String get middleFishTitle;
+
+  /// No description provided for @middleFishInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your eyes on the + at the center of the screen.\n\nRespond quickly to show which way the middle fish is swimming.\n\nTap the left or right side of the screen as soon as the fish appear.'**
+  String get middleFishInstructions;
+
+  /// No description provided for @middleFishStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the center'**
+  String get middleFishStep1Title;
+
+  /// No description provided for @middleFishStep1Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your eyes on the + at the center. It stays in the same place throughout the game.'**
+  String get middleFishStep1Desc;
+
+  /// No description provided for @middleFishStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the middle fish'**
+  String get middleFishStep2Title;
+
+  /// No description provided for @middleFishStep2Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue arrows appear above the +. Only the middle arrow matters — ignore the others.'**
+  String get middleFishStep2Desc;
+
+  /// No description provided for @middleFishStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap left or right'**
+  String get middleFishStep3Title;
+
+  /// No description provided for @middleFishStep3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the left side of the screen if the middle fish points left. Tap the right side if it points right.'**
+  String get middleFishStep3Desc;
+
+  /// No description provided for @middleFishGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle Fish'**
+  String get middleFishGameTitle;
+
+  /// No description provided for @middleFishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap left or right for the middle fish direction'**
+  String get middleFishHint;
+
+  /// No description provided for @middleFishTapLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get middleFishTapLeft;
+
+  /// No description provided for @middleFishTapRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get middleFishTapRight;
+
+  /// No description provided for @middleFishPracticePass.
+  ///
+  /// In en, this message translates to:
+  /// **'Good job! Let\'s start the main task.'**
+  String get middleFishPracticePass;
+
+  /// No description provided for @middleFishPracticeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice again — aim for at least 50% correct.'**
+  String get middleFishPracticeRetry;
+
+  /// No description provided for @middleFishTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get middleFishTryAgain;
+
+  /// No description provided for @twoTapBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing'**
+  String get twoTapBadge;
+
+  /// No description provided for @twoTapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two Tap'**
+  String get twoTapTitle;
+
+  /// No description provided for @twoTapInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Close your eyes and tap after every two breaths for about 2 minutes. Breathe as usual.'**
+  String get twoTapInstructions;
+
+  /// No description provided for @twoTapTapAnywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere on the screen'**
+  String get twoTapTapAnywhere;
+
+  /// No description provided for @twoTapStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe normally'**
+  String get twoTapStep1Title;
+
+  /// No description provided for @twoTapStep1Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Close your eyes and breathe at your normal pace. There is no need to change how you breathe.'**
+  String get twoTapStep1Desc;
+
+  /// No description provided for @twoTapStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap every two breaths'**
+  String get twoTapStep2Title;
+
+  /// No description provided for @twoTapStep2Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time you complete two breaths, tap anywhere on the screen once.'**
+  String get twoTapStep2Desc;
+
+  /// No description provided for @twoTapStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'One 2-minute round'**
+  String get twoTapStep3Title;
+
+  /// No description provided for @twoTapStep3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep tapping after every two breaths until the timer finishes.'**
+  String get twoTapStep3Desc;
+
+  /// No description provided for @twoTapGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two Tap'**
+  String get twoTapGameTitle;
+
+  /// No description provided for @twoTapBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a short break'**
+  String get twoTapBreak;
+
+  /// No description provided for @twoTapFocusScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% focus'**
+  String twoTapFocusScore(int percent);
+
+  /// No description provided for @twoTapBlockProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {current} of {total}'**
+  String twoTapBlockProgress(int current, int total);
+
+  /// No description provided for @twoTapTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after every two breaths'**
+  String get twoTapTapHint;
+
+  /// No description provided for @twoTapTapsRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} taps recorded'**
+  String twoTapTapsRecorded(int count);
+
+  /// No description provided for @twoTapEyesClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your eyes closed while tapping'**
+  String get twoTapEyesClosed;
+
+  /// No description provided for @luckyDoorBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision Making'**
+  String get luckyDoorBadge;
+
+  /// No description provided for @luckyDoorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky Door'**
+  String get luckyDoorTitle;
+
+  /// No description provided for @luckyDoorInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'You will see two doors.\n\nTap left or right to choose a door.\n\nYou will gain or lose coins at each door. Choose the lucky door.'**
+  String get luckyDoorInstructions;
+
+  /// No description provided for @luckyDoorGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky Door'**
+  String get luckyDoorGameTitle;
+
+  /// No description provided for @luckyDoorPracticeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough practice, let\'s get started!'**
+  String get luckyDoorPracticeDone;
+
+  /// No description provided for @luckyDoorTotalCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'You earned {coins} coins!'**
+  String luckyDoorTotalCoins(int coins);
+
+  /// No description provided for @luckyDoorMyCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'My coins'**
+  String get luckyDoorMyCoins;
+
+  /// No description provided for @luckyDoorStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Two doors'**
+  String get luckyDoorStep1Title;
+
+  /// No description provided for @luckyDoorStep1Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'You will see two doors. Tap the left or right side of the screen to choose one.'**
+  String get luckyDoorStep1Desc;
+
+  /// No description provided for @luckyDoorStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Gain or lose coins'**
+  String get luckyDoorStep2Title;
+
+  /// No description provided for @luckyDoorStep2Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Each door can add or subtract coins. Try to pick the luckier door.'**
+  String get luckyDoorStep2Desc;
+
+  /// No description provided for @luckyDoorStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your coins'**
+  String get luckyDoorStep3Title;
+
+  /// No description provided for @luckyDoorStep3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your running total is shown after each choice. Earn as many coins as you can.'**
+  String get luckyDoorStep3Desc;
 }
 
 class _KioskLocalizationsDelegate

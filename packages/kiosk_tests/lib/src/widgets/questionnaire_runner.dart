@@ -11,6 +11,9 @@ Future<Map<String, dynamic>> runQuestionnaire({
   required String prompt,
   required List<String> itemLabels,
   required List<String> optionLabels,
+  List<List<String>>? optionLabelsPerItem,
+  List<List<int>>? optionScoresPerItem,
+  bool Function(int itemIndex, List<int> priorScoredValues)? shouldSkipItem,
   int Function(List<int> rawValues)? scoreFromValues,
   String Function(int score)? severityBandForScore,
 }) async {
@@ -20,6 +23,20 @@ Future<Map<String, dynamic>> runQuestionnaire({
 
   for (var i = 0; i < itemLabels.length; i++) {
     final index = i + 1;
+    if (shouldSkipItem != null && shouldSkipItem(i, rawValues)) {
+      rawValues.add(0);
+      items.add({
+        'index': index,
+        'value': 0,
+        'skipped': true,
+        'responseTimeMs': 0,
+      });
+      continue;
+    }
+    final options = optionLabelsPerItem != null &&
+            i < optionLabelsPerItem.length
+        ? optionLabelsPerItem[i]
+        : optionLabels;
     final result = await Navigator.of(navigatorContext).push<QuestionAnswer>(
       MaterialPageRoute(
         builder: (_) => Localizations.override(
@@ -29,7 +46,7 @@ Future<Map<String, dynamic>> runQuestionnaire({
             title: title,
             prompt: prompt,
             itemLabel: itemLabels[i],
-            options: optionLabels,
+            options: options,
             questionIndex: index,
             totalQuestions: itemLabels.length,
             progress: index / itemLabels.length,
@@ -40,10 +57,17 @@ Future<Map<String, dynamic>> runQuestionnaire({
     if (result == null) {
       throw StateError('Questionnaire cancelled at item $index');
     }
-    rawValues.add(result.value);
+    final selectedIndex = result.value;
+    final scoredValue = optionScoresPerItem != null &&
+            i < optionScoresPerItem.length &&
+            selectedIndex < optionScoresPerItem[i].length
+        ? optionScoresPerItem[i][selectedIndex]
+        : selectedIndex;
+    rawValues.add(scoredValue);
     items.add({
       'index': index,
-      'value': result.value,
+      'value': scoredValue,
+      'selectedIndex': selectedIndex,
       'responseTimeMs': result.responseTimeMs,
     });
   }
@@ -131,6 +155,72 @@ int calculatePssScore(List<int> answers) {
   return total;
 }
 
+String pssSeverityLabel(int score) {
+  if (score <= 13) return 'low';
+  if (score <= 26) return 'moderate';
+  return 'high';
+}
+
+int calculateAuditScore(List<int> answers) =>
+    answers.fold<int>(0, (sum, value) => sum + value);
+
+String auditSeverityLabel(int score) {
+  if (score <= 7) return 'low_risk';
+  if (score <= 15) return 'hazardous';
+  if (score <= 19) return 'harmful';
+  return 'dependence';
+}
+
+int calculateDast10Score(List<int> answers) {
+  const yesPoints = {0, 1, 2, 3, 5, 8, 9};
+  const noPoints = {4, 6, 7};
+  var total = 0;
+  for (var i = 0; i < answers.length; i++) {
+    final value = answers[i];
+    if (yesPoints.contains(i) && value == 1) total++;
+    if (noPoints.contains(i) && value == 0) total++;
+  }
+  return total;
+}
+
+String dast10SeverityLabel(int score) {
+  if (score == 0) return 'none';
+  if (score <= 2) return 'low';
+  if (score <= 5) return 'moderate';
+  if (score <= 8) return 'substantial';
+  return 'severe';
+}
+
+int calculateSrq20Score(List<int> answers) =>
+    answers.where((value) => value == 1).length;
+
+String srq20SeverityLabel(int score) {
+  if (score < 8) return 'below_cutoff';
+  return 'probable_case';
+}
+
+int calculateCageAidScore(List<int> answers) =>
+    answers.where((value) => value == 1).length;
+
+String cageAidSeverityLabel(int score) {
+  if (score < 2) return 'negative_screen';
+  return 'positive_screen';
+}
+
+/// WHO AUDIT frequency scale scores (0–4) for items 1–8.
+const auditFrequencyScores = [0, 1, 2, 3, 4];
+
+/// WHO AUDIT injury/concern scale scores for items 9–10.
+const auditConcernScores = [0, 2, 4];
+
+/// Skips AUDIT Q2–Q3 when Q1 is "Never" (scored 0 per WHO guidance).
+bool auditShouldSkipItem(int itemIndex, List<int> priorScoredValues) {
+  if (itemIndex == 1 || itemIndex == 2) {
+    return priorScoredValues.isNotEmpty && priorScoredValues[0] == 0;
+  }
+  return false;
+}
+
 int calculateRsesScore(List<int> answers) {
   const negative = {2, 4, 7, 8, 9};
   var total = 0;
@@ -148,4 +238,61 @@ String k10SeverityLabel(int score) {
   if (score <= 24) return 'mild';
   if (score <= 29) return 'moderate';
   return 'severe';
+}
+
+/// DASS-21 subscale item indices (0-based).
+const _dass21DepressionItems = {2, 4, 9, 12, 15, 16, 20};
+const _dass21AnxietyItems = {1, 3, 6, 8, 14, 18, 19};
+const _dass21StressItems = {0, 5, 7, 10, 11, 13, 17};
+
+class Dass21Scores {
+  const Dass21Scores({
+    required this.depression,
+    required this.anxiety,
+    required this.stress,
+  });
+
+  final int depression;
+  final int anxiety;
+  final int stress;
+}
+
+int _dass21SubscaleSum(List<int> answers, Set<int> indices) {
+  var sum = 0;
+  for (final i in indices) {
+    sum += answers[i];
+  }
+  return sum * 2;
+}
+
+Dass21Scores calculateDass21Scores(List<int> answers) {
+  return Dass21Scores(
+    depression: _dass21SubscaleSum(answers, _dass21DepressionItems),
+    anxiety: _dass21SubscaleSum(answers, _dass21AnxietyItems),
+    stress: _dass21SubscaleSum(answers, _dass21StressItems),
+  );
+}
+
+String dass21DepressionSeverity(int score) {
+  if (score <= 9) return 'normal';
+  if (score <= 13) return 'mild';
+  if (score <= 20) return 'moderate';
+  if (score <= 27) return 'severe';
+  return 'extremely_severe';
+}
+
+String dass21AnxietySeverity(int score) {
+  if (score <= 7) return 'normal';
+  if (score <= 9) return 'mild';
+  if (score <= 14) return 'moderate';
+  if (score <= 19) return 'severe';
+  return 'extremely_severe';
+}
+
+String dass21StressSeverity(int score) {
+  if (score <= 14) return 'normal';
+  if (score <= 18) return 'mild';
+  if (score <= 25) return 'moderate';
+  if (score <= 33) return 'severe';
+  return 'extremely_severe';
 }

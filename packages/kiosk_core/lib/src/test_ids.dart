@@ -8,6 +8,11 @@ abstract final class TestIds {
   static const pss = 'pss';
   static const rses = 'rses';
   static const k10 = 'k10';
+  static const dass21 = 'dass21';
+  static const audit = 'audit';
+  static const dast10 = 'dast10';
+  static const srq20 = 'srq20';
+  static const cageAid = 'cageaid';
   static const asrm = 'asrm';
 
   // Cognitive games
@@ -15,10 +20,35 @@ abstract final class TestIds {
   static const attention = 'attention';
   static const memory = 'memory';
   static const counting = 'counting';
+  static const middleFish = 'middlefish';
+  static const twoTap = 'twotap';
+  static const luckyDoor = 'luckydoor';
 
-  static const questionnaires = [ghq12, ghq28, phq9, gad7, pss, rses, k10, asrm];
+  static const questionnaires = [
+    ghq12,
+    ghq28,
+    phq9,
+    gad7,
+    pss,
+    rses,
+    k10,
+    dass21,
+    audit,
+    dast10,
+    srq20,
+    cageAid,
+    asrm,
+  ];
 
-  static const games = [goNoGo, attention, memory, counting];
+  static const games = [
+    goNoGo,
+    attention,
+    memory,
+    counting,
+    middleFish,
+    twoTap,
+    luckyDoor,
+  ];
 
   static const all = [...questionnaires, ...games];
 
@@ -31,10 +61,18 @@ abstract final class TestIds {
     pss,
     rses,
     k10,
+    dass21,
+    audit,
+    dast10,
+    srq20,
+    cageAid,
     goNoGo,
     attention,
     memory,
     counting,
+    middleFish,
+    twoTap,
+    luckyDoor,
   ];
 
   static bool isActive(String id) => activeForSessions.contains(id);
@@ -61,6 +99,15 @@ abstract final class TestIds {
       'gad_7': gad7,
       'k-10': k10,
       'k_10': k10,
+      'dass-21': dass21,
+      'dass_21': dass21,
+      'dast-10': dast10,
+      'dast_10': dast10,
+      'srq-20': srq20,
+      'srq_20': srq20,
+      'cage-aid': cageAid,
+      'cage_aid': cageAid,
+      'cage aid': cageAid,
       'go-no-go': goNoGo,
       'go_nogo': goNoGo,
       'go-no go': goNoGo,
@@ -69,6 +116,9 @@ abstract final class TestIds {
       'digit span': memory,
       'digitspan': memory,
       'counting game': counting,
+      'middle fish': middleFish,
+      'two tap': twoTap,
+      'lucky door': luckyDoor,
     };
     return aliases[normalized];
   }
@@ -181,11 +231,21 @@ abstract final class TestIds {
       case gad7:
         return 'GAD-7';
       case pss:
-        return 'PSS';
+        return 'Perceived Stress Scale';
       case rses:
         return 'RSES';
       case k10:
         return 'K10';
+      case dass21:
+        return 'DASS-21';
+      case audit:
+        return 'AUDIT';
+      case dast10:
+        return 'DAST-10';
+      case srq20:
+        return 'SRQ-20';
+      case cageAid:
+        return 'CAGE-AID';
       case asrm:
         return 'ASRM';
       case goNoGo:
@@ -196,6 +256,12 @@ abstract final class TestIds {
         return 'Digit Span';
       case counting:
         return 'Counting Game';
+      case middleFish:
+        return 'Middle Fish';
+      case twoTap:
+        return 'Two Tap';
+      case luckyDoor:
+        return 'Lucky Door';
       default:
         return id.toUpperCase();
     }

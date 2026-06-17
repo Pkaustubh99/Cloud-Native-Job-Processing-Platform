@@ -18,6 +18,16 @@ abstract final class MetricRegistry {
         return _rsesKeys();
       case TestIds.k10:
         return _k10Keys();
+      case TestIds.dass21:
+        return _dass21Keys();
+      case TestIds.audit:
+        return _auditKeys();
+      case TestIds.dast10:
+        return _dast10Keys();
+      case TestIds.srq20:
+        return _srq20Keys();
+      case TestIds.cageAid:
+        return _cageAidKeys();
       case TestIds.asrm:
         return _asrmKeys();
       case TestIds.goNoGo:
@@ -28,6 +38,12 @@ abstract final class MetricRegistry {
         return _memoryKeys();
       case TestIds.counting:
         return _countingKeys();
+      case TestIds.middleFish:
+        return _middleFishKeys();
+      case TestIds.twoTap:
+        return _twoTapKeys();
+      case TestIds.luckyDoor:
+        return _luckyDoorKeys();
       default:
         return [];
     }
@@ -101,7 +117,11 @@ abstract final class MetricRegistry {
   }
 
   static List<String> _pssKeys() {
-    final keys = <String>['pss_totalScore', 'pss_totalDurationMs'];
+    final keys = <String>[
+      'pss_totalScore',
+      'pss_totalDurationMs',
+      'pss_severityBand',
+    ];
     for (var i = 1; i <= 10; i++) {
       keys.addAll([
         'pss_item_${i}_value',
@@ -132,6 +152,86 @@ abstract final class MetricRegistry {
       keys.addAll([
         'k10_item_${i}_value',
         'k10_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _dass21Keys() {
+    final keys = <String>[
+      'dass21_totalScore',
+      'dass21_depressionScore',
+      'dass21_anxietyScore',
+      'dass21_stressScore',
+      'dass21_depressionSeverity',
+      'dass21_anxietySeverity',
+      'dass21_stressSeverity',
+      'dass21_totalDurationMs',
+    ];
+    for (var i = 1; i <= 21; i++) {
+      keys.addAll([
+        'dass21_item_${i}_value',
+        'dass21_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _auditKeys() {
+    final keys = <String>[
+      'audit_totalScore',
+      'audit_totalDurationMs',
+      'audit_severityBand',
+    ];
+    for (var i = 1; i <= 10; i++) {
+      keys.addAll([
+        'audit_item_${i}_value',
+        'audit_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _dast10Keys() {
+    final keys = <String>[
+      'dast10_totalScore',
+      'dast10_totalDurationMs',
+      'dast10_severityBand',
+    ];
+    for (var i = 1; i <= 10; i++) {
+      keys.addAll([
+        'dast10_item_${i}_value',
+        'dast10_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _srq20Keys() {
+    final keys = <String>[
+      'srq20_totalScore',
+      'srq20_totalDurationMs',
+      'srq20_severityBand',
+    ];
+    for (var i = 1; i <= 20; i++) {
+      keys.addAll([
+        'srq20_item_${i}_value',
+        'srq20_item_${i}_responseTimeMs',
+      ]);
+    }
+    return keys;
+  }
+
+  static List<String> _cageAidKeys() {
+    final keys = <String>[
+      'cageaid_totalScore',
+      'cageaid_totalDurationMs',
+      'cageaid_severityBand',
+    ];
+    for (var i = 1; i <= 4; i++) {
+      keys.addAll([
+        'cageaid_item_${i}_value',
+        'cageaid_item_${i}_responseTimeMs',
       ]);
     }
     return keys;
@@ -191,6 +291,33 @@ abstract final class MetricRegistry {
         'counting_accuracy',
         'counting_totalTime',
         'counting_totalDurationMs',
+      ];
+
+  static List<String> _middleFishKeys() => [
+        'middlefish_totalTrials',
+        'middlefish_correctTrials',
+        'middlefish_accuracy',
+        'middlefish_averageReactionTime',
+        'middlefish_congruentAccuracy',
+        'middlefish_incongruentAccuracy',
+        'middlefish_practiceAttempts',
+        'middlefish_totalDurationMs',
+      ];
+
+  static List<String> _twoTapKeys() => [
+        'twotap_totalBlocks',
+        'twotap_focusScore',
+        'twotap_totalTaps',
+        'twotap_averageReactionTime',
+        'twotap_totalDurationMs',
+      ];
+
+  static List<String> _luckyDoorKeys() => [
+        'luckydoor_totalTrials',
+        'luckydoor_totalCoins',
+        'luckydoor_rareLossChoices',
+        'luckydoor_rareGainChoices',
+        'luckydoor_totalDurationMs',
       ];
 
   /// Filters [metrics] map for physician view using flat visibility keys.
@@ -279,6 +406,10 @@ abstract final class MetricRegistry {
       return _titleCase(value.replaceAll('_', ' '));
     }
 
+    if (key.endsWith('Severity') && value is String) {
+      return _titleCase(value.replaceAll('_', ' '));
+    }
+
     if (key.endsWith('_value') && value is int && value >= 0 && value <= 4) {
       if (key.startsWith('${TestIds.ghq12}_') ||
           key.startsWith('${TestIds.ghq28}_')) {
@@ -287,6 +418,12 @@ abstract final class MetricRegistry {
       if (key.startsWith('${TestIds.k10}_') ||
           key.startsWith('${TestIds.pss}_')) {
         return '$value — ${_frequencyOptionLabel(value)}';
+      }
+      if (key.startsWith('${TestIds.dass21}_')) {
+        return '$value — ${_dass21OptionLabel(value)}';
+      }
+      if (_isYesNoItemKey(key) && (value == 0 || value == 1)) {
+        return '$value — ${_yesNoLabel(value)}';
       }
       if (value <= 3) {
         return '$value — ${_likertLabel(value)}';
@@ -299,8 +436,14 @@ abstract final class MetricRegistry {
   /// Sort order for metric cards (summary first, then items).
   static int displaySortOrder(String key) {
     if (key.endsWith('totalScore')) return 0;
-    if (key.endsWith('severityBand')) return 1;
-    if (key.endsWith('totalDurationMs')) return 2;
+    if (key.endsWith('depressionScore')) return 1;
+    if (key.endsWith('anxietyScore')) return 2;
+    if (key.endsWith('stressScore')) return 3;
+    if (key.endsWith('severityBand')) return 4;
+    if (key.endsWith('depressionSeverity')) return 5;
+    if (key.endsWith('anxietySeverity')) return 6;
+    if (key.endsWith('stressSeverity')) return 7;
+    if (key.endsWith('totalDurationMs')) return 8;
     final item = RegExp(r'item_(\d+)_(value|responseTimeMs)$').firstMatch(key);
     if (item != null) {
       final index = int.parse(item.group(1)!);
@@ -334,6 +477,27 @@ abstract final class MetricRegistry {
           ? _frequencyOptionLabels[value]
           : 'Unknown';
 
+  static const _dass21OptionLabels = [
+    'Did not apply to me at all',
+    'Applied to me to some degree, or some of the time',
+    'Applied to me to a considerable degree, or a good part of the time',
+    'Applied to me very much, or most of the time',
+  ];
+
+  static String _dass21OptionLabel(int value) =>
+      value < _dass21OptionLabels.length
+          ? _dass21OptionLabels[value]
+          : 'Unknown';
+
+  static bool _isYesNoItemKey(String key) {
+    return key.endsWith('_value') &&
+        (key.startsWith('${TestIds.dast10}_') ||
+            key.startsWith('${TestIds.srq20}_') ||
+            key.startsWith('${TestIds.cageAid}_'));
+  }
+
+  static String _yesNoLabel(int value) => value == 1 ? 'Yes' : 'No';
+
   static const _likertLabels = [
     'Not at all',
     'Several days',
@@ -362,6 +526,18 @@ abstract final class MetricRegistry {
         return 'Total duration';
       case 'severityBand':
         return 'Severity';
+      case 'depressionScore':
+        return 'Depression score';
+      case 'anxietyScore':
+        return 'Anxiety score';
+      case 'stressScore':
+        return 'Stress score';
+      case 'depressionSeverity':
+        return 'Depression severity';
+      case 'anxietySeverity':
+        return 'Anxiety severity';
+      case 'stressSeverity':
+        return 'Stress severity';
       default:
         return _titleCase(_splitCamel(suffix).join(' '));
     }

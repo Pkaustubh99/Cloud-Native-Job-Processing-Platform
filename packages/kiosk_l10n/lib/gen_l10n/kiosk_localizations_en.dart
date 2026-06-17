@@ -296,7 +296,7 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get gad7Item7 => 'Feeling afraid, as if something awful might happen';
 
   @override
-  String get pssTitle => 'PSS';
+  String get pssTitle => 'Perceived Stress Scale';
 
   @override
   String get pssPrompt => 'In the last month, how often have you…';
@@ -453,6 +453,326 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get k10Item10 => 'Worthless?';
 
   @override
+  String get dass21Title => 'DASS-21';
+
+  @override
+  String get dass21Prompt =>
+      'Please read each statement and select how much it applied to you over the past week.';
+
+  @override
+  String get dass21NotAtAll => 'Did not apply to me at all';
+
+  @override
+  String get dass21SomeDegree =>
+      'Applied to me to some degree, or some of the time';
+
+  @override
+  String get dass21ConsiderableDegree =>
+      'Applied to me to a considerable degree, or a good part of the time';
+
+  @override
+  String get dass21VeryMuch => 'Applied to me very much, or most of the time';
+
+  @override
+  String get dass21Item1 => 'I found it hard to wind down';
+
+  @override
+  String get dass21Item2 => 'I was aware of dryness of my mouth';
+
+  @override
+  String get dass21Item3 =>
+      'I couldn\'t seem to experience any positive feeling at all';
+
+  @override
+  String get dass21Item4 =>
+      'I experienced breathing difficulty (e.g. excessively rapid breathing, breathlessness in the absence of physical exertion)';
+
+  @override
+  String get dass21Item5 =>
+      'I found it difficult to work up the initiative to do things';
+
+  @override
+  String get dass21Item6 => 'I tended to over-react to situations';
+
+  @override
+  String get dass21Item7 => 'I experienced trembling (e.g. in the hands)';
+
+  @override
+  String get dass21Item8 => 'I felt that I was using a lot of nervous energy';
+
+  @override
+  String get dass21Item9 =>
+      'I was worried about situations in which I might panic and make a fool of myself';
+
+  @override
+  String get dass21Item10 => 'I felt that I had nothing to look forward to';
+
+  @override
+  String get dass21Item11 => 'I found myself getting agitated';
+
+  @override
+  String get dass21Item12 => 'I found it difficult to relax';
+
+  @override
+  String get dass21Item13 => 'I felt down-hearted and blue';
+
+  @override
+  String get dass21Item14 =>
+      'I was intolerant of anything that kept me from getting on with what I was doing';
+
+  @override
+  String get dass21Item15 => 'I felt I was close to panic';
+
+  @override
+  String get dass21Item16 =>
+      'I was unable to become enthusiastic about anything';
+
+  @override
+  String get dass21Item17 => 'I felt I wasn\'t worth much as a person';
+
+  @override
+  String get dass21Item18 => 'I felt that I was rather touchy';
+
+  @override
+  String get dass21Item19 =>
+      'I was aware of the action of my heart in the absence of physical exertion (e.g. sense of heart rate increase, heart missing a beat)';
+
+  @override
+  String get dass21Item20 => 'I felt scared without any good reason';
+
+  @override
+  String get dass21Item21 => 'I felt that life was meaningless';
+
+  @override
+  String get yesNoNo => 'No';
+
+  @override
+  String get yesNoYes => 'Yes';
+
+  @override
+  String get auditTitle => 'AUDIT';
+
+  @override
+  String get auditPrompt =>
+      'Please answer the following questions about your use of alcoholic beverages during the past year.';
+
+  @override
+  String get auditFreqNever => 'Never';
+
+  @override
+  String get auditFreqMonthlyOrLess => 'Monthly or less';
+
+  @override
+  String get auditFreqTwoToFourPerMonth => '2–4 times a month';
+
+  @override
+  String get auditFreqTwoToThreePerWeek => '2–3 times a week';
+
+  @override
+  String get auditFreqFourOrMorePerWeek => '4 or more times a week';
+
+  @override
+  String get auditDrinksOneOrTwo => '1 or 2';
+
+  @override
+  String get auditDrinksThreeOrFour => '3 or 4';
+
+  @override
+  String get auditDrinksFiveOrSix => '5 or 6';
+
+  @override
+  String get auditDrinksSevenToNine => '7 to 9';
+
+  @override
+  String get auditDrinksTenOrMore => '10 or more';
+
+  @override
+  String get auditConcernNo => 'No';
+
+  @override
+  String get auditConcernYesNotLastYear => 'Yes, but not in the last year';
+
+  @override
+  String get auditConcernYesLastYear => 'Yes, during the last year';
+
+  @override
+  String get auditItem1 => 'How often do you have a drink containing alcohol?';
+
+  @override
+  String get auditItem2 =>
+      'How many drinks containing alcohol do you have on a typical day when you are drinking?';
+
+  @override
+  String get auditItem3 =>
+      'How often do you have six or more drinks on one occasion?';
+
+  @override
+  String get auditItem4 =>
+      'How often during the last year have you found that you were not able to stop drinking once you had started?';
+
+  @override
+  String get auditItem5 =>
+      'How often during the last year have you failed to do what was normally expected of you because of drinking?';
+
+  @override
+  String get auditItem6 =>
+      'How often during the last year have you needed a first drink in the morning to get yourself going after a heavy drinking session?';
+
+  @override
+  String get auditItem7 =>
+      'How often during the last year have you had a feeling of guilt or remorse after drinking?';
+
+  @override
+  String get auditItem8 =>
+      'How often during the last year have you been unable to remember what happened the night before because of your drinking?';
+
+  @override
+  String get auditItem9 =>
+      'Have you or someone else been injured because of your drinking?';
+
+  @override
+  String get auditItem10 =>
+      'Has a relative, friend, doctor, or other health worker been concerned about your drinking or suggested you cut down?';
+
+  @override
+  String get dast10Title => 'DAST-10';
+
+  @override
+  String get dast10Prompt =>
+      'The following questions refer to your use of drugs (not including alcohol or tobacco) during the past 12 months.';
+
+  @override
+  String get dast10Item1 =>
+      'Have you used drugs other than those required for medical reasons?';
+
+  @override
+  String get dast10Item2 => 'Do you abuse more than one drug at a time?';
+
+  @override
+  String get dast10Item3 =>
+      'Are you always able to stop using drugs when you want to?';
+
+  @override
+  String get dast10Item4 =>
+      'Have you had blackouts or flashbacks as a result of drug use?';
+
+  @override
+  String get dast10Item5 => 'Do you feel bad or guilty about your drug use?';
+
+  @override
+  String get dast10Item6 =>
+      'Does your spouse (or parents) ever complain about your involvement with drugs?';
+
+  @override
+  String get dast10Item7 =>
+      'Have you neglected your family because of your use of drugs?';
+
+  @override
+  String get dast10Item8 =>
+      'Have you engaged in illegal activities in order to obtain drugs?';
+
+  @override
+  String get dast10Item9 =>
+      'Have you ever experienced withdrawal symptoms when you stopped taking drugs?';
+
+  @override
+  String get dast10Item10 =>
+      'Have you had medical problems as a result of your drug use?';
+
+  @override
+  String get srq20Title => 'SRQ-20';
+
+  @override
+  String get srq20Prompt =>
+      'In the past 30 days, have you experienced the following?';
+
+  @override
+  String get srq20Item1 => 'Do you often have headaches?';
+
+  @override
+  String get srq20Item2 => 'Is your appetite poor?';
+
+  @override
+  String get srq20Item3 => 'Do you sleep badly?';
+
+  @override
+  String get srq20Item4 => 'Are you easily frightened?';
+
+  @override
+  String get srq20Item5 => 'Do you feel nervous, tense or worried?';
+
+  @override
+  String get srq20Item6 => 'Are your hands shaking?';
+
+  @override
+  String get srq20Item7 => 'Do you have poor digestion?';
+
+  @override
+  String get srq20Item8 => 'Do you have trouble thinking clearly?';
+
+  @override
+  String get srq20Item9 => 'Are you unhappy?';
+
+  @override
+  String get srq20Item10 => 'Do you cry more than usual?';
+
+  @override
+  String get srq20Item11 =>
+      'Do you find it difficult to enjoy your daily activities?';
+
+  @override
+  String get srq20Item12 => 'Do you find it difficult to make decisions?';
+
+  @override
+  String get srq20Item13 =>
+      'Is your daily work suffering? (Include work at home)';
+
+  @override
+  String get srq20Item14 => 'Are you unable to play a useful part in life?';
+
+  @override
+  String get srq20Item15 => 'Have you lost interest in things?';
+
+  @override
+  String get srq20Item16 => 'Do you feel you are a worthless person?';
+
+  @override
+  String get srq20Item17 => 'Does the future look hopeless?';
+
+  @override
+  String get srq20Item18 => 'Do you find it difficult to get on with people?';
+
+  @override
+  String get srq20Item19 => 'Do you feel tired all the time?';
+
+  @override
+  String get srq20Item20 =>
+      'Do you have uncomfortable feelings in your stomach?';
+
+  @override
+  String get cageAidTitle => 'CAGE-AID';
+
+  @override
+  String get cageAidPrompt =>
+      'Please answer the following questions about alcohol and drug use.';
+
+  @override
+  String get cageAidItem1 =>
+      'Have you ever felt you ought to cut down on your drinking or drug use?';
+
+  @override
+  String get cageAidItem2 =>
+      'Have people annoyed you by criticizing your drinking or drug use?';
+
+  @override
+  String get cageAidItem3 =>
+      'Have you felt bad or guilty about your drinking or drug use?';
+
+  @override
+  String get cageAidItem4 =>
+      'Have you ever had a drink or used drugs first thing in the morning to steady your nerves or get rid of a hangover?';
+
+  @override
   String get gameStartChallenge => 'Start Challenge';
 
   @override
@@ -578,4 +898,169 @@ class KioskLocalizationsEn extends KioskLocalizations {
 
   @override
   String get countingSubtractFrom => 'Subtract 7 from';
+
+  @override
+  String gameAccuracyPercent(int percent) {
+    return '$percent% accuracy';
+  }
+
+  @override
+  String get middleFishBadge => 'Attention';
+
+  @override
+  String get middleFishTitle => 'Middle Fish';
+
+  @override
+  String get middleFishInstructions =>
+      'Keep your eyes on the + at the center of the screen.\n\nRespond quickly to show which way the middle fish is swimming.\n\nTap the left or right side of the screen as soon as the fish appear.';
+
+  @override
+  String get middleFishStep1Title => 'Watch the center';
+
+  @override
+  String get middleFishStep1Desc =>
+      'Keep your eyes on the + at the center. It stays in the same place throughout the game.';
+
+  @override
+  String get middleFishStep2Title => 'Find the middle fish';
+
+  @override
+  String get middleFishStep2Desc =>
+      'Blue arrows appear above the +. Only the middle arrow matters — ignore the others.';
+
+  @override
+  String get middleFishStep3Title => 'Tap left or right';
+
+  @override
+  String get middleFishStep3Desc =>
+      'Tap the left side of the screen if the middle fish points left. Tap the right side if it points right.';
+
+  @override
+  String get middleFishGameTitle => 'Middle Fish';
+
+  @override
+  String get middleFishHint =>
+      'Tap left or right for the middle fish direction';
+
+  @override
+  String get middleFishTapLeft => 'Left';
+
+  @override
+  String get middleFishTapRight => 'Right';
+
+  @override
+  String get middleFishPracticePass => 'Good job! Let\'s start the main task.';
+
+  @override
+  String get middleFishPracticeRetry =>
+      'Practice again — aim for at least 50% correct.';
+
+  @override
+  String get middleFishTryAgain => 'Try again';
+
+  @override
+  String get twoTapBadge => 'Breathing';
+
+  @override
+  String get twoTapTitle => 'Two Tap';
+
+  @override
+  String get twoTapInstructions =>
+      'Close your eyes and tap after every two breaths for about 2 minutes. Breathe as usual.';
+
+  @override
+  String get twoTapTapAnywhere => 'Tap anywhere on the screen';
+
+  @override
+  String get twoTapStep1Title => 'Breathe normally';
+
+  @override
+  String get twoTapStep1Desc =>
+      'Close your eyes and breathe at your normal pace. There is no need to change how you breathe.';
+
+  @override
+  String get twoTapStep2Title => 'Tap every two breaths';
+
+  @override
+  String get twoTapStep2Desc =>
+      'Each time you complete two breaths, tap anywhere on the screen once.';
+
+  @override
+  String get twoTapStep3Title => 'One 2-minute round';
+
+  @override
+  String get twoTapStep3Desc =>
+      'Keep tapping after every two breaths until the timer finishes.';
+
+  @override
+  String get twoTapGameTitle => 'Two Tap';
+
+  @override
+  String get twoTapBreak => 'Take a short break';
+
+  @override
+  String twoTapFocusScore(int percent) {
+    return '$percent% focus';
+  }
+
+  @override
+  String twoTapBlockProgress(int current, int total) {
+    return 'Block $current of $total';
+  }
+
+  @override
+  String get twoTapTapHint => 'Tap after every two breaths';
+
+  @override
+  String twoTapTapsRecorded(int count) {
+    return '$count taps recorded';
+  }
+
+  @override
+  String get twoTapEyesClosed => 'Keep your eyes closed while tapping';
+
+  @override
+  String get luckyDoorBadge => 'Decision Making';
+
+  @override
+  String get luckyDoorTitle => 'Lucky Door';
+
+  @override
+  String get luckyDoorInstructions =>
+      'You will see two doors.\n\nTap left or right to choose a door.\n\nYou will gain or lose coins at each door. Choose the lucky door.';
+
+  @override
+  String get luckyDoorGameTitle => 'Lucky Door';
+
+  @override
+  String get luckyDoorPracticeDone => 'Enough practice, let\'s get started!';
+
+  @override
+  String luckyDoorTotalCoins(int coins) {
+    return 'You earned $coins coins!';
+  }
+
+  @override
+  String get luckyDoorMyCoins => 'My coins';
+
+  @override
+  String get luckyDoorStep1Title => 'Two doors';
+
+  @override
+  String get luckyDoorStep1Desc =>
+      'You will see two doors. Tap the left or right side of the screen to choose one.';
+
+  @override
+  String get luckyDoorStep2Title => 'Gain or lose coins';
+
+  @override
+  String get luckyDoorStep2Desc =>
+      'Each door can add or subtract coins. Try to pick the luckier door.';
+
+  @override
+  String get luckyDoorStep3Title => 'Track your coins';
+
+  @override
+  String get luckyDoorStep3Desc =>
+      'Your running total is shown after each choice. Earn as many coins as you can.';
 }

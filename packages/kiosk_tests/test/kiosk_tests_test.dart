@@ -1,5 +1,6 @@
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_tests/kiosk_tests.dart';
+import 'package:kiosk_tests/src/widgets/questionnaire_runner.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -29,6 +30,56 @@ void main() {
 
   test('K10 questionnaire is active', () {
     expect(TestRegistry.get(TestIds.k10)?.isActive, isTrue);
+  });
+
+  test('DASS-21 questionnaire is active', () {
+    expect(TestRegistry.get(TestIds.dass21)?.isActive, isTrue);
+  });
+
+  test('substance and screening questionnaires are active', () {
+    expect(TestRegistry.get(TestIds.audit)?.isActive, isTrue);
+    expect(TestRegistry.get(TestIds.dast10)?.isActive, isTrue);
+    expect(TestRegistry.get(TestIds.srq20)?.isActive, isTrue);
+    expect(TestRegistry.get(TestIds.cageAid)?.isActive, isTrue);
+  });
+
+  test('NEAT cognitive games are active', () {
+    expect(TestRegistry.get(TestIds.middleFish)?.isActive, isTrue);
+    expect(TestRegistry.get(TestIds.twoTap)?.isActive, isTrue);
+    expect(TestRegistry.get(TestIds.luckyDoor)?.isActive, isTrue);
+  });
+
+  test('calculateDast10Score applies reverse scoring', () {
+    expect(
+      calculateDast10Score([1, 1, 1, 1, 0, 1, 0, 0, 0, 1]),
+      9,
+    );
+  });
+
+  test('calculateCageAidScore counts yes responses', () {
+    expect(calculateCageAidScore([1, 0, 1, 0]), 2);
+    expect(cageAidSeverityLabel(2), 'positive_screen');
+  });
+
+  test('auditShouldSkipItem skips Q2 and Q3 when Q1 is never', () {
+    expect(auditShouldSkipItem(0, []), isFalse);
+    expect(auditShouldSkipItem(1, [0]), isTrue);
+    expect(auditShouldSkipItem(2, [0]), isTrue);
+    expect(auditShouldSkipItem(1, [1]), isFalse);
+    expect(auditShouldSkipItem(2, [1, 0]), isFalse);
+  });
+
+  test('calculateDass21Scores applies x2 subscale scoring', () {
+    final scores = calculateDass21Scores(List<int>.filled(21, 0));
+    expect(scores.depression, 0);
+    expect(scores.anxiety, 0);
+    expect(scores.stress, 0);
+
+    final maxed = calculateDass21Scores(List<int>.filled(21, 3));
+    expect(scores.depression, 0);
+    expect(maxed.depression, 42);
+    expect(maxed.anxiety, 42);
+    expect(maxed.stress, 42);
   });
 
   test('resolveRunnableIds does not fall back to defaults', () {

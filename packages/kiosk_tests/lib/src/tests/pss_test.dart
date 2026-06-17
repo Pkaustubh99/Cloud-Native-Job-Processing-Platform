@@ -27,6 +27,7 @@ class PssTest implements KioskTest {
       itemLabels: l10n.pssItems,
       optionLabels: l10n.pssOptions,
       scoreFromValues: calculatePssScore,
+      severityBandForScore: pssSeverityLabel,
     );
     return TestRunResult(testId: id, metrics: metrics);
   }

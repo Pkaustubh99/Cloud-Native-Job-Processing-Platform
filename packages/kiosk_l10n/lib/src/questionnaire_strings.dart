@@ -138,6 +138,130 @@ extension QuestionnaireStrings on KioskLocalizations {
         k10AllOfTheTime,
       ];
 
+  List<String> get dass21Items => [
+        dass21Item1,
+        dass21Item2,
+        dass21Item3,
+        dass21Item4,
+        dass21Item5,
+        dass21Item6,
+        dass21Item7,
+        dass21Item8,
+        dass21Item9,
+        dass21Item10,
+        dass21Item11,
+        dass21Item12,
+        dass21Item13,
+        dass21Item14,
+        dass21Item15,
+        dass21Item16,
+        dass21Item17,
+        dass21Item18,
+        dass21Item19,
+        dass21Item20,
+        dass21Item21,
+      ];
+
+  List<String> get dass21Options => [
+        dass21NotAtAll,
+        dass21SomeDegree,
+        dass21ConsiderableDegree,
+        dass21VeryMuch,
+      ];
+
+  List<String> get yesNoOptions => [yesNoNo, yesNoYes];
+
+  List<String> get auditFrequencyOptions => [
+        auditFreqNever,
+        auditFreqMonthlyOrLess,
+        auditFreqTwoToFourPerMonth,
+        auditFreqTwoToThreePerWeek,
+        auditFreqFourOrMorePerWeek,
+      ];
+
+  List<String> get auditDrinkCountOptions => [
+        auditDrinksOneOrTwo,
+        auditDrinksThreeOrFour,
+        auditDrinksFiveOrSix,
+        auditDrinksSevenToNine,
+        auditDrinksTenOrMore,
+      ];
+
+  List<String> get auditConcernOptions => [
+        auditConcernNo,
+        auditConcernYesNotLastYear,
+        auditConcernYesLastYear,
+      ];
+
+  List<String> get auditItems => [
+        auditItem1,
+        auditItem2,
+        auditItem3,
+        auditItem4,
+        auditItem5,
+        auditItem6,
+        auditItem7,
+        auditItem8,
+        auditItem9,
+        auditItem10,
+      ];
+
+  List<List<String>> get auditOptionsPerItem => [
+        auditFrequencyOptions,
+        auditDrinkCountOptions,
+        auditFrequencyOptions,
+        auditFrequencyOptions,
+        auditFrequencyOptions,
+        auditFrequencyOptions,
+        auditFrequencyOptions,
+        auditFrequencyOptions,
+        auditConcernOptions,
+        auditConcernOptions,
+      ];
+
+  List<String> get dast10Items => [
+        dast10Item1,
+        dast10Item2,
+        dast10Item3,
+        dast10Item4,
+        dast10Item5,
+        dast10Item6,
+        dast10Item7,
+        dast10Item8,
+        dast10Item9,
+        dast10Item10,
+      ];
+
+  List<String> get srq20Items => [
+        srq20Item1,
+        srq20Item2,
+        srq20Item3,
+        srq20Item4,
+        srq20Item5,
+        srq20Item6,
+        srq20Item7,
+        srq20Item8,
+        srq20Item9,
+        srq20Item10,
+        srq20Item11,
+        srq20Item12,
+        srq20Item13,
+        srq20Item14,
+        srq20Item15,
+        srq20Item16,
+        srq20Item17,
+        srq20Item18,
+        srq20Item19,
+        srq20Item20,
+      ];
+
+  List<String> get cageAidItems => [
+        cageAidItem1,
+        cageAidItem2,
+        cageAidItem3,
+        cageAidItem4,
+      ];
+
   List<String> get likert4Options => [
         likertNotAtAll,
         likertSeveralDays,

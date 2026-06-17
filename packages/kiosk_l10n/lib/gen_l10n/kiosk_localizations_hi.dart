@@ -289,7 +289,7 @@ class KioskLocalizationsHi extends KioskLocalizations {
   String get gad7Item7 => 'डर महसूस करना जैसे कुछ बुरा हो सकता है';
 
   @override
-  String get pssTitle => 'PSS';
+  String get pssTitle => 'Perceived Stress Scale';
 
   @override
   String get pssPrompt => 'पिछले महीने में, आपने कितनी बार…';
@@ -444,6 +444,326 @@ class KioskLocalizationsHi extends KioskLocalizations {
   String get k10Item10 => 'बेकार महसूस करना';
 
   @override
+  String get dass21Title => 'DASS-21';
+
+  @override
+  String get dass21Prompt =>
+      'कृपया प्रत्येक कथन पढ़ें और चुनें कि पिछले सप्ताह में यह आप पर कितना लागू हुआ।';
+
+  @override
+  String get dass21NotAtAll => 'मुझ पर बिल्कुल लागू नहीं हुआ';
+
+  @override
+  String get dass21SomeDegree => 'कुछ हद तक या कभी-कभी लागू हुआ';
+
+  @override
+  String get dass21ConsiderableDegree => 'काफी हद तक या अधिकांश समय लागू हुआ';
+
+  @override
+  String get dass21VeryMuch => 'बहुत अधिक या लगभग हर समय लागू हुआ';
+
+  @override
+  String get dass21Item1 => 'मुझे शांत होना मुश्किल लगा';
+
+  @override
+  String get dass21Item2 => 'मुझे मुँह सूखने का अहसास हुआ';
+
+  @override
+  String get dass21Item3 => 'मुझे कोई सकारात्मक भावना ही नहीं आई';
+
+  @override
+  String get dass21Item4 =>
+      'मुझे साँस लेने में कठिनाई हुई (जैसे तेज़ साँस, बिना मेहनत के साँस फूलना)';
+
+  @override
+  String get dass21Item5 => 'मुझे काम शुरू करने की प्रेरणा जुटाना मुश्किल लगा';
+
+  @override
+  String get dass21Item6 =>
+      'मैं स्थितियों पर अधिक प्रतिक्रिया करता/करती रहा/रही';
+
+  @override
+  String get dass21Item7 => 'मुझे काँपने का अहसास हुआ (जैसे हाथों में)';
+
+  @override
+  String get dass21Item8 =>
+      'मुझे लगा कि मैं बहुत अधिक तंत्रिका ऊर्जा खर्च कर रहा/रही हूँ';
+
+  @override
+  String get dass21Item9 =>
+      'मुझे ऐसी स्थितियों की चिंता थी जहाँ मैं घबरा सकता/सकती हूँ और बेवकूफ़ बन सकता/सकती हूँ';
+
+  @override
+  String get dass21Item10 => 'मुझे लगा कि आगे देखने के लिए कुछ नहीं है';
+
+  @override
+  String get dass21Item11 => 'मैं अपने आप को बेचैन पाता/पाती रहा/रही';
+
+  @override
+  String get dass21Item12 => 'मुझे आराम करना मुश्किल लगा';
+
+  @override
+  String get dass21Item13 => 'मैं उदास और निराश महसूस करता/करती रहा/रही';
+
+  @override
+  String get dass21Item14 =>
+      'मुझे किसी भी चीज़ से बर्दाश्त नहीं हुआ जो मुझे काम करने से रोकती थी';
+
+  @override
+  String get dass21Item15 => 'मुझे लगा कि मैं घबराहट के करीब हूँ';
+
+  @override
+  String get dass21Item16 =>
+      'मैं किसी भी चीज़ के प्रति उत्साही नहीं हो पाया/पाई';
+
+  @override
+  String get dass21Item17 =>
+      'मुझे लगा कि मैं एक व्यक्ति के रूप में बहुत कम मूल्य का हूँ';
+
+  @override
+  String get dass21Item18 => 'मुझे लगा कि मैं काफी चिड़चिड़ा/संवेदनशील हूँ';
+
+  @override
+  String get dass21Item19 =>
+      'मुझे बिना मेहनत के दिल की धड़कन का अहसास हुआ (जैसे धड़कन तेज़ होना, धड़कन रुकना)';
+
+  @override
+  String get dass21Item20 => 'मुझे बिना कारण डर लगा';
+
+  @override
+  String get dass21Item21 => 'मुझे लगा कि जीवन निरर्थक है';
+
+  @override
+  String get yesNoNo => 'नहीं';
+
+  @override
+  String get yesNoYes => 'हाँ';
+
+  @override
+  String get auditTitle => 'AUDIT';
+
+  @override
+  String get auditPrompt =>
+      'कृपया पिछले एक वर्ष में शराब के सेवन के बारे में निम्न प्रश्नों के उत्तर दें।';
+
+  @override
+  String get auditFreqNever => 'कभी नहीं';
+
+  @override
+  String get auditFreqMonthlyOrLess => 'महीने में एक बार या कम';
+
+  @override
+  String get auditFreqTwoToFourPerMonth => 'महीने में 2–4 बार';
+
+  @override
+  String get auditFreqTwoToThreePerWeek => 'सप्ताह में 2–3 बार';
+
+  @override
+  String get auditFreqFourOrMorePerWeek => 'सप्ताह में 4 बार या अधिक';
+
+  @override
+  String get auditDrinksOneOrTwo => '1 या 2';
+
+  @override
+  String get auditDrinksThreeOrFour => '3 या 4';
+
+  @override
+  String get auditDrinksFiveOrSix => '5 या 6';
+
+  @override
+  String get auditDrinksSevenToNine => '7 से 9';
+
+  @override
+  String get auditDrinksTenOrMore => '10 या अधिक';
+
+  @override
+  String get auditConcernNo => 'नहीं';
+
+  @override
+  String get auditConcernYesNotLastYear => 'हाँ, लेकिन पिछले वर्ष में नहीं';
+
+  @override
+  String get auditConcernYesLastYear => 'हाँ, पिछले वर्ष में';
+
+  @override
+  String get auditItem1 => 'आप कितनी बार शराब युक्त पेय लेते हैं?';
+
+  @override
+  String get auditItem2 =>
+      'जब आप शराब पीते हैं, तो एक सामान्य दिन में कितने पेय लेते हैं?';
+
+  @override
+  String get auditItem3 => 'आप कितनी बार एक बार में छह या अधिक पेय लेते हैं?';
+
+  @override
+  String get auditItem4 =>
+      'पिछले वर्ष में कितनी बार आपने पाया कि शराब शुरू करने के बाद रोक नहीं पाए?';
+
+  @override
+  String get auditItem5 =>
+      'पिछले वर्ष में कितनी बार शराब के कारण आप अपेक्षित काम नहीं कर पाए?';
+
+  @override
+  String get auditItem6 =>
+      'पिछले वर्ष में कितनी बार भारी नशे के बाद सुबह पहला पेय लेने की जरूरत महसूस की?';
+
+  @override
+  String get auditItem7 =>
+      'पिछले वर्ष में कितनी बार शराब पीने के बाद अपराधबोध या पछतावा हुआ?';
+
+  @override
+  String get auditItem8 =>
+      'पिछले वर्ष में कितनी बार शराब के कारण रात को क्या हुआ याद न रहा?';
+
+  @override
+  String get auditItem9 =>
+      'क्या आप या किसी और को आपकी शराब पीने से चोट लगी है?';
+
+  @override
+  String get auditItem10 =>
+      'क्या किसी रिश्तेदार, मित्र, डॉक्टर या स्वास्थ्यकर्मी ने आपकी शराब पीने की चिंता जताई या कम करने को कहा?';
+
+  @override
+  String get dast10Title => 'DAST-10';
+
+  @override
+  String get dast10Prompt =>
+      'निम्न प्रश्न पिछले 12 महीनों में दवाओं (शराब और तंबाकू को छोड़कर) के उपयोग से संबंधित हैं।';
+
+  @override
+  String get dast10Item1 =>
+      'क्या आपने चिकित्सा कारणों को छोड़कर अन्य दवाएँ ली हैं?';
+
+  @override
+  String get dast10Item2 =>
+      'क्या आप एक समय में एक से अधिक दवाओं का दुरुपयोग करते हैं?';
+
+  @override
+  String get dast10Item3 =>
+      'क्या जब चाहें तब दवाओं का उपयोग बंद करने में सक्षम हैं?';
+
+  @override
+  String get dast10Item4 =>
+      'क्या दवा उपयोग के कारण ब्लैकआउट या फ्लैशबैक हुए हैं?';
+
+  @override
+  String get dast10Item5 =>
+      'क्या आप अपने दवा उपयोग पर बुरा या अपराधबोध महसूस करते हैं?';
+
+  @override
+  String get dast10Item6 =>
+      'क्या आपके जीवनसाथी (या माता-पिता) ने दवाओं से जुड़ाव पर शिकायत की है?';
+
+  @override
+  String get dast10Item7 =>
+      'क्या आपने दवाओं के उपयोग के कारण परिवार की उपेक्षा की है?';
+
+  @override
+  String get dast10Item8 =>
+      'क्या दवाएँ पाने के लिए आपने अवैध गतिविधियों में संलग्न हुए हैं?';
+
+  @override
+  String get dast10Item9 =>
+      'क्या दवाएँ बंद करने पर वापसी लक्षण (withdrawal) अनुभव किए हैं?';
+
+  @override
+  String get dast10Item10 =>
+      'क्या दवा उपयोग के कारण चिकित्सा समस्याएँ हुई हैं?';
+
+  @override
+  String get srq20Title => 'SRQ-20';
+
+  @override
+  String get srq20Prompt => 'पिछले 30 दिनों में, क्या आपने निम्न अनुभव किए?';
+
+  @override
+  String get srq20Item1 => 'क्या आपको अक्सर सिरदर्द होता है?';
+
+  @override
+  String get srq20Item2 => 'क्या आपकी भूख कम है?';
+
+  @override
+  String get srq20Item3 => 'क्या आपकी नींद खराब है?';
+
+  @override
+  String get srq20Item4 => 'क्या आप आसानी से डर जाते हैं?';
+
+  @override
+  String get srq20Item5 => 'क्या आप घबराहट, तनाव या चिंता महसूस करते हैं?';
+
+  @override
+  String get srq20Item6 => 'क्या आपके हाथ काँपते हैं?';
+
+  @override
+  String get srq20Item7 => 'क्या आपका पाचन खराब है?';
+
+  @override
+  String get srq20Item8 => 'क्या आपको स्पष्ट सोचने में कठिनाई होती है?';
+
+  @override
+  String get srq20Item9 => 'क्या आप दुखी हैं?';
+
+  @override
+  String get srq20Item10 => 'क्या आप सामान्य से अधिक रोते हैं?';
+
+  @override
+  String get srq20Item11 =>
+      'क्या आपको दैनिक गतिविधियों का आनंद लेना मुश्किल लगता है?';
+
+  @override
+  String get srq20Item12 => 'क्या आपको निर्णय लेना मुश्किल लगता है?';
+
+  @override
+  String get srq20Item13 =>
+      'क्या आपका दैनिक काम प्रभावित हो रहा है? (घर का काम शामिल)';
+
+  @override
+  String get srq20Item14 =>
+      'क्या आप जीवन में उपयोगी भूमिका निभाने में असमर्थ हैं?';
+
+  @override
+  String get srq20Item15 => 'क्या आपकी रुचि चीज़ों में कम हो गई है?';
+
+  @override
+  String get srq20Item16 => 'क्या आप खुद को बेकार व्यक्ति महसूस करते हैं?';
+
+  @override
+  String get srq20Item17 => 'क्या भविष्य निराशाजनक लगता है?';
+
+  @override
+  String get srq20Item18 =>
+      'क्या आपको लोगों के साथ मिलना-जुलना मुश्किल लगता है?';
+
+  @override
+  String get srq20Item19 => 'क्या आप हर समय थके हुए महसूस करते हैं?';
+
+  @override
+  String get srq20Item20 => 'क्या आपके पेट में असहज भावना होती है?';
+
+  @override
+  String get cageAidTitle => 'CAGE-AID';
+
+  @override
+  String get cageAidPrompt =>
+      'कृपया शराब और दवा उपयोग के बारे में निम्न प्रश्नों के उत्तर दें।';
+
+  @override
+  String get cageAidItem1 =>
+      'क्या आपने कभी लगा कि आपको शराब या दवाओं का सेवन कम करना चाहिए?';
+
+  @override
+  String get cageAidItem2 =>
+      'क्या लोगों ने आपकी शराब या दवा उपयोग की आलोचना करके आपको परेशान किया है?';
+
+  @override
+  String get cageAidItem3 =>
+      'क्या आपने अपने शराब या दवा उपयोग पर बुरा या अपराधबोध महसूस किया है?';
+
+  @override
+  String get cageAidItem4 =>
+      'क्या आपने कभी सुबह पहली चीज़ के रूप में शराब या दवाएँ लीं ताकि घबराहट शांत हो या hangover दूर हो?';
+
+  @override
   String get gameStartChallenge => 'चुनौती शुरू करें';
 
   @override
@@ -566,4 +886,169 @@ class KioskLocalizationsHi extends KioskLocalizations {
 
   @override
   String get countingSubtractFrom => '7 घटाएँ इससे';
+
+  @override
+  String gameAccuracyPercent(int percent) {
+    return '$percent% सटीकता';
+  }
+
+  @override
+  String get middleFishBadge => 'ध्यान';
+
+  @override
+  String get middleFishTitle => 'Middle Fish';
+
+  @override
+  String get middleFishInstructions =>
+      'स्क्रीन के बीच में + पर अपनी नज़र रखें।\n\nमछलियों के दिखते ही बीच वाली मछली की दिशा में जल्दी जवाब दें।\n\nस्क्रीन के बाएँ या दाएँ हिस्से पर टैप करें।';
+
+  @override
+  String get middleFishStep1Title => 'केंद्र पर ध्यान दें';
+
+  @override
+  String get middleFishStep1Desc =>
+      'स्क्रीन के बीच में + पर अपनी नज़र रखें। यह पूरे खेल में एक ही जगह रहता है।';
+
+  @override
+  String get middleFishStep2Title => 'बीच वाली मछली ढूँढें';
+
+  @override
+  String get middleFishStep2Desc =>
+      '+ के ऊपर नीले तीर दिखेंगे। केवल बीच वाले तीर पर ध्यान दें — बाकी को नज़रअंदाज़ करें।';
+
+  @override
+  String get middleFishStep3Title => 'बाएँ या दाएँ टैप करें';
+
+  @override
+  String get middleFishStep3Desc =>
+      'अगर बीच वाली मछली बाएँ है तो स्क्रीन के बाएँ हिस्से पर टैप करें। दाएँ हो तो दाएँ हिस्से पर टैप करें।';
+
+  @override
+  String get middleFishGameTitle => 'Middle Fish';
+
+  @override
+  String get middleFishHint =>
+      'बीच वाली मछली की दिशा के लिए बाएँ या दाएँ टैप करें';
+
+  @override
+  String get middleFishTapLeft => 'बाएँ';
+
+  @override
+  String get middleFishTapRight => 'दाएँ';
+
+  @override
+  String get middleFishPracticePass => 'अच्छा काम! अब मुख्य कार्य शुरू करें।';
+
+  @override
+  String get middleFishPracticeRetry =>
+      'फिर अभ्यास करें — कम से कम 50% सही उत्तर का लक्ष्य रखें।';
+
+  @override
+  String get middleFishTryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get twoTapBadge => 'श्वास';
+
+  @override
+  String get twoTapTitle => 'Two Tap';
+
+  @override
+  String get twoTapInstructions =>
+      'आँखें बंद करें और लगभग 2 मिनट तक हर दो साँसों के बाद टैप करें। सामान्य रूप से साँस लें।';
+
+  @override
+  String get twoTapTapAnywhere => 'स्क्रीन पर कहीं भी टैप करें';
+
+  @override
+  String get twoTapStep1Title => 'सामान्य साँस लें';
+
+  @override
+  String get twoTapStep1Desc =>
+      'आँखें बंद करें और अपनी सामान्य गति से साँस लें। साँस बदलने की जरूरत नहीं है।';
+
+  @override
+  String get twoTapStep2Title => 'हर दो साँसों पर टैप';
+
+  @override
+  String get twoTapStep2Desc =>
+      'जब भी दो साँस पूरी हों, स्क्रीन पर कहीं भी एक बार टैप करें।';
+
+  @override
+  String get twoTapStep3Title => 'एक 2-मिनट राउंड';
+
+  @override
+  String get twoTapStep3Desc =>
+      'टाइमर खत्म होने तक हर दो साँसों के बाद टैप करते रहें।';
+
+  @override
+  String get twoTapGameTitle => 'Two Tap';
+
+  @override
+  String get twoTapBreak => 'थोड़ा विराम लें';
+
+  @override
+  String twoTapFocusScore(int percent) {
+    return '$percent% फोकस';
+  }
+
+  @override
+  String twoTapBlockProgress(int current, int total) {
+    return 'ब्लॉक $current / $total';
+  }
+
+  @override
+  String get twoTapTapHint => 'हर दो साँसों के बाद टैप करें';
+
+  @override
+  String twoTapTapsRecorded(int count) {
+    return '$count टैप दर्ज';
+  }
+
+  @override
+  String get twoTapEyesClosed => 'टैप करते समय आँखें बंद रखें';
+
+  @override
+  String get luckyDoorBadge => 'निर्णय';
+
+  @override
+  String get luckyDoorTitle => 'Lucky Door';
+
+  @override
+  String get luckyDoorInstructions =>
+      'आपको दो दरवाज़े दिखेंगे।\n\nबाएँ या दाएँ टैप करके दरवाज़ा चुनें।\n\nहर दरवाज़े पर सिक्के मिलेंगे या खोएँगे। भाग्यशाली दरवाज़ा चुनें।';
+
+  @override
+  String get luckyDoorGameTitle => 'Lucky Door';
+
+  @override
+  String get luckyDoorPracticeDone => 'अभ्यास पर्याप्त है, शुरू करें!';
+
+  @override
+  String luckyDoorTotalCoins(int coins) {
+    return 'आपने $coins सिक्के कमाए!';
+  }
+
+  @override
+  String get luckyDoorMyCoins => 'मेरे सिक्के';
+
+  @override
+  String get luckyDoorStep1Title => 'दो दरवाज़े';
+
+  @override
+  String get luckyDoorStep1Desc =>
+      'आपको दो दरवाज़े दिखेंगे। चुनने के लिए स्क्रीन के बाएँ या दाएँ टैप करें।';
+
+  @override
+  String get luckyDoorStep2Title => 'सिक्के मिलें या खोएँ';
+
+  @override
+  String get luckyDoorStep2Desc =>
+      'हर दरवाज़े से सिक्के बढ़ या घट सकते हैं। भाग्यशाली दरवाज़ा चुनने की कोशिश करें।';
+
+  @override
+  String get luckyDoorStep3Title => 'सिक्के देखें';
+
+  @override
+  String get luckyDoorStep3Desc =>
+      'हर चुनाव के बाद आपका कुल योग दिखता है। जितने हो सकें उतने सिक्के कमाएँ।';
 }
