@@ -50,11 +50,15 @@ void main() {
     expect(TestRegistry.get(TestIds.luckyDoor)?.isActive, isTrue);
   });
 
-  test('lucky door reward sets are zero-EV premade schedules', () {
+  test('lucky door reward sets are premade schedules with correct payoffs', () {
     expect(luckyDoorRewardSets.length, greaterThanOrEqualTo(5));
     expect(luckyDoorRewardSets.length, lessThanOrEqualTo(10));
     for (final set in luckyDoorRewardSets) {
-      expect(isValidLuckyDoorRewardSet(set), isTrue);
+      expect(isValidLuckyDoorRewardSet(set, luckyDoorBlock1Profile), isTrue);
+    }
+    expect(luckyDoorBlock2RewardSets.length, 8);
+    for (final set in luckyDoorBlock2RewardSets) {
+      expect(isValidLuckyDoorRewardSet(set, luckyDoorBlock2Profile), isTrue);
     }
   });
 

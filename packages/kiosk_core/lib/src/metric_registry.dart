@@ -318,6 +318,7 @@ abstract final class MetricRegistry {
         'luckydoor_rareLossChoices',
         'luckydoor_rareGainChoices',
         'luckydoor_rewardSetId',
+        'luckydoor_block2RewardSetId',
         'luckydoor_totalDurationMs',
       ];
 

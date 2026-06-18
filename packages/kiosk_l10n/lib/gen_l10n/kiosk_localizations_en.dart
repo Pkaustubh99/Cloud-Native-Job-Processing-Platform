@@ -1079,4 +1079,13 @@ class KioskLocalizationsEn extends KioskLocalizations {
   @override
   String get luckyDoorStep3Desc =>
       'Your running total is shown after each choice. Earn as many coins as you can.';
+
+  @override
+  String luckyDoorBlockStartTitle(int block, int total) {
+    return 'Block $block of $total';
+  }
+
+  @override
+  String get luckyDoorBlock2Message =>
+      'A new set of treasure chests is ready. The coin rewards may work differently in this block. Take a moment, then continue when you are ready.';
 }

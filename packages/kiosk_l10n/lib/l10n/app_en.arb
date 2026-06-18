@@ -384,5 +384,13 @@
   "luckyDoorStep2Title": "Gain or lose coins",
   "luckyDoorStep2Desc": "Each chest can add or subtract coins. Try to pick the luckier chest.",
   "luckyDoorStep3Title": "Track your coins",
-  "luckyDoorStep3Desc": "Your running total is shown after each choice. Earn as many coins as you can."
+  "luckyDoorStep3Desc": "Your running total is shown after each choice. Earn as many coins as you can.",
+  "luckyDoorBlockStartTitle": "Block {block} of {total}",
+  "@luckyDoorBlockStartTitle": {
+    "placeholders": {
+      "block": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "luckyDoorBlock2Message": "A new set of treasure chests is ready. The coin rewards may work differently in this block. Take a moment, then continue when you are ready."
 }

@@ -2017,6 +2017,18 @@ abstract class KioskLocalizations {
   /// In en, this message translates to:
   /// **'Your running total is shown after each choice. Earn as many coins as you can.'**
   String get luckyDoorStep3Desc;
+
+  /// No description provided for @luckyDoorBlockStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {block} of {total}'**
+  String luckyDoorBlockStartTitle(int block, int total);
+
+  /// No description provided for @luckyDoorBlock2Message.
+  ///
+  /// In en, this message translates to:
+  /// **'A new set of treasure chests is ready. The coin rewards may work differently in this block. Take a moment, then continue when you are ready.'**
+  String get luckyDoorBlock2Message;
 }
 
 class _KioskLocalizationsDelegate

@@ -1066,4 +1066,13 @@ class KioskLocalizationsHi extends KioskLocalizations {
   @override
   String get luckyDoorStep3Desc =>
       'हर चुनाव के बाद आपका कुल योग दिखता है। जितने हो सकें उतने सिक्के कमाएँ।';
+
+  @override
+  String luckyDoorBlockStartTitle(int block, int total) {
+    return 'ब्लॉक $block / $total';
+  }
+
+  @override
+  String get luckyDoorBlock2Message =>
+      'खजाने के नए संदूक तैयार हैं। इस ब्लॉक में सिक्कों के इनाम अलग हो सकते हैं। थोड़ा रुकें, फिर जारी रखें।';
 }
