@@ -231,6 +231,8 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
     _runStep(_TrialStep.postFixation);
   }
 
+  int _rewardUnits(int amount) => max(1, amount.abs() ~/ 10);
+
   Map<String, dynamic> _metrics() => {
         'totalTrials': luckyDoorTrialsPerBlock * luckyDoorBlockCount,
         'totalCoins': _totalCoins,
@@ -363,14 +365,9 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
               onRight: () => _choose(true),
             ),
           _TrialStep.reveal => _DoorReveal(chosenRight: _chosen == _current?.rightKind),
-          _TrialStep.outcome => Text(
-              '${(_lastOutcome ?? 0) >= 0 ? '+' : ''}${_lastOutcome ?? 0}',
-              style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    color: (_lastOutcome ?? 0) >= 0
-                        ? MindCheckColors.success
-                        : MindCheckColors.error,
-                    fontWeight: FontWeight.bold,
-                  ),
+          _TrialStep.outcome => _OutcomeVisual(
+              amount: _lastOutcome ?? 0,
+              unitCount: _rewardUnits(_lastOutcome ?? 0),
             ),
           _TrialStep.tally => Column(
               mainAxisSize: MainAxisSize.min,
@@ -454,7 +451,7 @@ class _DoorButton extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.door_front_door, color: Colors.white, size: 48),
+              const Icon(Icons.inventory_2, color: Colors.white, size: 48),
               const SizedBox(height: 8),
               Text(
                 label,
@@ -467,6 +464,59 @@ class _DoorButton extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _OutcomeVisual extends StatelessWidget {
+  const _OutcomeVisual({
+    required this.amount,
+    required this.unitCount,
+  });
+
+  final int amount;
+  final int unitCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final positive = amount >= 0;
+    final icon = positive ? Icons.shopping_bag : Icons.science;
+    final iconColor = positive ? const Color(0xFFF59E0B) : MindCheckColors.error;
+    final label = '${positive ? '+' : ''}$amount';
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.85, end: 1.0),
+      duration: const Duration(milliseconds: 360),
+      curve: Curves.easeOutBack,
+      builder: (context, scale, child) {
+        return Transform.scale(scale: scale, child: child);
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                  color: positive ? MindCheckColors.success : MindCheckColors.error,
+                  fontWeight: FontWeight.bold,
+                ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = 0; i < unitCount; i++)
+                Icon(
+                  icon,
+                  size: 28,
+                  color: iconColor,
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }

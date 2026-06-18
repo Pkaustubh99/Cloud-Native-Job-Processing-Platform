@@ -363,9 +363,9 @@
   },
   "twoTapEyesClosed": "Keep your eyes closed while tapping",
   "luckyDoorBadge": "Decision Making",
-  "luckyDoorTitle": "Lucky Door",
-  "luckyDoorInstructions": "You will see two doors.\n\nTap left or right to choose a door.\n\nYou will gain or lose coins at each door. Choose the lucky door.",
-  "luckyDoorGameTitle": "Lucky Door",
+  "luckyDoorTitle": "Lucky Treasure",
+  "luckyDoorInstructions": "You will see two treasure chests.\n\nTap left or right to choose a chest.\n\nYou will gain or lose coins at each chest. Choose the lucky treasure.",
+  "luckyDoorGameTitle": "Lucky Treasure",
   "luckyDoorPracticeDone": "Enough practice, let's get started!",
   "luckyDoorTotalCoins": "You earned {coins} coins!",
   "@luckyDoorTotalCoins": {
@@ -374,10 +374,10 @@
     }
   },
   "luckyDoorMyCoins": "My coins",
-  "luckyDoorStep1Title": "Two doors",
-  "luckyDoorStep1Desc": "You will see two doors. Tap the left or right side of the screen to choose one.",
+  "luckyDoorStep1Title": "Two treasure chests",
+  "luckyDoorStep1Desc": "You will see two chests. Tap the left or right side of the screen to choose one.",
   "luckyDoorStep2Title": "Gain or lose coins",
-  "luckyDoorStep2Desc": "Each door can add or subtract coins. Try to pick the luckier door.",
+  "luckyDoorStep2Desc": "Each chest can add or subtract coins. Try to pick the luckier chest.",
   "luckyDoorStep3Title": "Track your coins",
   "luckyDoorStep3Desc": "Your running total is shown after each choice. Earn as many coins as you can."
 }

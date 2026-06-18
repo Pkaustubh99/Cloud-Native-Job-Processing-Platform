@@ -206,7 +206,7 @@ class _TwoTapAnimatedDemoState extends State<TwoTapAnimatedDemo>
   }
 }
 
-/// Lucky door choice demo with highlight animation.
+/// Lucky treasure chest choice demo with highlight animation.
 class LuckyDoorAnimatedDemo extends StatefulWidget {
   const LuckyDoorAnimatedDemo({super.key});
 
@@ -267,7 +267,7 @@ class _DemoDoor extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.door_front_door, color: Colors.white, size: 36),
+          const Icon(Icons.inventory_2, color: Colors.white, size: 36),
           Text(
             label,
             style: const TextStyle(

@@ -1919,19 +1919,19 @@ abstract class KioskLocalizations {
   /// No description provided for @luckyDoorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Lucky Door'**
+  /// **'Lucky Treasure'**
   String get luckyDoorTitle;
 
   /// No description provided for @luckyDoorInstructions.
   ///
   /// In en, this message translates to:
-  /// **'You will see two doors.\n\nTap left or right to choose a door.\n\nYou will gain or lose coins at each door. Choose the lucky door.'**
+  /// **'You will see two treasure chests.\n\nTap left or right to choose a chest.\n\nYou will gain or lose coins at each chest. Choose the lucky treasure.'**
   String get luckyDoorInstructions;
 
   /// No description provided for @luckyDoorGameTitle.
   ///
   /// In en, this message translates to:
-  /// **'Lucky Door'**
+  /// **'Lucky Treasure'**
   String get luckyDoorGameTitle;
 
   /// No description provided for @luckyDoorPracticeDone.
@@ -1955,13 +1955,13 @@ abstract class KioskLocalizations {
   /// No description provided for @luckyDoorStep1Title.
   ///
   /// In en, this message translates to:
-  /// **'Two doors'**
+  /// **'Two treasure chests'**
   String get luckyDoorStep1Title;
 
   /// No description provided for @luckyDoorStep1Desc.
   ///
   /// In en, this message translates to:
-  /// **'You will see two doors. Tap the left or right side of the screen to choose one.'**
+  /// **'You will see two chests. Tap the left or right side of the screen to choose one.'**
   String get luckyDoorStep1Desc;
 
   /// No description provided for @luckyDoorStep2Title.
@@ -1973,7 +1973,7 @@ abstract class KioskLocalizations {
   /// No description provided for @luckyDoorStep2Desc.
   ///
   /// In en, this message translates to:
-  /// **'Each door can add or subtract coins. Try to pick the luckier door.'**
+  /// **'Each chest can add or subtract coins. Try to pick the luckier chest.'**
   String get luckyDoorStep2Desc;
 
   /// No description provided for @luckyDoorStep3Title.

@@ -261,7 +261,7 @@ abstract final class TestIds {
       case twoTap:
         return 'Two Tap';
       case luckyDoor:
-        return 'Lucky Door';
+        return 'Lucky Treasure';
       default:
         return id.toUpperCase();
     }

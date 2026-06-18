@@ -1023,14 +1023,14 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get luckyDoorBadge => 'Decision Making';
 
   @override
-  String get luckyDoorTitle => 'Lucky Door';
+  String get luckyDoorTitle => 'Lucky Treasure';
 
   @override
   String get luckyDoorInstructions =>
-      'You will see two doors.\n\nTap left or right to choose a door.\n\nYou will gain or lose coins at each door. Choose the lucky door.';
+      'You will see two treasure chests.\n\nTap left or right to choose a chest.\n\nYou will gain or lose coins at each chest. Choose the lucky treasure.';
 
   @override
-  String get luckyDoorGameTitle => 'Lucky Door';
+  String get luckyDoorGameTitle => 'Lucky Treasure';
 
   @override
   String get luckyDoorPracticeDone => 'Enough practice, let\'s get started!';
@@ -1044,18 +1044,18 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get luckyDoorMyCoins => 'My coins';
 
   @override
-  String get luckyDoorStep1Title => 'Two doors';
+  String get luckyDoorStep1Title => 'Two treasure chests';
 
   @override
   String get luckyDoorStep1Desc =>
-      'You will see two doors. Tap the left or right side of the screen to choose one.';
+      'You will see two chests. Tap the left or right side of the screen to choose one.';
 
   @override
   String get luckyDoorStep2Title => 'Gain or lose coins';
 
   @override
   String get luckyDoorStep2Desc =>
-      'Each door can add or subtract coins. Try to pick the luckier door.';
+      'Each chest can add or subtract coins. Try to pick the luckier chest.';
 
   @override
   String get luckyDoorStep3Title => 'Track your coins';

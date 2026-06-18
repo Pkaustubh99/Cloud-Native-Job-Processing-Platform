@@ -1010,14 +1010,14 @@ class KioskLocalizationsHi extends KioskLocalizations {
   String get luckyDoorBadge => 'निर्णय';
 
   @override
-  String get luckyDoorTitle => 'Lucky Door';
+  String get luckyDoorTitle => 'Lucky Treasure';
 
   @override
   String get luckyDoorInstructions =>
-      'आपको दो दरवाज़े दिखेंगे।\n\nबाएँ या दाएँ टैप करके दरवाज़ा चुनें।\n\nहर दरवाज़े पर सिक्के मिलेंगे या खोएँगे। भाग्यशाली दरवाज़ा चुनें।';
+      'आपको दो खजाने के चेस्ट दिखेंगे।\n\nबाएँ या दाएँ टैप करके एक चेस्ट चुनें।\n\nहर चेस्ट पर सिक्के मिलेंगे या खोएँगे। भाग्यशाली खजाना चुनें।';
 
   @override
-  String get luckyDoorGameTitle => 'Lucky Door';
+  String get luckyDoorGameTitle => 'Lucky Treasure';
 
   @override
   String get luckyDoorPracticeDone => 'अभ्यास पर्याप्त है, शुरू करें!';
@@ -1031,18 +1031,18 @@ class KioskLocalizationsHi extends KioskLocalizations {
   String get luckyDoorMyCoins => 'मेरे सिक्के';
 
   @override
-  String get luckyDoorStep1Title => 'दो दरवाज़े';
+  String get luckyDoorStep1Title => 'दो खजाने के चेस्ट';
 
   @override
   String get luckyDoorStep1Desc =>
-      'आपको दो दरवाज़े दिखेंगे। चुनने के लिए स्क्रीन के बाएँ या दाएँ टैप करें।';
+      'आपको दो चेस्ट दिखेंगे। चुनने के लिए स्क्रीन के बाएँ या दाएँ टैप करें।';
 
   @override
   String get luckyDoorStep2Title => 'सिक्के मिलें या खोएँ';
 
   @override
   String get luckyDoorStep2Desc =>
-      'हर दरवाज़े से सिक्के बढ़ या घट सकते हैं। भाग्यशाली दरवाज़ा चुनने की कोशिश करें।';
+      'हर चेस्ट से सिक्के बढ़ या घट सकते हैं। भाग्यशाली चेस्ट चुनने की कोशिश करें।';
 
   @override
   String get luckyDoorStep3Title => 'सिक्के देखें';
