@@ -17,73 +17,202 @@ Future<Map<String, dynamic>> runQuestionnaire({
   int Function(List<int> rawValues)? scoreFromValues,
   String Function(int score)? severityBandForScore,
 }) async {
-  final startedAt = DateTime.now();
-  final items = <Map<String, dynamic>>[];
-  final rawValues = <int>[];
-
-  for (var i = 0; i < itemLabels.length; i++) {
-    final index = i + 1;
-    if (shouldSkipItem != null && shouldSkipItem(i, rawValues)) {
-      rawValues.add(0);
-      items.add({
-        'index': index,
-        'value': 0,
-        'skipped': true,
-        'responseTimeMs': 0,
-      });
-      continue;
-    }
-    final options = optionLabelsPerItem != null &&
-            i < optionLabelsPerItem.length
-        ? optionLabelsPerItem[i]
-        : optionLabels;
-    final result = await Navigator.of(navigatorContext).push<QuestionAnswer>(
-      MaterialPageRoute(
-        builder: (_) => Localizations.override(
-          context: navigatorContext,
-          locale: locale,
-          child: QuestionScreen(
-            title: title,
-            prompt: prompt,
-            itemLabel: itemLabels[i],
-            options: options,
-            questionIndex: index,
-            totalQuestions: itemLabels.length,
-            progress: index / itemLabels.length,
-          ),
+  final result = await Navigator.of(navigatorContext).push<Map<String, dynamic>>(
+    MaterialPageRoute(
+      builder: (_) => Localizations.override(
+        context: navigatorContext,
+        locale: locale,
+        child: _QuestionnaireFlowScreen(
+          title: title,
+          prompt: prompt,
+          itemLabels: itemLabels,
+          optionLabels: optionLabels,
+          optionLabelsPerItem: optionLabelsPerItem,
+          optionScoresPerItem: optionScoresPerItem,
+          shouldSkipItem: shouldSkipItem,
+          scoreFromValues: scoreFromValues,
+          severityBandForScore: severityBandForScore,
         ),
       ),
-    );
-    if (result == null) {
-      throw StateError('Questionnaire cancelled at item $index');
+    ),
+  );
+  if (result == null) {
+    throw StateError('Questionnaire cancelled');
+  }
+  return result;
+}
+
+class _QuestionnaireFlowScreen extends StatefulWidget {
+  const _QuestionnaireFlowScreen({
+    required this.title,
+    required this.prompt,
+    required this.itemLabels,
+    required this.optionLabels,
+    this.optionLabelsPerItem,
+    this.optionScoresPerItem,
+    this.shouldSkipItem,
+    this.scoreFromValues,
+    this.severityBandForScore,
+  });
+
+  final String title;
+  final String prompt;
+  final List<String> itemLabels;
+  final List<String> optionLabels;
+  final List<List<String>>? optionLabelsPerItem;
+  final List<List<int>>? optionScoresPerItem;
+  final bool Function(int itemIndex, List<int> priorScoredValues)? shouldSkipItem;
+  final int Function(List<int> rawValues)? scoreFromValues;
+  final String Function(int score)? severityBandForScore;
+
+  @override
+  State<_QuestionnaireFlowScreen> createState() => _QuestionnaireFlowScreenState();
+}
+
+class _QuestionnaireFlowScreenState extends State<_QuestionnaireFlowScreen> {
+  final _startedAt = DateTime.now();
+  final _rawValues = <int>[];
+  final _items = <Map<String, dynamic>>[];
+  final _shownOrder = <int>[];
+
+  late int _currentItemIndex;
+  int? _initialSelection;
+  var _revision = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentItemIndex = _firstShowableIndex();
+  }
+
+  int _firstShowableIndex() {
+    final next = _nextShowableFrom(-1);
+    if (next == null) {
+      throw StateError('Questionnaire has no showable items');
     }
-    final selectedIndex = result.value;
-    final scoredValue = optionScoresPerItem != null &&
-            i < optionScoresPerItem.length &&
-            selectedIndex < optionScoresPerItem[i].length
-        ? optionScoresPerItem[i][selectedIndex]
-        : selectedIndex;
-    rawValues.add(scoredValue);
-    items.add({
-      'index': index,
-      'value': scoredValue,
-      'selectedIndex': selectedIndex,
-      'responseTimeMs': result.responseTimeMs,
+    return next;
+  }
+
+  int? _nextShowableFrom(int from) {
+    for (var i = from + 1; i < widget.itemLabels.length; i++) {
+      if (widget.shouldSkipItem != null &&
+          widget.shouldSkipItem!(i, _rawValues)) {
+        _recordSkip(i);
+        continue;
+      }
+      return i;
+    }
+    return null;
+  }
+
+  void _recordSkip(int itemIndex) {
+    _rawValues.add(0);
+    _items.add({
+      'index': itemIndex + 1,
+      'value': 0,
+      'skipped': true,
+      'responseTimeMs': 0,
     });
   }
 
-  final totalDurationMs = DateTime.now().difference(startedAt).inMilliseconds;
-  final totalScore = scoreFromValues != null
-      ? scoreFromValues(rawValues)
-      : rawValues.fold<int>(0, (a, b) => a + b);
+  List<String> _optionsFor(int itemIndex) {
+    if (widget.optionLabelsPerItem != null &&
+        itemIndex < widget.optionLabelsPerItem!.length) {
+      return widget.optionLabelsPerItem![itemIndex];
+    }
+    return widget.optionLabels;
+  }
 
-  return {
-    'items': items,
-    'totalScore': totalScore,
-    'totalDurationMs': totalDurationMs,
-    if (severityBandForScore != null)
-      'severityBand': severityBandForScore(totalScore),
-  };
+  int _scoredValue(int itemIndex, int selectedIndex) {
+    if (widget.optionScoresPerItem != null &&
+        itemIndex < widget.optionScoresPerItem!.length &&
+        selectedIndex < widget.optionScoresPerItem![itemIndex].length) {
+      return widget.optionScoresPerItem![itemIndex][selectedIndex];
+    }
+    return selectedIndex;
+  }
+
+  void _onAnswer(QuestionAnswer answer) {
+    final scoredValue = _scoredValue(_currentItemIndex, answer.value);
+    _rawValues.add(scoredValue);
+    _items.add({
+      'index': _currentItemIndex + 1,
+      'value': scoredValue,
+      'selectedIndex': answer.value,
+      'responseTimeMs': answer.responseTimeMs,
+    });
+    _shownOrder.add(_currentItemIndex);
+    _initialSelection = null;
+
+    final next = _nextShowableFrom(_currentItemIndex);
+    if (next == null) {
+      _finish();
+      return;
+    }
+
+    setState(() {
+      _currentItemIndex = next;
+      _revision++;
+    });
+  }
+
+  void _onBack() {
+    if (_shownOrder.isEmpty) return;
+
+    final targetIndex = _shownOrder.removeLast();
+    int? previousSelection;
+
+    while (_items.isNotEmpty) {
+      final lastItemIndex = (_items.last['index'] as int) - 1;
+      if (lastItemIndex >= targetIndex) {
+        if (lastItemIndex == targetIndex) {
+          previousSelection = _items.last['selectedIndex'] as int?;
+        }
+        _items.removeLast();
+        _rawValues.removeLast();
+      } else {
+        break;
+      }
+    }
+
+    setState(() {
+      _currentItemIndex = targetIndex;
+      _initialSelection = previousSelection;
+      _revision++;
+    });
+  }
+
+  void _finish() {
+    final totalDurationMs = DateTime.now().difference(_startedAt).inMilliseconds;
+    final totalScore = widget.scoreFromValues != null
+        ? widget.scoreFromValues!(_rawValues)
+        : _rawValues.fold<int>(0, (a, b) => a + b);
+
+    Navigator.of(context).pop({
+      'items': _items,
+      'totalScore': totalScore,
+      'totalDurationMs': totalDurationMs,
+      if (widget.severityBandForScore != null)
+        'severityBand': widget.severityBandForScore!(totalScore),
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return QuestionScreen(
+      key: ValueKey('$_currentItemIndex-$_revision'),
+      title: widget.title,
+      prompt: widget.prompt,
+      itemLabel: widget.itemLabels[_currentItemIndex],
+      options: _optionsFor(_currentItemIndex),
+      questionIndex: _currentItemIndex + 1,
+      totalQuestions: widget.itemLabels.length,
+      progress: (_currentItemIndex + 1) / widget.itemLabels.length,
+      initialSelectedIndex: _initialSelection,
+      onAnswer: _onAnswer,
+      onBack: _shownOrder.isNotEmpty ? _onBack : null,
+    );
+  }
 }
 
 int phq9SeverityBandScore(List<int> values) =>

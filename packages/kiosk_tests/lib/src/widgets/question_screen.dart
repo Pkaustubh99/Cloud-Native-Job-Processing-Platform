@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 class QuestionAnswer {
@@ -19,6 +20,9 @@ class QuestionScreen extends StatefulWidget {
     required this.questionIndex,
     required this.totalQuestions,
     this.progress,
+    this.initialSelectedIndex,
+    this.onAnswer,
+    this.onBack,
   });
 
   final String title;
@@ -28,6 +32,9 @@ class QuestionScreen extends StatefulWidget {
   final int questionIndex;
   final int totalQuestions;
   final double? progress;
+  final int? initialSelectedIndex;
+  final ValueChanged<QuestionAnswer>? onAnswer;
+  final VoidCallback? onBack;
 
   @override
   State<QuestionScreen> createState() => _QuestionScreenState();
@@ -35,33 +42,42 @@ class QuestionScreen extends StatefulWidget {
 
 class _QuestionScreenState extends State<QuestionScreen> {
   late final DateTime _shownAt;
+  int? _selectedIndex;
 
   @override
   void initState() {
     super.initState();
     _shownAt = DateTime.now();
+    _selectedIndex = widget.initialSelectedIndex;
   }
 
   void _select(int value) {
     final elapsed = DateTime.now().difference(_shownAt).inMilliseconds;
-    Navigator.of(context).pop(
-      QuestionAnswer(value: value, responseTimeMs: elapsed),
-    );
+    final answer = QuestionAnswer(value: value, responseTimeMs: elapsed);
+    if (widget.onAnswer != null) {
+      widget.onAnswer!(answer);
+    } else {
+      Navigator.of(context).pop(answer);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = KioskLocalizations.of(context)!;
+
     return MindCheckScaffold(
       title: widget.title,
       progress: widget.progress ??
           widget.questionIndex / widget.totalQuestions,
+      showBack: widget.onBack != null,
+      onBack: widget.onBack,
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Question ${widget.questionIndex} of ${widget.totalQuestions}',
+              l10n.questionProgress(widget.questionIndex, widget.totalQuestions),
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     color: MindCheckColors.textPrimary.withValues(alpha: 0.8),
                   ),
@@ -81,8 +97,11 @@ class _QuestionScreenState extends State<QuestionScreen> {
                 itemCount: widget.options.length,
                 separatorBuilder: (_, __) => const SizedBox(height: 10),
                 itemBuilder: (context, i) {
+                  final selected = _selectedIndex == i;
                   return Material(
-                    color: MindCheckColors.surface,
+                    color: selected
+                        ? MindCheckColors.accent.withValues(alpha: 0.2)
+                        : MindCheckColors.surface,
                     borderRadius: BorderRadius.circular(16),
                     child: InkWell(
                       onTap: () => _select(i),
@@ -95,9 +114,11 @@ class _QuestionScreenState extends State<QuestionScreen> {
                         child: Text(
                           widget.options[i],
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w600,
-                            color: MindCheckColors.textPrimary,
+                            color: selected
+                                ? MindCheckColors.accent
+                                : MindCheckColors.textPrimary,
                           ),
                         ),
                       ),
