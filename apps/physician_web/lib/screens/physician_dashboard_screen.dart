@@ -370,35 +370,58 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
 
   Future<void> _showTestSettings() async {
     final selected = List<String>.from(_enabledTests);
+
     await showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           title: const Text('Tests for kiosk session'),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final id in TestIds.activeForSessions)
-                  CheckboxListTile(
-                    title: Text(TestIds.displayName(id)),
-                    value: selected.contains(id),
-                    onChanged: (v) {
+          content: SizedBox(
+            width: 420,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TestBucketApplySection(
+                    clientId: widget.physician.clientId,
+                    onApply: (testIds) {
                       setDialogState(() {
-                        if (v == true) {
-                          selected.add(id);
-                        } else {
-                          selected.remove(id);
-                        }
+                        selected
+                          ..clear()
+                          ..addAll(testIds);
                       });
                     },
                   ),
-                const ListTile(
-                  title: Text('ASRM'),
-                  subtitle: Text('Inactive — coming later'),
-                  enabled: false,
-                ),
-              ],
+                  const Divider(height: 24),
+                  Text(
+                    'Or choose tests individually',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  for (final id in TestIds.activeForSessions)
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(TestIds.displayName(id)),
+                      value: selected.contains(id),
+                      onChanged: (v) {
+                        setDialogState(() {
+                          if (v == true) {
+                            selected.add(id);
+                          } else {
+                            selected.remove(id);
+                          }
+                        });
+                      },
+                    ),
+                  const ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text('ASRM'),
+                    subtitle: Text('Inactive — coming later'),
+                    enabled: false,
+                  ),
+                ],
+              ),
             ),
           ),
           actions: [

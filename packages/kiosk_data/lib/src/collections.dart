@@ -5,4 +5,5 @@ abstract final class FirestoreCollections {
   static const participants = 'participants';
   static const sessions = 'sessions';
   static const results = 'results';
+  static const testBuckets = 'testBuckets';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
+import 'package:kiosk_ui/kiosk_ui.dart';
 
 import 'physician_participants_tab.dart';
 
@@ -61,8 +62,30 @@ class _PhysicianDetailScreenState extends State<PhysicianDetailScreen> {
                     const ListTile(
                       title: Text('Session tests (physician can enable)'),
                       subtitle: Text(
+                        'Apply a bucket or toggle tests below. '
                         'Changes sync to the physician dashboard and Android kiosk.',
                       ),
+                    ),
+                    TestBucketApplySection(
+                      clientId: widget.client.id,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                      onApply: (testIds) async {
+                        await repo.updateEnabledTests(
+                          physicianId: physician.id,
+                          testIds: testIds,
+                        );
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Session tests updated from bucket'),
+                            ),
+                          );
+                        }
+                      },
+                    ),
+                    const Divider(),
+                    const ListTile(
+                      title: Text('Or choose tests individually'),
                     ),
                     for (final id in TestIds.activeForSessions)
                       CheckboxListTile(

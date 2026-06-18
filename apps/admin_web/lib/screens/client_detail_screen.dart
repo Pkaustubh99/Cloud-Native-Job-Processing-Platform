@@ -3,77 +3,114 @@ import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
 import 'participants_admin_screen.dart';
 import 'physician_detail_screen.dart';
+import 'test_buckets_tab.dart';
 
-class ClientDetailScreen extends StatelessWidget {
+class ClientDetailScreen extends StatefulWidget {
   const ClientDetailScreen({super.key, required this.client});
 
   final Client client;
 
   @override
+  State<ClientDetailScreen> createState() => _ClientDetailScreenState();
+}
+
+class _ClientDetailScreenState extends State<ClientDetailScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+
+  Client get client => widget.client;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final physicians = PhysicianRepository();
+    final tabIndex = _tabController.index;
 
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(client.name),
-          bottom: const TabBar(
-            tabs: [
-              Tab(text: 'Physicians'),
-              Tab(text: 'Participants'),
-            ],
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(client.name),
+        bottom: TabBar(
+          controller: _tabController,
+          tabs: const [
+            Tab(text: 'Physicians'),
+            Tab(text: 'Test buckets'),
+            Tab(text: 'Participants'),
+          ],
+        ),
+      ),
+      floatingActionButton: switch (tabIndex) {
+        0 => FloatingActionButton(
+            onPressed: () => _addPhysician(context, physicians),
+            tooltip: 'Add physician',
+            child: const Icon(Icons.person_add),
           ),
-        ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () => _addPhysician(context, physicians),
-          tooltip: 'Add physician',
-          child: const Icon(Icons.person_add),
-        ),
-        body: TabBarView(
-          children: [
-            StreamBuilder(
-              stream: physicians.watchByClient(client.id),
-              builder: (context, snap) {
-                if (!snap.hasData) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                final list = snap.data!;
-                if (list.isEmpty) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Text(
-                        'No physicians yet.\n\n'
-                        'Tap + to register a physician account.',
-                        textAlign: TextAlign.center,
+        1 => FloatingActionButton(
+            onPressed: () => TestBucketsTab.showCreateDialog(
+              context,
+              clientId: client.id,
+            ),
+            tooltip: 'Create test bucket',
+            child: const Icon(Icons.add),
+          ),
+        _ => null,
+      },
+      body: TabBarView(
+        controller: _tabController,
+        children: [
+          StreamBuilder(
+            stream: physicians.watchByClient(client.id),
+            builder: (context, snap) {
+              if (!snap.hasData) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final list = snap.data!;
+              if (list.isEmpty) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      'No physicians yet.\n\n'
+                      'Tap + to register a physician account.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                );
+              }
+              return ListView.builder(
+                itemCount: list.length,
+                itemBuilder: (context, i) {
+                  final p = list[i];
+                  return ListTile(
+                    title: Text(p.displayName),
+                    subtitle: Text(p.email),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => PhysicianDetailScreen(
+                          client: client,
+                          physician: p,
+                        ),
                       ),
                     ),
                   );
-                }
-                return ListView.builder(
-                  itemCount: list.length,
-                  itemBuilder: (context, i) {
-                    final p = list[i];
-                    return ListTile(
-                      title: Text(p.displayName),
-                      subtitle: Text(p.email),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => PhysicianDetailScreen(
-                            client: client,
-                            physician: p,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-            ParticipantsAdminScreen(client: client),
-          ],
-        ),
+                },
+              );
+            },
+          ),
+          TestBucketsTab(client: client),
+          ParticipantsAdminScreen(client: client),
+        ],
       ),
     );
   }

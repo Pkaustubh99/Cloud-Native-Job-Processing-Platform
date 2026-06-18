@@ -26,10 +26,12 @@ service cloud.firestore {
       return isSignedIn() && userExists() && userData().role == 'physician';
     }
 
-    /// Physician user linked to this client (users/{uid}.clientId).
+    /// Physician user linked to this client via users/{uid}.clientId or
+    /// users/{uid}.physicianId → physicians/{id}.clientId.
     function canAccessClient(clientId) {
       return isAdmin()
-        || (isPhysicianUser() && userData().clientId == clientId);
+        || (isPhysicianUser() && userData().clientId == clientId)
+        || physicianMatchesClient(clientId);
     }
 
     /// Client for a physician via users/{uid}.physicianId → physicians/{id}.clientId.
@@ -72,6 +74,11 @@ service cloud.firestore {
     match /clients/{clientId} {
       allow read: if isAdmin() || canAccessClient(clientId);
       allow write: if isAdmin();
+
+      match /testBuckets/{bucketId} {
+        allow read: if isAdmin() || canAccessClient(clientId);
+        allow write: if isAdmin();
+      }
     }
 
     match /physicians/{physicianId} {

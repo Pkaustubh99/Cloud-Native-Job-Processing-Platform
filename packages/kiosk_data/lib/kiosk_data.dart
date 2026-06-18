@@ -7,4 +7,5 @@ export 'src/collections.dart';
 export 'src/participant_repository.dart';
 export 'src/physician_repository.dart';
 export 'src/session_repository.dart';
+export 'src/test_bucket_repository.dart';
 export 'src/user_repository.dart';
