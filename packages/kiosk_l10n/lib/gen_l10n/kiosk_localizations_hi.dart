@@ -906,15 +906,14 @@ class KioskLocalizationsHi extends KioskLocalizations {
   String get middleFishStep1Title => 'केंद्र पर ध्यान दें';
 
   @override
-  String get middleFishStep1Desc =>
-      'स्क्रीन के बीच में + पर अपनी नज़र रखें। यह पूरे खेल में एक ही जगह रहता है।';
+  String get middleFishStep1Desc => 'स्क्रीन के बीच में + पर अपनी नज़र रखें।';
 
   @override
   String get middleFishStep2Title => 'बीच वाली मछली ढूँढें';
 
   @override
   String get middleFishStep2Desc =>
-      '+ के ऊपर नीले तीर दिखेंगे। केवल बीच वाले तीर पर ध्यान दें — बाकी को नज़रअंदाज़ करें।';
+      '+ के ऊपर नीले तीर बिखरे हुए दिखेंगे। केवल बीच वाले तीर पर ध्यान दें — बाकी को नज़रअंदाज़ करें।';
 
   @override
   String get middleFishStep3Title => 'बाएँ या दाएँ टैप करें';

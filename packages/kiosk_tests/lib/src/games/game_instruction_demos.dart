@@ -47,7 +47,7 @@ class _PulsingFixationDemoState extends State<PulsingFixationDemo>
   }
 }
 
-/// Scattered fish above a fixed fixation cross (left/right only).
+/// Fish scattered above a fixation cross (left/right only).
 class MiddleFishDemoPanel extends StatelessWidget {
   const MiddleFishDemoPanel({
     super.key,
@@ -60,75 +60,46 @@ class MiddleFishDemoPanel extends StatelessWidget {
   final bool middleFacesRight;
   final bool showTapHints;
 
-  static const _slots = <Alignment>[
-    Alignment(-0.82, -0.55),
-    Alignment(-0.38, -0.78),
-    Alignment(0.0, -0.62),
-    Alignment(0.38, -0.78),
-    Alignment(0.82, -0.55),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final middle = middleFacesRight;
-    final flank = !middle;
-    final dirs = congruent
-        ? List<bool>.filled(5, middle)
-        : [flank, flank, middle, flank, flank];
+    final dirs = middleFishDirections(
+      middleFacesRight: middle,
+      congruent: congruent,
+    );
 
     return MindCheckCard(
       padding: const EdgeInsets.all(12),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          const GameFixationCross(size: 40),
-          for (var i = 0; i < 5; i++)
-            Align(
-              alignment: _slots[i],
-              child: _DemoFish(
-                facesRight: dirs[i],
-                highlight: i == 2,
-              ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          const demoHeight = 280.0;
+          return SizedBox(
+            height: demoHeight,
+            width: constraints.maxWidth,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                MiddleFishStimulus(
+                  size: Size(constraints.maxWidth, demoHeight),
+                  facesRight: dirs,
+                ),
+                if (showTapHints)
+                  const Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Icon(Icons.touch_app, color: MindCheckColors.accent),
+                        Icon(Icons.touch_app, color: MindCheckColors.accent),
+                      ],
+                    ),
+                  ),
+              ],
             ),
-          if (showTapHints) ...[
-            const Align(
-              alignment: Alignment(-0.9, 0.85),
-              child: Icon(Icons.touch_app, color: MindCheckColors.accent),
-            ),
-            const Align(
-              alignment: Alignment(0.9, 0.85),
-              child: Icon(Icons.touch_app, color: MindCheckColors.accent),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _DemoFish extends StatelessWidget {
-  const _DemoFish({required this.facesRight, required this.highlight});
-
-  final bool facesRight;
-  final bool highlight;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: highlight
-          ? BoxDecoration(
-              color: MindCheckColors.accent.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(6),
-            )
-          : null,
-      child: Transform.rotate(
-        angle: facesRight ? 0 : pi,
-        child: Icon(
-          Icons.arrow_forward,
-          size: highlight ? 28 : 22,
-          color: const Color(0xFF3B82F6),
-        ),
+          );
+        },
       ),
     );
   }

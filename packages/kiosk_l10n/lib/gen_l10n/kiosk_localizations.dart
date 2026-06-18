@@ -1739,7 +1739,7 @@ abstract class KioskLocalizations {
   /// No description provided for @middleFishStep1Desc.
   ///
   /// In en, this message translates to:
-  /// **'Keep your eyes on the + at the center. It stays in the same place throughout the game.'**
+  /// **'Keep your eyes on the + at the center of the screen.'**
   String get middleFishStep1Desc;
 
   /// No description provided for @middleFishStep2Title.
@@ -1751,7 +1751,7 @@ abstract class KioskLocalizations {
   /// No description provided for @middleFishStep2Desc.
   ///
   /// In en, this message translates to:
-  /// **'Blue arrows appear above the +. Only the middle arrow matters — ignore the others.'**
+  /// **'Blue arrows appear scattered above the +. Only the middle arrow matters — ignore the others.'**
   String get middleFishStep2Desc;
 
   /// No description provided for @middleFishStep3Title.

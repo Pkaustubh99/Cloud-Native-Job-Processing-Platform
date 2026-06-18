@@ -919,14 +919,14 @@ class KioskLocalizationsEn extends KioskLocalizations {
 
   @override
   String get middleFishStep1Desc =>
-      'Keep your eyes on the + at the center. It stays in the same place throughout the game.';
+      'Keep your eyes on the + at the center of the screen.';
 
   @override
   String get middleFishStep2Title => 'Find the middle fish';
 
   @override
   String get middleFishStep2Desc =>
-      'Blue arrows appear above the +. Only the middle arrow matters — ignore the others.';
+      'Blue arrows appear scattered above the +. Only the middle arrow matters — ignore the others.';
 
   @override
   String get middleFishStep3Title => 'Tap left or right';

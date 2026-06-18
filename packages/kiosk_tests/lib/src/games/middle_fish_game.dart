@@ -27,10 +27,10 @@ class _FishTrial {
   bool get correctResponseRight => middle == _FishDir.right;
 
   List<_FishDir> get orientations {
-    if (congruent) return List<_FishDir>.filled(5, middle);
+    if (congruent) return List<_FishDir>.filled(middleFishCount, middle);
     final flank =
         middle == _FishDir.left ? _FishDir.right : _FishDir.left;
-    return [flank, flank, middle, flank, flank];
+    return [...List<_FishDir>.filled(middleFishCount - 1, flank), middle];
   }
 }
 
@@ -326,21 +326,29 @@ class _MiddleFishGameState extends State<MiddleFishGame> {
                   },
                   behavior: HitTestBehavior.opaque,
                   child: Stack(
-                alignment: Alignment.center,
-                clipBehavior: Clip.none,
-                children: [
-                  const GameFixationCross(size: 56),
-                  if (showFish && _current != null)
-                    Positioned.fill(
-                      child: _FishCluster(orientations: _current!.orientations),
-                    ),
-                  if (showFeedback)
-                    Positioned(
-                      top: 24,
-                      child: GameFaceFeedback(correct: _lastCorrect ?? false),
-                    ),
-                ],
-              ),
+                    alignment: Alignment.center,
+                    clipBehavior: Clip.none,
+                    children: [
+                      MiddleFishStimulus(
+                        size: Size(
+                          constraints.maxWidth,
+                          constraints.maxHeight,
+                        ),
+                        facesRight: _current?.orientations
+                                .map((d) => d == _FishDir.right)
+                                .toList() ??
+                            List<bool>.filled(middleFishCount, true),
+                        showFish: showFish && _current != null,
+                      ),
+                      if (showFeedback)
+                        Positioned(
+                          top: 0,
+                          child: GameFaceFeedback(
+                            correct: _lastCorrect ?? false,
+                          ),
+                        ),
+                    ],
+                  ),
                 );
               },
             ),
@@ -380,61 +388,3 @@ class _MiddleFishGameState extends State<MiddleFishGame> {
   }
 }
 
-class _FishCluster extends StatelessWidget {
-  const _FishCluster({required this.orientations});
-
-  final List<_FishDir> orientations;
-
-  static const _slots = <Alignment>[
-    Alignment(-0.82, -0.55),
-    Alignment(-0.38, -0.78),
-    Alignment(0.0, -0.62),
-    Alignment(0.38, -0.78),
-    Alignment(0.82, -0.55),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        for (var i = 0; i < orientations.length; i++)
-          Align(
-            alignment: _slots[i],
-            child: _FishIcon(
-              facesRight: orientations[i] == _FishDir.right,
-              highlight: i == 2,
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _FishIcon extends StatelessWidget {
-  const _FishIcon({required this.facesRight, required this.highlight});
-
-  final bool facesRight;
-  final bool highlight;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(6),
-      decoration: highlight
-          ? BoxDecoration(
-              color: MindCheckColors.accent.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(8),
-            )
-          : null,
-      child: Transform.rotate(
-        angle: facesRight ? 0 : pi,
-        child: Icon(
-          Icons.arrow_forward,
-          size: highlight ? 40 : 32,
-          color: const Color(0xFF3B82F6),
-        ),
-      ),
-    );
-  }
-}
