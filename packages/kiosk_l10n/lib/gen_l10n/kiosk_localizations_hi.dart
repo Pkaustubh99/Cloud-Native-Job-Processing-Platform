@@ -230,6 +230,22 @@ class KioskLocalizationsHi extends KioskLocalizations {
   String get runningTests => 'परीक्षण चल रहे हैं…';
 
   @override
+  String get exitTest => 'परीक्षण छोड़ें';
+
+  @override
+  String get exitTestTitle => 'यह परीक्षण छोड़ें?';
+
+  @override
+  String get exitTestMessage =>
+      'इस परीक्षण के आपके उत्तर सहेजे नहीं जाएंगे। यदि कोई अगला परीक्षण निर्धारित है तो वह शुरू होगा।';
+
+  @override
+  String get exitTestConfirm => 'परीक्षण छोड़ें';
+
+  @override
+  String get cancelLabel => 'रद्द करें';
+
+  @override
   String get next => 'आगे';
 
   @override

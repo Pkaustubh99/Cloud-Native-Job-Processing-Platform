@@ -29,6 +29,8 @@ class GameStepInstructionScreen extends StatefulWidget {
     required this.startButtonLabel,
     this.badgeIcon,
     this.subtitle,
+    this.exitTestLabel,
+    this.onExitTest,
   });
 
   final String badgeLabel;
@@ -38,6 +40,8 @@ class GameStepInstructionScreen extends StatefulWidget {
   final String? subtitle;
   final VoidCallback onStart;
   final IconData? badgeIcon;
+  final String? exitTestLabel;
+  final VoidCallback? onExitTest;
 
   @override
   State<GameStepInstructionScreen> createState() =>
@@ -69,6 +73,20 @@ class _GameStepInstructionScreenState extends State<GameStepInstructionScreen> {
               constraints: const BoxConstraints(maxWidth: 390),
               child: Column(
                 children: [
+                  if (widget.onExitTest != null)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: widget.onExitTest,
+                        child: Text(
+                          widget.exitTestLabel ?? 'Exit',
+                          style: TextStyle(
+                            color: MindCheckColors.textPrimary
+                                .withValues(alpha: 0.85),
+                          ),
+                        ),
+                      ),
+                    ),
                   MindCheckBadge(
                     label: widget.badgeLabel,
                     icon: widget.badgeIcon,

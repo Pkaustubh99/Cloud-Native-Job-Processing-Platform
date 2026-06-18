@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../kiosk_test.dart';
 import '../test_context.dart';
+import '../widgets/test_exit.dart';
 
 typedef GameBuilder = Widget Function();
 
@@ -22,7 +23,7 @@ Future<TestRunResult> runGameTest({
     ),
   );
   if (metrics == null) {
-    throw StateError('Game $testId was cancelled');
+    throw TestSkippedException(testId);
   }
   return TestRunResult(
     testId: testId,

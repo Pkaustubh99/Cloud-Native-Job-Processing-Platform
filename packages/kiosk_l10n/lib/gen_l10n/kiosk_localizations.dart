@@ -518,6 +518,36 @@ abstract class KioskLocalizations {
   /// **'Running tests…'**
   String get runningTests;
 
+  /// No description provided for @exitTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit test'**
+  String get exitTest;
+
+  /// No description provided for @exitTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit this test?'**
+  String get exitTestTitle;
+
+  /// No description provided for @exitTestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers for this test will not be saved. You will continue to the next test if one is scheduled.'**
+  String get exitTestMessage;
+
+  /// No description provided for @exitTestConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit test'**
+  String get exitTestConfirm;
+
+  /// No description provided for @cancelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelLabel;
+
   /// No description provided for @next.
   ///
   /// In en, this message translates to:

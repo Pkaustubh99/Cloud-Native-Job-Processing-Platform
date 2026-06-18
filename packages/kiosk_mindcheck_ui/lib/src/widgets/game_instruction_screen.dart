@@ -17,6 +17,8 @@ class GameInstructionScreen extends StatelessWidget {
     this.badgeIcon,
     this.demo,
     this.subtitle,
+    this.exitTestLabel,
+    this.onExitTest,
   });
 
   final String badgeLabel;
@@ -27,6 +29,8 @@ class GameInstructionScreen extends StatelessWidget {
   final VoidCallback onStart;
   final IconData? badgeIcon;
   final Widget? demo;
+  final String? exitTestLabel;
+  final VoidCallback? onExitTest;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +44,20 @@ class GameInstructionScreen extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 390),
               child: Column(
                 children: [
+                  if (onExitTest != null)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: onExitTest,
+                        child: Text(
+                          exitTestLabel ?? 'Exit',
+                          style: TextStyle(
+                            color: MindCheckColors.textPrimary
+                                .withValues(alpha: 0.85),
+                          ),
+                        ),
+                      ),
+                    ),
                   MindCheckBadge(label: badgeLabel, icon: badgeIcon),
                   const SizedBox(height: 24),
                   Text(

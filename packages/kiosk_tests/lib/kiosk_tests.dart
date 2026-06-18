@@ -23,3 +23,4 @@ export 'src/tests/pss_test.dart';
 export 'src/tests/rses_test.dart';
 export 'src/tests/srq20_test.dart';
 export 'src/tests/two_tap_test.dart';
+export 'src/widgets/test_exit.dart';

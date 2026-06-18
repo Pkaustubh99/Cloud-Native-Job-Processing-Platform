@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
+import '../widgets/test_exit.dart';
+import '../widgets/test_shell.dart';
+
 const _totalSteps = 5;
 const _subtract = 7;
 
@@ -67,10 +70,12 @@ class _CountingGameState extends State<CountingGame> {
             _stepStart = DateTime.now();
           });
         },
+        exitTestLabel: l10n.exitTest,
+        onExitTest: () => requestTestExit(context),
       );
     }
 
-    return MindCheckScaffold(
+    return TestShell(
       title: l10n.countingTitle,
       progress: (_step + 1) / _totalSteps,
       trailing: Text(l10n.gameProgressFraction(_step + 1, _totalSteps)),

@@ -78,6 +78,12 @@ void main() {
     expect(auditShouldSkipItem(2, [1, 0]), isFalse);
   });
 
+  test('TestSkippedException describes skipped test', () {
+    const exception = TestSkippedException('gad7');
+    expect(exception.testId, 'gad7');
+    expect(exception.toString(), contains('gad7'));
+  });
+
   test('calculateDass21Scores applies x2 subscale scoring', () {
     final scores = calculateDass21Scores(List<int>.filled(21, 0));
     expect(scores.depression, 0);

@@ -7,6 +7,8 @@ import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 import 'game_instruction_demos.dart';
 import 'game_widgets.dart';
+import '../widgets/test_exit.dart';
+import '../widgets/test_shell.dart';
 
 const _practiceTrials = 4;
 const _taskTrials = 20;
@@ -251,13 +253,15 @@ class _MiddleFishGameState extends State<MiddleFishGame> {
         steps: _instructionSteps(l10n),
         startButtonLabel: l10n.gameStartChallenge,
         onStart: _startPractice,
+        exitTestLabel: l10n.exitTest,
+        onExitTest: () => requestTestExit(context),
       );
     }
 
     if (_phase == _Phase.interimFeedback) {
       final accuracy = _interimAccuracy ?? 0;
       final isPass = _interimMessage == 'practice_pass';
-      return MindCheckScaffold(
+      return TestShell(
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -296,7 +300,7 @@ class _MiddleFishGameState extends State<MiddleFishGame> {
     final showFish = _step == _TrialStep.target;
     final showFeedback = _step == _TrialStep.feedback;
 
-    return MindCheckScaffold(
+    return TestShell(
       title: l10n.middleFishGameTitle,
       progress: (_trialIndex + 1) / total,
       trailing: Text(

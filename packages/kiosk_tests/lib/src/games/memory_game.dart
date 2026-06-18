@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
+import '../widgets/test_exit.dart';
+import '../widgets/test_shell.dart';
+
 const _initialDigits = 3;
 const _digitDisplayMs = 1000;
 const _digitGapMs = 300;
@@ -73,10 +76,12 @@ class _MemoryGameState extends State<MemoryGame> {
           setState(() => _started = true);
           _startTrial();
         },
+        exitTestLabel: l10n.exitTest,
+        onExitTest: () => requestTestExit(context),
       );
     }
 
-    return MindCheckScaffold(
+    return TestShell(
       title: l10n.memoryGameTitle,
       trailing: Text(l10n.gameTrial(_trial + 1)),
       body: Padding(

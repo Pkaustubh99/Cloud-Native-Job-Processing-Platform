@@ -8,6 +8,8 @@ import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 import 'game_instruction_demos.dart';
 import 'game_widgets.dart';
 import 'lucky_door_reward_sets.dart';
+import '../widgets/test_exit.dart';
+import '../widgets/test_shell.dart';
 
 const _practiceTrials = 2;
 
@@ -282,11 +284,13 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
         ],
         startButtonLabel: l10n.gameStartChallenge,
         onStart: _startPractice,
+        exitTestLabel: l10n.exitTest,
+        onExitTest: () => requestTestExit(context),
       );
     }
 
     if (_phase == _LuckyPhase.practiceDone) {
-      return MindCheckScaffold(
+      return TestShell(
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -312,7 +316,8 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
     }
 
     if (_phase == _LuckyPhase.complete) {
-      return MindCheckScaffold(
+      return TestShell(
+        showExitTest: false,
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -344,7 +349,7 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
     }
 
     final total = _trials.length;
-    return MindCheckScaffold(
+    return TestShell(
       title: l10n.luckyDoorGameTitle,
       progress: total == 0 ? 0 : (_trialIndex + 1) / total,
       trailing: Row(

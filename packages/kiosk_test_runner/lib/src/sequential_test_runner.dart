@@ -31,8 +31,12 @@ class SequentialTestRunner {
     );
 
     for (final test in tests) {
-      final result = await test.run(testContext);
-      await onTestCompleted(result);
+      try {
+        final result = await test.run(testContext);
+        await onTestCompleted(result);
+      } on TestSkippedException {
+        // Participant exited this test; do not save and continue.
+      }
     }
   }
 }

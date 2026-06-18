@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
+import 'test_shell.dart';
+
 class QuestionAnswer {
   const QuestionAnswer({required this.value, required this.responseTimeMs});
 
@@ -65,7 +67,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
   Widget build(BuildContext context) {
     final l10n = KioskLocalizations.of(context)!;
 
-    return MindCheckScaffold(
+    return TestShell(
       title: widget.title,
       progress: widget.progress ??
           widget.questionIndex / widget.totalQuestions,

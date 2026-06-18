@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
+import '../widgets/test_exit.dart';
+import '../widgets/test_shell.dart';
+
 const _totalTrials = 20;
 const _stimulusDuration = Duration(milliseconds: 800);
 const _interTrialInterval = Duration(milliseconds: 400);
@@ -169,10 +172,12 @@ class _GoNoGoGameState extends State<GoNoGoGame> {
           ],
         ),
         onStart: _begin,
+        exitTestLabel: l10n.exitTest,
+        onExitTest: () => requestTestExit(context),
       );
     }
 
-    return MindCheckScaffold(
+    return TestShell(
       title: l10n.goNoGoGameTitle,
       progress: (_trial + 1) / _totalTrials,
       trailing: Text(

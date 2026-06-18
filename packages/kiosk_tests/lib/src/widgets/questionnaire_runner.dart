@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 
 import 'question_screen.dart';
+import 'test_exit.dart';
 
 Future<Map<String, dynamic>> runQuestionnaire({
   required BuildContext navigatorContext,
@@ -37,7 +38,7 @@ Future<Map<String, dynamic>> runQuestionnaire({
     ),
   );
   if (result == null) {
-    throw StateError('Questionnaire cancelled');
+    throw const TestSkippedException();
   }
   return result;
 }

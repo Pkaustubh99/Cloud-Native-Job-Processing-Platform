@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
+import '../widgets/test_exit.dart';
+import '../widgets/test_shell.dart';
+
 const _gridSize = 4;
 const _startingLength = 2;
 const _maxLength = 9;
@@ -53,10 +56,12 @@ class _AttentionGameState extends State<AttentionGame> {
           setState(() => _started = true);
           _startTrial();
         },
+        exitTestLabel: l10n.exitTest,
+        onExitTest: () => requestTestExit(context),
       );
     }
 
-    return MindCheckScaffold(
+    return TestShell(
       title: l10n.attentionGameTitle,
       progress: min((_trial + 1) * 0.08, 0.95),
       trailing: Text(l10n.gameTrial(_trial + 1)),

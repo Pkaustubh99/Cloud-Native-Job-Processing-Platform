@@ -237,6 +237,22 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get runningTests => 'Running tests…';
 
   @override
+  String get exitTest => 'Exit test';
+
+  @override
+  String get exitTestTitle => 'Exit this test?';
+
+  @override
+  String get exitTestMessage =>
+      'Your answers for this test will not be saved. You will continue to the next test if one is scheduled.';
+
+  @override
+  String get exitTestConfirm => 'Exit test';
+
+  @override
+  String get cancelLabel => 'Cancel';
+
+  @override
   String get next => 'Next';
 
   @override

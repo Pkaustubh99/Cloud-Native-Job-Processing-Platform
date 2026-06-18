@@ -6,6 +6,8 @@ import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 import 'game_instruction_demos.dart';
 import 'game_widgets.dart';
+import '../widgets/test_exit.dart';
+import '../widgets/test_shell.dart';
 
 const _blockDuration = Duration(minutes: 2);
 const _accuracyTolerance = 0.33;
@@ -135,12 +137,15 @@ class _TwoTapGameState extends State<TwoTapGame> {
         steps: _instructionSteps(l10n),
         startButtonLabel: l10n.gameStartChallenge,
         onStart: _beginBlock,
+        exitTestLabel: l10n.exitTest,
+        onExitTest: () => requestTestExit(context),
       );
     }
 
     if (_phase == _TwoTapPhase.summary) {
       final focus = _metrics()['focusScore'] as int;
-      return MindCheckScaffold(
+      return TestShell(
+        showExitTest: false,
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -167,7 +172,7 @@ class _TwoTapGameState extends State<TwoTapGame> {
       );
     }
 
-    return MindCheckScaffold(
+    return TestShell(
       title: l10n.twoTapGameTitle,
       progress: 1 - (_secondsLeft / _blockDuration.inSeconds),
       trailing: Text(

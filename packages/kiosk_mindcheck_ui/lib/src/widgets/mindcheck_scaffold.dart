@@ -11,6 +11,8 @@ class MindCheckScaffold extends StatelessWidget {
     this.showBack = false,
     this.onBack,
     this.progress,
+    this.exitTestLabel,
+    this.onExitTest,
   });
 
   final Widget body;
@@ -19,6 +21,8 @@ class MindCheckScaffold extends StatelessWidget {
   final bool showBack;
   final VoidCallback? onBack;
   final double? progress;
+  final String? exitTestLabel;
+  final VoidCallback? onExitTest;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,11 @@ class MindCheckScaffold extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            if (title != null || showBack || progress != null)
+            if (title != null ||
+                showBack ||
+                progress != null ||
+                trailing != null ||
+                onExitTest != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                 child: Column(
@@ -46,8 +54,27 @@ class MindCheckScaffold extends StatelessWidget {
                               title!,
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
+                          )
+                        else if (trailing != null || onExitTest != null)
+                          const Spacer(),
+                        if (trailing != null || onExitTest != null)
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (trailing != null) trailing!,
+                              if (onExitTest != null)
+                                TextButton(
+                                  onPressed: onExitTest,
+                                  child: Text(
+                                    exitTestLabel ?? 'Exit',
+                                    style: TextStyle(
+                                      color: MindCheckColors.textPrimary
+                                          .withValues(alpha: 0.85),
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
-                        if (trailing != null) trailing!,
                       ],
                     ),
                     if (progress != null) ...[
