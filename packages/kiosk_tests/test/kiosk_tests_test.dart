@@ -1,5 +1,6 @@
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_tests/kiosk_tests.dart';
+import 'package:kiosk_tests/src/games/lucky_door_reward_sets.dart';
 import 'package:kiosk_tests/src/widgets/questionnaire_runner.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -47,6 +48,14 @@ void main() {
     expect(TestRegistry.get(TestIds.middleFish)?.isActive, isTrue);
     expect(TestRegistry.get(TestIds.twoTap)?.isActive, isTrue);
     expect(TestRegistry.get(TestIds.luckyDoor)?.isActive, isTrue);
+  });
+
+  test('lucky door reward sets are zero-EV premade schedules', () {
+    expect(luckyDoorRewardSets.length, greaterThanOrEqualTo(5));
+    expect(luckyDoorRewardSets.length, lessThanOrEqualTo(10));
+    for (final set in luckyDoorRewardSets) {
+      expect(isValidLuckyDoorRewardSet(set), isTrue);
+    }
   });
 
   test('calculateDast10Score applies reverse scoring', () {

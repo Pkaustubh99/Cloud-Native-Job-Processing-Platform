@@ -7,32 +7,11 @@ import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
 import 'game_instruction_demos.dart';
 import 'game_widgets.dart';
+import 'lucky_door_reward_sets.dart';
 
 const _practiceTrials = 2;
-const _trialsPerBlock = 40;
-const _blocks = 2;
 
 enum _DoorKind { rareLoss, rareGain }
-
-class _PayoffSet {
-  const _PayoffSet({
-    required this.rareLoss,
-    required this.rareGain,
-  });
-
-  final List<(double prob, int amount)> rareLoss;
-  final List<(double prob, int amount)> rareGain;
-}
-
-const _payoffs1 = _PayoffSet(
-  rareLoss: [(0.7, 30), (0.3, -70)],
-  rareGain: [(0.3, 70), (0.7, -30)],
-);
-
-const _payoffs2 = _PayoffSet(
-  rareLoss: [(0.7, 20), (0.3, -60)],
-  rareGain: [(0.3, 60), (0.7, -20)],
-);
 
 enum _LuckyPhase {
   intro,
@@ -53,12 +32,16 @@ enum _TrialStep {
 
 class _LuckyTrial {
   const _LuckyTrial({
-    required this.payoffSet,
+    required this.setPosition,
+    required this.rareLossOutcome,
+    required this.rareGainOutcome,
     required this.leftKind,
     required this.rightKind,
   });
 
-  final _PayoffSet payoffSet;
+  final int setPosition;
+  final int rareLossOutcome;
+  final int rareGainOutcome;
   final _DoorKind leftKind;
   final _DoorKind rightKind;
 }
@@ -84,6 +67,7 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
   Timer? _timer;
   var _rareLossChoices = 0;
   var _rareGainChoices = 0;
+  int? _rewardSetIndex;
 
   @override
   void dispose() {
@@ -91,32 +75,71 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
     super.dispose();
   }
 
-  List<_LuckyTrial> _buildTrials(int count, _PayoffSet set) {
+  List<_LuckyTrial> _buildBlockTrials(
+    int rewardSetIndex, {
+    required bool leftRareLoss,
+    int count = luckyDoorTrialsPerBlock,
+  }) {
+    final set = luckyDoorRewardSets[rewardSetIndex];
+    final leftKind = leftRareLoss ? _DoorKind.rareLoss : _DoorKind.rareGain;
+    final rightKind = leftRareLoss ? _DoorKind.rareGain : _DoorKind.rareLoss;
     final trials = <_LuckyTrial>[];
     for (var i = 0; i < count; i++) {
-      final leftRareLoss = _rng.nextBool();
       trials.add(_LuckyTrial(
-        payoffSet: set,
-        leftKind: leftRareLoss ? _DoorKind.rareLoss : _DoorKind.rareGain,
-        rightKind: leftRareLoss ? _DoorKind.rareGain : _DoorKind.rareLoss,
+        setPosition: i,
+        rareLossOutcome: set.rareLossOutcomes[i],
+        rareGainOutcome: set.rareGainOutcomes[i],
+        leftKind: leftKind,
+        rightKind: rightKind,
       ));
     }
-    trials.shuffle(_rng);
     return trials;
   }
 
-  List<_LuckyTrial> _buildTaskTrials() {
-    final blockOrder = [_payoffs1, _payoffs2]..shuffle(_rng);
-    return [
-      ..._buildTrials(_trialsPerBlock, blockOrder[0]),
-      ..._buildTrials(_trialsPerBlock, blockOrder[1]),
-    ];
+  List<_LuckyTrial> _buildTrials({
+    required int count,
+    required int rewardSetIndex,
+    required bool leftRareLoss,
+    bool shuffle = true,
+  }) {
+    final trials = _buildBlockTrials(
+      rewardSetIndex,
+      leftRareLoss: leftRareLoss,
+      count: count,
+    );
+    if (shuffle) {
+      trials.shuffle(_rng);
+    }
+    return trials;
+  }
+
+  List<_LuckyTrial> _buildTaskTrials(int rewardSetIndex) {
+    final trials = <_LuckyTrial>[];
+    for (var block = 0; block < luckyDoorBlockCount; block++) {
+      final leftRareLoss = _rng.nextBool();
+      final blockTrials = _buildBlockTrials(
+        rewardSetIndex,
+        leftRareLoss: leftRareLoss,
+      )..shuffle(_rng);
+      trials.addAll(blockTrials);
+    }
+    return trials;
+  }
+
+  void _pickRewardSet() {
+    _rewardSetIndex = _rng.nextInt(luckyDoorRewardSets.length);
   }
 
   void _startPractice() {
+    _pickRewardSet();
+    final leftRareLoss = _rng.nextBool();
     setState(() {
       _phase = _LuckyPhase.practice;
-      _trials = _buildTrials(_practiceTrials, _payoffs1);
+      _trials = _buildTrials(
+        count: _practiceTrials,
+        rewardSetIndex: _rewardSetIndex!,
+        leftRareLoss: leftRareLoss,
+      );
       _trialIndex = 0;
       _totalCoins = 0;
       _rareLossChoices = 0;
@@ -129,7 +152,7 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
   void _startTask() {
     setState(() {
       _phase = _LuckyPhase.task;
-      _trials = _buildTaskTrials();
+      _trials = _buildTaskTrials(_rewardSetIndex!);
       _trialIndex = 0;
       _totalCoins = 0;
       _rareLossChoices = 0;
@@ -200,28 +223,20 @@ class _LuckyDoorGameState extends State<LuckyDoorGame> {
     } else {
       _rareGainChoices++;
     }
-    final outcomes =
-        kind == _DoorKind.rareLoss ? trial.payoffSet.rareLoss : trial.payoffSet.rareGain;
-    final roll = _rng.nextDouble();
-    var cumulative = 0.0;
-    var amount = outcomes.last.$2;
-    for (final (prob, value) in outcomes) {
-      cumulative += prob;
-      if (roll < cumulative) {
-        amount = value;
-        break;
-      }
-    }
+    final amount = kind == _DoorKind.rareLoss
+        ? trial.rareLossOutcome
+        : trial.rareGainOutcome;
     _lastOutcome = amount;
     _totalCoins += amount;
     _runStep(_TrialStep.postFixation);
   }
 
   Map<String, dynamic> _metrics() => {
-        'totalTrials': _trialsPerBlock * _blocks,
+        'totalTrials': luckyDoorTrialsPerBlock * luckyDoorBlockCount,
         'totalCoins': _totalCoins,
         'rareLossChoices': _rareLossChoices,
         'rareGainChoices': _rareGainChoices,
+        'rewardSetId': luckyDoorRewardSets[_rewardSetIndex!].id,
       };
 
   @override
