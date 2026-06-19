@@ -36,6 +36,8 @@ abstract final class MetricRegistry {
         return _attentionKeys();
       case TestIds.memory:
         return _memoryKeys();
+      case TestIds.digitSpanBack:
+        return _digitSpanBackKeys();
       case TestIds.counting:
         return _countingKeys();
       case TestIds.middleFish:
@@ -283,6 +285,16 @@ abstract final class MetricRegistry {
         'memory_totalDurationMs',
       ];
 
+  static List<String> _digitSpanBackKeys() => [
+        'digitspanback_totalTrials',
+        'digitspanback_correctRecalls',
+        'digitspanback_averageDigitSpan',
+        'digitspanback_longestSpan',
+        'digitspanback_averageReactionTime',
+        'digitspanback_accuracy',
+        'digitspanback_totalDurationMs',
+      ];
+
   static List<String> _countingKeys() => [
         'counting_totalSteps',
         'counting_correctSteps',
@@ -380,12 +392,14 @@ abstract final class MetricRegistry {
   }
 
   /// User-facing label for a flat metric key (e.g. `phq9_item_3_responseTimeMs`).
-  static String displayLabel(String key) {
+  static String displayLabel(String key, {bool includeTestName = true}) {
     for (final testId in TestIds.all) {
       final prefix = '${testId}_';
       if (key.startsWith(prefix)) {
         final suffix = key.substring(prefix.length);
-        return '${TestIds.displayName(testId)} — ${_suffixLabel(suffix)}';
+        final metricLabel = _suffixLabel(suffix);
+        if (!includeTestName) return metricLabel;
+        return '${TestIds.displayName(testId)} — $metricLabel';
       }
     }
     return _titleCase(key.replaceAll('_', ' '));

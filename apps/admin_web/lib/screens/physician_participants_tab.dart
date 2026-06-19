@@ -144,87 +144,134 @@ class ParticipantSessionsScreen extends StatelessWidget {
   String _two(int n) => n.toString().padLeft(2, '0');
 }
 
-class SessionTestsScreen extends StatelessWidget {
+class SessionTestsScreen extends StatefulWidget {
   const SessionTestsScreen({super.key, required this.session});
 
   final KioskSession session;
 
   @override
-  Widget build(BuildContext context) {
-    final sessions = SessionRepository();
-
-    return Scaffold(
-      appBar: AppBar(title: Text('Tests • ${session.id.substring(0, 8)}')),
-      body: StreamBuilder<Set<String>>(
-        stream: sessions.watchCompletedTestIds(session.id),
-        builder: (context, snap) {
-          final completed = snap.data ?? <String>{};
-          return ListView.builder(
-            itemCount: session.testIds.length,
-            itemBuilder: (context, i) {
-              final testId = session.testIds[i];
-              final done = completed.contains(testId);
-              return ListTile(
-                title: Text(TestIds.displayName(testId)),
-                subtitle: Text(done ? 'Completed' : 'Not completed'),
-                leading: Icon(
-                  done ? Icons.check_circle : Icons.radio_button_unchecked,
-                  color: done ? Colors.green : null,
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => SessionTestMetricsScreen(
-                      sessionId: session.id,
-                      testId: testId,
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-        },
-      ),
-    );
-  }
+  State<SessionTestsScreen> createState() => _SessionTestsScreenState();
 }
 
-class SessionTestMetricsScreen extends StatelessWidget {
-  const SessionTestMetricsScreen({
-    super.key,
-    required this.sessionId,
-    required this.testId,
-  });
+class _SessionTestsScreenState extends State<SessionTestsScreen> {
+  String? _testId;
+  Map<String, dynamic>? _metrics;
+  var _loadingMetrics = false;
+  String? _metricsError;
 
-  final String sessionId;
-  final String testId;
+  List<String> get _testIds =>
+      widget.session.testIds.where(TestIds.isActive).toList();
+
+  @override
+  void initState() {
+    super.initState();
+    if (_testIds.isNotEmpty) {
+      _testId = _testIds.first;
+      _loadMetrics(_testId!);
+    }
+  }
+
+  Future<void> _loadMetrics(String testId) async {
+    setState(() {
+      _loadingMetrics = true;
+      _metricsError = null;
+      _metrics = null;
+    });
+    try {
+      final metrics = await SessionRepository().getMetricsForSessionTest(
+        sessionId: widget.session.id,
+        testId: testId,
+      );
+      if (!mounted) return;
+      setState(() {
+        _testId = testId;
+        _metrics = metrics;
+        _loadingMetrics = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _metricsError = e.toString();
+        _loadingMetrics = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final sessions = SessionRepository();
+    if (_testIds.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: Text('Session ${widget.session.id.substring(0, 8)}')),
+        body: const Center(child: Text('This session has no tests configured.')),
+      );
+    }
+
+    final selectedTestId =
+        _testIds.contains(_testId) ? _testId! : _testIds.first;
 
     return Scaffold(
-      appBar: AppBar(title: Text(TestIds.displayName(testId))),
-      body: FutureBuilder<Map<String, dynamic>?>(
-        future: sessions.getMetricsForSessionTest(
-          sessionId: sessionId,
-          testId: testId,
-        ),
-        builder: (context, snap) {
-          if (!snap.hasData && snap.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final metrics = snap.data;
-          if (metrics == null) {
-            return const Center(child: Text('No metrics found for this test.'));
-          }
-          return MetricsPanel(
-            testId: testId,
-            rawMetrics: metrics,
-            showAll: true,
-          );
-        },
+      appBar: AppBar(title: Text('Session ${widget.session.id.substring(0, 8)}')),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: DropdownButtonFormField<String>(
+              key: ValueKey(selectedTestId),
+              initialValue: selectedTestId,
+              decoration: const InputDecoration(
+                labelText: 'Test',
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+              isExpanded: true,
+              items: _testIds
+                  .map(
+                    (id) => DropdownMenuItem(
+                      value: id,
+                      child: Text(
+                        TestIds.displayName(id),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (value) {
+                if (value == null) return;
+                _loadMetrics(value);
+              },
+            ),
+          ),
+          Expanded(child: _buildMetricsContent(selectedTestId)),
+        ],
       ),
+    );
+  }
+
+  Widget _buildMetricsContent(String testId) {
+    if (_loadingMetrics) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_metricsError != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(_metricsError!, textAlign: TextAlign.center),
+        ),
+      );
+    }
+    if (_metrics == null) {
+      return const Center(
+        child: Text(
+          'No results for this session yet.',
+          textAlign: TextAlign.center,
+        ),
+      );
+    }
+    return MetricsPanel(
+      testId: testId,
+      rawMetrics: _metrics!,
+      showAll: true,
     );
   }
 }

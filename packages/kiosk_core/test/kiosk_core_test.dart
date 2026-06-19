@@ -142,6 +142,13 @@ void main() {
       MetricRegistry.displayLabel('gad7_totalScore'),
       'GAD-7 — Total score',
     );
+    expect(
+      MetricRegistry.displayLabel(
+        'phq9_totalScore',
+        includeTestName: false,
+      ),
+      'Total score',
+    );
   });
 
   test('MetricRegistry formatValue formats duration and likert', () {

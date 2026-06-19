@@ -6,6 +6,7 @@ import 'tests/attention_test.dart';
 import 'tests/audit_test.dart';
 import 'tests/cage_aid_test.dart';
 import 'tests/counting_test.dart';
+import 'tests/digit_span_backward_test.dart';
 import 'tests/dast10_test.dart';
 import 'tests/dass21_test.dart';
 import 'tests/gad7_test.dart';
@@ -40,6 +41,7 @@ abstract final class TestRegistry {
     TestIds.goNoGo: GoNoGoTest(),
     TestIds.attention: AttentionTest(),
     TestIds.memory: MemoryTest(),
+    TestIds.digitSpanBack: DigitSpanBackwardTest(),
     TestIds.counting: CountingTest(),
     TestIds.middleFish: MiddleFishTest(),
     TestIds.twoTap: TwoTapTest(),

@@ -19,6 +19,7 @@ abstract final class TestIds {
   static const goNoGo = 'gonogo';
   static const attention = 'attention';
   static const memory = 'memory';
+  static const digitSpanBack = 'digitspanback';
   static const counting = 'counting';
   static const middleFish = 'middlefish';
   static const twoTap = 'twotap';
@@ -44,6 +45,7 @@ abstract final class TestIds {
     goNoGo,
     attention,
     memory,
+    digitSpanBack,
     counting,
     middleFish,
     twoTap,
@@ -69,6 +71,7 @@ abstract final class TestIds {
     goNoGo,
     attention,
     memory,
+    digitSpanBack,
     counting,
     middleFish,
     twoTap,
@@ -115,6 +118,10 @@ abstract final class TestIds {
       'spatialspan': attention,
       'digit span': memory,
       'digitspan': memory,
+      'digit span backward': digitSpanBack,
+      'digit span back': digitSpanBack,
+      'digitspanback': digitSpanBack,
+      'digitspan backward': digitSpanBack,
       'counting game': counting,
       'middle fish': middleFish,
       'two tap': twoTap,
@@ -254,6 +261,8 @@ abstract final class TestIds {
         return 'Spatial Span';
       case memory:
         return 'Digit Span';
+      case digitSpanBack:
+        return 'Digit Span Backward';
       case counting:
         return 'Counting Game';
       case middleFish:

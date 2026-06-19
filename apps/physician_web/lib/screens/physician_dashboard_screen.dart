@@ -266,7 +266,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: DropdownButtonFormField<String>(
-                key: ValueKey('$_sessionId-$_testId'),
+                key: ValueKey(_sessionId),
                 initialValue: _sessionTestIds.contains(_testId)
                     ? _testId
                     : _sessionTestIds.first,
@@ -315,14 +315,11 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
       );
     }
     if (_metrics == null) {
-      final testName = _testId == null
-          ? 'this test'
-          : TestIds.displayName(_testId!);
-      return Center(
+      return const Center(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.all(24),
           child: Text(
-            'No $testName results for this session yet.',
+            'No results for this session yet.',
             textAlign: TextAlign.center,
           ),
         ),

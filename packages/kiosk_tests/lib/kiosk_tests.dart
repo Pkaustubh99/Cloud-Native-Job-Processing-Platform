@@ -9,6 +9,7 @@ export 'src/tests/audit_test.dart';
 export 'src/tests/cage_aid_test.dart';
 export 'src/tests/counting_test.dart';
 export 'src/tests/dast10_test.dart';
+export 'src/tests/digit_span_backward_test.dart';
 export 'src/tests/dass21_test.dart';
 export 'src/tests/gad7_test.dart';
 export 'src/tests/ghq12_test.dart';

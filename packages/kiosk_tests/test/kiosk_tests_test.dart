@@ -48,6 +48,7 @@ void main() {
     expect(TestRegistry.get(TestIds.middleFish)?.isActive, isTrue);
     expect(TestRegistry.get(TestIds.twoTap)?.isActive, isTrue);
     expect(TestRegistry.get(TestIds.luckyDoor)?.isActive, isTrue);
+    expect(TestRegistry.get(TestIds.digitSpanBack)?.isActive, isTrue);
   });
 
   test('lucky door reward sets are premade schedules with correct payoffs', () {

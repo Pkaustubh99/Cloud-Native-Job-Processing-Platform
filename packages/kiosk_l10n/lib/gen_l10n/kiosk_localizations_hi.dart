@@ -859,6 +859,41 @@ class KioskLocalizationsHi extends KioskLocalizations {
   String get memoryNotQuiteRight => 'पूरी तरह सही नहीं';
 
   @override
+  String get digitSpanBackBadge => 'अंक श्रृंखला';
+
+  @override
+  String get digitSpanBackTitle => 'उलटी अंक श्रृंखला';
+
+  @override
+  String get digitSpanBackInstructions =>
+      'संख्याएँ एक-एक करके दिखेंगी। फिर उन्हें उलटे क्रम में दर्ज करें — आखिरी अंक पहले!';
+
+  @override
+  String get digitSpanBackSubtitle => 'सफल होने पर श्रृंखला लंबी होती जाएगी।';
+
+  @override
+  String get digitSpanBackDemoAnswer => '2, 8, 5';
+
+  @override
+  String get digitSpanBackGameTitle => 'उलटी अंक श्रृंखला';
+
+  @override
+  String digitSpanBackWatchDigits(int count) {
+    return '$count अंक — ध्यान से देखें!';
+  }
+
+  @override
+  String digitSpanBackEnterNumbers(int entered, int total) {
+    return 'उलटे क्रम में दर्ज करें ($entered/$total)';
+  }
+
+  @override
+  String get digitSpanBackPerfectRecall => 'बिल्कुल सही याद!';
+
+  @override
+  String get digitSpanBackNotQuiteRight => 'पूरी तरह सही नहीं';
+
+  @override
   String get attentionBadge => 'स्थानिक श्रृंखला';
 
   @override

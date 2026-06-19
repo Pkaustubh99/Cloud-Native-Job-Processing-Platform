@@ -188,6 +188,8 @@ class _MemoryGameState extends State<MemoryGame> {
 
   Widget _numberPad(KioskLocalizations l10n) {
     final isFull = _userInput.length == _sequence.length;
+    final hasInput = _userInput.isNotEmpty;
+    final muted = MindCheckColors.textPrimary.withValues(alpha: 0.35);
 
     return Column(
       children: [
@@ -216,37 +218,50 @@ class _MemoryGameState extends State<MemoryGame> {
           }),
         ),
         const SizedBox(height: 12),
-        if (_userInput.isNotEmpty) ...[
-          Row(
-            children: [
-              Expanded(
-                child: TextButton(
-                  onPressed: () => setState(() => _userInput = []),
-                  child: Text(l10n.gameClear),
+        Row(
+          children: [
+            Expanded(
+              child: TextButton(
+                onPressed: hasInput
+                    ? () => setState(() => _userInput = [])
+                    : null,
+                style: TextButton.styleFrom(
+                  foregroundColor: hasInput ? null : muted,
                 ),
+                child: Text(l10n.gameClear),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TextButton.icon(
-                  onPressed: () => setState(
-                    () => _userInput =
-                        _userInput.sublist(0, _userInput.length - 1),
-                  ),
-                  icon: const Icon(Icons.backspace_outlined, size: 18),
-                  label: Text(isFull ? l10n.gameEdit : l10n.gameDeleteLast),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: TextButton.icon(
+                onPressed: hasInput
+                    ? () => setState(
+                          () => _userInput =
+                              _userInput.sublist(0, _userInput.length - 1),
+                        )
+                    : null,
+                style: TextButton.styleFrom(
+                  foregroundColor: hasInput ? null : muted,
                 ),
+                icon: Icon(
+                  Icons.backspace_outlined,
+                  size: 18,
+                  color: hasInput ? null : muted,
+                ),
+                label: Text(isFull ? l10n.gameEdit : l10n.gameDeleteLast),
               ),
-            ],
-          ),
-          if (isFull) ...[
-            const SizedBox(height: 8),
-            MindCheckPrimaryButton(
-              label: l10n.gameSubmitAnswer,
-              icon: Icons.check,
-              onPressed: _submit,
             ),
           ],
-        ],
+        ),
+        const SizedBox(height: 8),
+        Opacity(
+          opacity: isFull ? 1 : 0.45,
+          child: MindCheckPrimaryButton(
+            label: l10n.gameSubmitAnswer,
+            icon: Icons.check,
+            onPressed: isFull ? _submit : null,
+          ),
+        ),
       ],
     );
   }

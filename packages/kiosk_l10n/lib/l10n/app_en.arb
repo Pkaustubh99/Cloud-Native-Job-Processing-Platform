@@ -288,6 +288,27 @@
   },
   "memoryPerfectRecall": "Perfect recall!",
   "memoryNotQuiteRight": "Not quite right",
+  "digitSpanBackBadge": "Digit Span",
+  "digitSpanBackTitle": "Digit Span Backward",
+  "digitSpanBackInstructions": "Watch the numbers appear one by one. Then enter them in reverse order — last digit first!",
+  "digitSpanBackSubtitle": "The sequence gets longer as you succeed.",
+  "digitSpanBackDemoAnswer": "2, 8, 5",
+  "digitSpanBackGameTitle": "Digit Span Backward",
+  "digitSpanBackWatchDigits": "{count} digits — watch carefully!",
+  "@digitSpanBackWatchDigits": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "digitSpanBackEnterNumbers": "Enter in reverse order ({entered}/{total})",
+  "@digitSpanBackEnterNumbers": {
+    "placeholders": {
+      "entered": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "digitSpanBackPerfectRecall": "Perfect recall!",
+  "digitSpanBackNotQuiteRight": "Not quite right",
   "attentionBadge": "Spatial Span",
   "attentionTitle": "Memory Grid",
   "attentionInstructions": "Watch the orange squares flash in sequence, then tap them back in the same order!",

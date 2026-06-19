@@ -869,6 +869,42 @@ class KioskLocalizationsEn extends KioskLocalizations {
   String get memoryNotQuiteRight => 'Not quite right';
 
   @override
+  String get digitSpanBackBadge => 'Digit Span';
+
+  @override
+  String get digitSpanBackTitle => 'Digit Span Backward';
+
+  @override
+  String get digitSpanBackInstructions =>
+      'Watch the numbers appear one by one. Then enter them in reverse order — last digit first!';
+
+  @override
+  String get digitSpanBackSubtitle =>
+      'The sequence gets longer as you succeed.';
+
+  @override
+  String get digitSpanBackDemoAnswer => '2, 8, 5';
+
+  @override
+  String get digitSpanBackGameTitle => 'Digit Span Backward';
+
+  @override
+  String digitSpanBackWatchDigits(int count) {
+    return '$count digits — watch carefully!';
+  }
+
+  @override
+  String digitSpanBackEnterNumbers(int entered, int total) {
+    return 'Enter in reverse order ($entered/$total)';
+  }
+
+  @override
+  String get digitSpanBackPerfectRecall => 'Perfect recall!';
+
+  @override
+  String get digitSpanBackNotQuiteRight => 'Not quite right';
+
+  @override
   String get attentionBadge => 'Spatial Span';
 
   @override

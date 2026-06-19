@@ -34,9 +34,9 @@ class _AdminMetricsExplorerScreenState
       return const Center(child: Text('Select a session'));
     }
     if (_metrics == null) {
-      return Center(
+      return const Center(
         child: Text(
-          'No ${TestIds.displayName(_testId)} results for this session.',
+          'No results for this session yet.',
           textAlign: TextAlign.center,
         ),
       );
@@ -59,26 +59,6 @@ class _AdminMetricsExplorerScreenState
           width: 280,
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: DropdownButtonFormField<String>(
-                  initialValue: _testId,
-                  decoration: const InputDecoration(labelText: 'Test'),
-                  items: TestIds.activeForSessions
-                      .map(
-                        (id) => DropdownMenuItem(
-                          value: id,
-                          child: Text(TestIds.displayName(id)),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() {
-                    _testId = v!;
-                    _sessionId = null;
-                    _metrics = null;
-                  }),
-                ),
-              ),
               Expanded(
                 child: StreamBuilder<List<Participant>>(
                   stream: participants.watchByClient(widget.client.id),
@@ -158,7 +138,44 @@ class _AdminMetricsExplorerScreenState
           ),
         ),
         const VerticalDivider(width: 1),
-        Expanded(child: _buildMetricsPane()),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: DropdownButtonFormField<String>(
+                  initialValue: _testId,
+                  decoration: const InputDecoration(
+                    labelText: 'Test',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  isExpanded: true,
+                  items: TestIds.activeForSessions
+                      .map(
+                        (id) => DropdownMenuItem(
+                          value: id,
+                          child: Text(TestIds.displayName(id)),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (v) async {
+                    if (v == null) return;
+                    setState(() {
+                      _testId = v;
+                      _metrics = null;
+                    });
+                    if (_sessionId != null) {
+                      await _loadMetrics(sessions, _sessionId!);
+                    }
+                  },
+                ),
+              ),
+              Expanded(child: _buildMetricsPane()),
+            ],
+          ),
+        ),
       ],
     );
   }

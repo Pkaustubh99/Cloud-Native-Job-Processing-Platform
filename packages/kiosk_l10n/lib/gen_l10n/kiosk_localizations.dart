@@ -1658,6 +1658,66 @@ abstract class KioskLocalizations {
   /// **'Not quite right'**
   String get memoryNotQuiteRight;
 
+  /// No description provided for @digitSpanBackBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit Span'**
+  String get digitSpanBackBadge;
+
+  /// No description provided for @digitSpanBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit Span Backward'**
+  String get digitSpanBackTitle;
+
+  /// No description provided for @digitSpanBackInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the numbers appear one by one. Then enter them in reverse order — last digit first!'**
+  String get digitSpanBackInstructions;
+
+  /// No description provided for @digitSpanBackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The sequence gets longer as you succeed.'**
+  String get digitSpanBackSubtitle;
+
+  /// No description provided for @digitSpanBackDemoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'2, 8, 5'**
+  String get digitSpanBackDemoAnswer;
+
+  /// No description provided for @digitSpanBackGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit Span Backward'**
+  String get digitSpanBackGameTitle;
+
+  /// No description provided for @digitSpanBackWatchDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} digits — watch carefully!'**
+  String digitSpanBackWatchDigits(int count);
+
+  /// No description provided for @digitSpanBackEnterNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter in reverse order ({entered}/{total})'**
+  String digitSpanBackEnterNumbers(int entered, int total);
+
+  /// No description provided for @digitSpanBackPerfectRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect recall!'**
+  String get digitSpanBackPerfectRecall;
+
+  /// No description provided for @digitSpanBackNotQuiteRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite right'**
+  String get digitSpanBackNotQuiteRight;
+
   /// No description provided for @attentionBadge.
   ///
   /// In en, this message translates to:
