@@ -1,12 +1,6 @@
----
-title: "MindCheck Test Results Reference"
-subtitle: "Guide for clinicians"
-date: "June 2026"
----
-
 # Overview
 
-This guide describes the metrics shown in the **MindCheck physician dashboard** after a participant completes tests on the kiosk. Each completed test produces a summary score (and, for questionnaires, per-item detail) that you can review when viewing a session.
+This guide describes the metrics shown in the **Cognitive Kiosk physician dashboard** after a participant completes tests on the kiosk. Each completed test produces a summary score (and, for questionnaires, per-item detail) that you can review when viewing a session.
 
 **How to read metric names.** Dashboard labels combine the test identifier and the field name, for example `phq9_totalScore` or `gonogo_inhibitionScore`. Questionnaire items appear as `phq9_item_3_value` (scored response) and `phq9_item_3_responseTimeMs` (time on that question).
 
@@ -310,4 +304,4 @@ Risky choice task: 2 blocks × 20 trials. Choose between two chests with fixed z
 
 ---
 
-*This document is for clinical reference when reviewing MindCheck session results. Scoring rules follow standard published instruments where applicable; cognitive task metrics are study-specific performance measures.*
+*This document is for clinical reference when reviewing Cognitive Kiosk session results. Scoring rules follow standard published instruments where applicable; cognitive task metrics are study-specific performance measures.*

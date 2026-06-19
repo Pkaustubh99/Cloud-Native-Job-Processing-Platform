@@ -13,12 +13,17 @@ body {
   max-width: 100%;
   margin: 0;
   padding: 0;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 header.doc-header {
   border-bottom: 3px solid #ffb757;
   padding-bottom: 12px;
   margin-bottom: 24px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 header.doc-header h1 {
@@ -91,12 +96,14 @@ table {
 }
 
 thead th {
-  background: #ece5de;
+  background-color: #ece5de !important;
   color: #6b5344;
   font-weight: 600;
   text-align: left;
   padding: 6px 8px;
   border: 1px solid #d4c4b8;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 tbody td {
@@ -106,17 +113,21 @@ tbody td {
 }
 
 tbody tr:nth-child(even) td {
-  background: #faf7f4;
+  background-color: #faf7f4 !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 code {
   font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
   font-size: 8.5pt;
-  background: #f5efe9;
+  background-color: #f5efe9 !important;
   padding: 1px 4px;
   border-radius: 3px;
   color: #5c4638;
   word-break: break-all;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 em {
