@@ -1,0 +1,144 @@
+@page {
+  margin: 18mm 16mm 22mm 16mm;
+}
+
+html {
+  font-size: 10.5pt;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #3d2e24;
+  line-height: 1.45;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+header.doc-header {
+  border-bottom: 3px solid #ffb757;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+header.doc-header h1 {
+  color: #8d654c;
+  font-size: 22pt;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.02em;
+}
+
+header.doc-header .subtitle {
+  color: #8d654c;
+  font-size: 12pt;
+  margin: 0;
+  opacity: 0.85;
+}
+
+header.doc-header .meta {
+  color: #6b5344;
+  font-size: 9pt;
+  margin-top: 8px;
+}
+
+h1 {
+  color: #8d654c;
+  font-size: 16pt;
+  margin-top: 28px;
+  margin-bottom: 10px;
+  page-break-after: avoid;
+}
+
+h2 {
+  color: #8d654c;
+  font-size: 12.5pt;
+  margin-top: 22px;
+  margin-bottom: 8px;
+  page-break-after: avoid;
+  border-bottom: 1px solid #e8ddd4;
+  padding-bottom: 4px;
+}
+
+h3 {
+  color: #6b5344;
+  font-size: 11pt;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 10px 0;
+}
+
+strong {
+  color: #6b5344;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e8ddd4;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 16px 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+thead th {
+  background: #ece5de;
+  color: #6b5344;
+  font-weight: 600;
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid #d4c4b8;
+}
+
+tbody td {
+  padding: 5px 8px;
+  border: 1px solid #e8ddd4;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+  background: #faf7f4;
+}
+
+code {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 8.5pt;
+  background: #f5efe9;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #5c4638;
+  word-break: break-all;
+}
+
+em {
+  color: #6b5344;
+  font-size: 9pt;
+}
+
+footer.doc-footer {
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid #e8ddd4;
+  font-size: 8.5pt;
+  color: #8a7568;
+  font-style: italic;
+}
+
+@media print {
+  h2 {
+    page-break-before: auto;
+  }
+
+  section {
+    page-break-inside: avoid;
+  }
+}
