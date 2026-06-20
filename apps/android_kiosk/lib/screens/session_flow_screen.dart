@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
@@ -41,8 +42,56 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
   @override
   void didUpdateWidget(SessionFlowScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_step != _Step.running) {
-      _physician = widget.physician;
+    if (_step == _Step.running) return;
+
+    _physician = widget.physician;
+    if (!listEquals(
+      _physician.enabledTestIds,
+      oldWidget.physician.enabledTestIds,
+    )) {
+      setState(() => _applyPendingTestSummary(_physician.enabledTestIds));
+    }
+  }
+
+  void _applyPendingTestSummary(List<String> configuredTestIds) {
+    final runnableTestIds =
+        TestRegistry.resolveRunnableIds(configuredTestIds);
+    _pendingTestSummary = runnableTestIds.isEmpty
+        ? 'none configured'
+        : runnableTestIds.map(TestIds.displayName).join(', ');
+  }
+
+  void _enterParticipantStep() {
+    setState(() {
+      _step = _Step.participantId;
+      _error = null;
+    });
+    _refreshSessionTests();
+  }
+
+  /// Loads the latest enabled tests from Firestore (server) for display and
+  /// session start. Also picks up live changes pushed via [widget.physician].
+  Future<void> _refreshSessionTests() async {
+    setState(() {
+      _loadingPendingTests = true;
+      _error = null;
+    });
+
+    try {
+      final physicians = PhysicianRepository();
+      final fresh = await physicians.getByIdFromServer(_physician.id);
+      if (!mounted) return;
+
+      if (fresh != null) {
+        _physician = fresh;
+      }
+      if (mounted) {
+        setState(() => _applyPendingTestSummary(_physician.enabledTestIds));
+      }
+    } catch (e) {
+      if (mounted) setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _loadingPendingTests = false);
     }
   }
 
@@ -110,10 +159,10 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
                       ),
                       const SizedBox(height: 24),
                       FilledButton(
-                        onPressed: () => setState(() {
-                          _step = _Step.participantId;
+                        onPressed: () {
                           _participantController.clear();
-                        }),
+                          _enterParticipantStep();
+                        },
                         child: Text(l10n.continueLabel),
                       ),
                     ],
@@ -136,13 +185,8 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
         const SizedBox(height: 24),
         FilledButton.tonal(
           onPressed: () {
-            setState(() {
-              _locale = const Locale('en');
-              _step = _Step.participantId;
-              _pendingTestSummary = null;
-              _error = null;
-            });
-            _loadPendingTests();
+            setState(() => _locale = const Locale('en'));
+            _enterParticipantStep();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
@@ -152,13 +196,8 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
         const SizedBox(height: 12),
         FilledButton.tonal(
           onPressed: () {
-            setState(() {
-              _locale = const Locale('hi');
-              _step = _Step.participantId;
-              _pendingTestSummary = null;
-              _error = null;
-            });
-            _loadPendingTests();
+            setState(() => _locale = const Locale('hi'));
+            _enterParticipantStep();
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
@@ -214,37 +253,15 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
               : Text(l10n.continueLabel),
         ),
         TextButton(
+          onPressed: _loadingPendingTests ? null : _refreshSessionTests,
+          child: const Text('Refresh tests'),
+        ),
+        TextButton(
           onPressed: () => setState(() => _step = _Step.locale),
           child: Text(l10n.selectLanguage),
         ),
       ],
     );
-  }
-
-  Future<void> _loadPendingTests() async {
-    setState(() {
-      _loadingPendingTests = true;
-      _error = null;
-    });
-
-    try {
-      final physicians = PhysicianRepository();
-      final configuredTestIds =
-          await physicians.fetchEnabledTestIdsFromServer(_physician.id);
-      if (!mounted) return;
-
-      final runnableTestIds =
-          TestRegistry.resolveRunnableIds(configuredTestIds);
-      setState(() {
-        _pendingTestSummary = runnableTestIds.isEmpty
-            ? 'none configured'
-            : runnableTestIds.map(TestIds.displayName).join(', ');
-      });
-    } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
-    } finally {
-      if (mounted) setState(() => _loadingPendingTests = false);
-    }
   }
 
   Future<void> _startSession() async {
@@ -258,10 +275,15 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
 
     try {
       final physicians = PhysicianRepository();
-      final configuredTestIds =
-          await physicians.fetchEnabledTestIdsFromServer(_physician.id);
+      final fresh = await physicians.getByIdFromServer(_physician.id);
       if (!mounted) return;
 
+      if (fresh != null) {
+        _physician = fresh;
+        _applyPendingTestSummary(_physician.enabledTestIds);
+      }
+
+      final configuredTestIds = _physician.enabledTestIds;
       final runnableTestIds =
           TestRegistry.resolveRunnableIds(configuredTestIds);
       if (runnableTestIds.isEmpty) {
@@ -319,6 +341,7 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
           _step = _Step.participantId;
           _error = e.toString();
         });
+        _refreshSessionTests();
       }
     } finally {
       if (mounted) setState(() => _busy = false);

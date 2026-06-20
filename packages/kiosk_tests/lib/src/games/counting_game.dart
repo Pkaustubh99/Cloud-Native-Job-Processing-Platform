@@ -9,6 +9,9 @@ import '../widgets/test_shell.dart';
 
 const _totalSteps = 5;
 const _subtract = 7;
+const _padSpacing = 10.0;
+const _padMaxWidth = 340.0;
+const _padBottomRowHeight = 52.0;
 
 /// MindCheck serial-7s counting game.
 class CountingGame extends StatefulWidget {
@@ -121,50 +124,112 @@ class _CountingGameState extends State<CountingGame> {
   }
 
   Widget _pad(KioskLocalizations l10n) {
-    Widget key(String label, VoidCallback onTap) {
-      return Material(
-        color: MindCheckColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Center(
-            child: Text(label, style: const TextStyle(fontSize: 22)),
-          ),
-        ),
-      );
-    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const submitGap = 12.0;
+        // MindCheckPrimaryButton: 16px vertical padding × 2 + label line height.
+        const submitHeight = 56.0;
+        const layoutBuffer = 8.0;
 
-    return Column(
-      children: [
-        Expanded(
-          child: GridView.count(
-            crossAxisCount: 3,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            children: [
-              for (var d = 1; d <= 9; d++)
-                key('$d', () => setState(() {
-                      if (_input.length < 3) _input += '$d';
-                    })),
-            ],
+        final padWidth = min(constraints.maxWidth, _padMaxWidth);
+        final reservedBelowGrid = _padBottomRowHeight +
+            submitGap +
+            submitHeight +
+            _padSpacing +
+            layoutBuffer;
+        final gridMaxHeight =
+            max(0.0, constraints.maxHeight - reservedBelowGrid);
+
+        final gridGaps = _padSpacing * 2;
+        final maxCellW = (padWidth - _padSpacing * 2) / 3;
+        final maxCellH = (gridMaxHeight - gridGaps) / 3;
+        final cellSize = min(maxCellW, maxCellH).clamp(40.0, 88.0);
+        final gridSide = cellSize * 3 + _padSpacing * 2;
+        final keyFontSize = min(22.0, cellSize * 0.38);
+
+        Widget key(String label, VoidCallback onTap) {
+          return Material(
+            color: MindCheckColors.surface,
+            borderRadius: BorderRadius.circular(14),
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(14),
+              child: Center(
+                child: Text(
+                  label,
+                  style: TextStyle(fontSize: keyFontSize),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Align(
+          alignment: Alignment.topCenter,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: padWidth,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: gridSide,
+                    height: gridSide,
+                    child: GridView.count(
+                      physics: const NeverScrollableScrollPhysics(),
+                      crossAxisCount: 3,
+                      mainAxisSpacing: _padSpacing,
+                      crossAxisSpacing: _padSpacing,
+                      children: [
+                        for (var d = 1; d <= 9; d++)
+                          key('$d', () => setState(() {
+                                if (_input.length < 3) _input += '$d';
+                              })),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: _padSpacing),
+                  SizedBox(
+                    height: _padBottomRowHeight,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: key(
+                            l10n.gameClear,
+                            () => setState(() => _input = ''),
+                          ),
+                        ),
+                        const SizedBox(width: _padSpacing),
+                        Expanded(
+                          child: key('0', () => setState(() {
+                                if (_input.length < 3) _input += '0';
+                              })),
+                        ),
+                        const SizedBox(width: _padSpacing),
+                        Expanded(
+                          child: key('←', () => setState(() {
+                                if (_input.isNotEmpty) {
+                                  _input =
+                                      _input.substring(0, _input.length - 1);
+                                }
+                              })),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: submitGap),
+                  MindCheckPrimaryButton(
+                    label: l10n.gameSubmitAnswer,
+                    onPressed: _input.isEmpty ? null : _submit,
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-        Row(
-          children: [
-            Expanded(child: SizedBox(height: 52, child: key(l10n.gameClear, () => setState(() => _input = '')))),
-            const SizedBox(width: 10),
-            Expanded(child: SizedBox(height: 52, child: key('0', () => setState(() { if (_input.length < 3) _input += '0'; })))),
-            const SizedBox(width: 10),
-            Expanded(child: SizedBox(height: 52, child: key('←', () => setState(() { if (_input.isNotEmpty) _input = _input.substring(0, _input.length - 1); })))),
-          ],
-        ),
-        const SizedBox(height: 12),
-        MindCheckPrimaryButton(
-          label: l10n.gameSubmitAnswer,
-          onPressed: _input.isEmpty ? null : _submit,
-        ),
-      ],
+        );
+      },
     );
   }
 

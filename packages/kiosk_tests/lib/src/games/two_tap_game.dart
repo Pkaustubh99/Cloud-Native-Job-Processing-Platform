@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:kiosk_l10n/kiosk_l10n.dart';
 import 'package:kiosk_mindcheck_ui/kiosk_mindcheck_ui.dart';
 
@@ -65,7 +66,7 @@ class _TwoTapGameState extends State<TwoTapGame> {
       final left = _blockDuration - elapsed;
       if (left <= Duration.zero) {
         t.cancel();
-        setState(() => _phase = _TwoTapPhase.summary);
+        unawaited(_finishBlock());
         return;
       }
       setState(() => _secondsLeft = left.inSeconds);
@@ -75,6 +76,13 @@ class _TwoTapGameState extends State<TwoTapGame> {
   void _tap() {
     if (_phase != _TwoTapPhase.running) return;
     setState(() => _tapTimes.add(DateTime.now()));
+  }
+
+  Future<void> _finishBlock() async {
+    await HapticFeedback.vibrate();
+    await SystemSound.play(SystemSoundType.alert);
+    if (!mounted) return;
+    setState(() => _phase = _TwoTapPhase.summary);
   }
 
   Map<String, dynamic> _metrics() {
