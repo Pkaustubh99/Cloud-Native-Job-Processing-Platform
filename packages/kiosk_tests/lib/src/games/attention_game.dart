@@ -8,6 +8,7 @@ import '../widgets/test_exit.dart';
 import '../widgets/test_shell.dart';
 
 const _gridSize = 4;
+const _gridSpacing = 10.0;
 const _startingLength = 2;
 const _maxLength = 9;
 const _flashDuration = Duration(milliseconds: 500);
@@ -72,27 +73,35 @@ class _AttentionGameState extends State<AttentionGame> {
             _statusCard(l10n),
             const SizedBox(height: 16),
             Expanded(child: _grid()),
-            if (_phase == _Phase.input)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  _sequence.length,
-                  (i) => Container(
-                    width: 8,
-                    height: 8,
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: i < _userSequence.length
-                          ? MindCheckColors.accent
-                          : Colors.white.withValues(alpha: 0.4),
-                    ),
-                  ),
-                ),
-              ),
+            _progressDots(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _progressDots() {
+    return SizedBox(
+      height: 20,
+      child: _sequence.isEmpty
+          ? const SizedBox.shrink()
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                _sequence.length,
+                (i) => Container(
+                  width: 8,
+                  height: 8,
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _phase == _Phase.input && i < _userSequence.length
+                        ? MindCheckColors.accent
+                        : Colors.white.withValues(alpha: 0.4),
+                  ),
+                ),
+              ),
+            ),
     );
   }
 
@@ -131,39 +140,59 @@ class _AttentionGameState extends State<AttentionGame> {
   }
 
   Widget _grid() {
-    return GridView.builder(
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: _gridSize,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-      ),
-      itemCount: _gridSize * _gridSize,
-      itemBuilder: (context, index) {
-        final flashing = _flashingIndex == index;
-        final selected = _phase == _Phase.input && _userSequence.contains(index);
-        return Material(
-          color: flashing || selected
-              ? MindCheckColors.accent
-              : MindCheckColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          child: InkWell(
-            onTap: _phase == _Phase.input ? () => _onCell(index) : null,
-            borderRadius: BorderRadius.circular(16),
-            child: selected
-                ? Center(
-                    child: Container(
-                      width: 10,
-                      height: 10,
-                      decoration: const BoxDecoration(
-                        color: MindCheckColors.textPrimary,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  )
-                : null,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final gaps = _gridSpacing * (_gridSize - 1);
+        final maxCellFromWidth = (constraints.maxWidth - gaps) / _gridSize;
+        final maxCellFromHeight = (constraints.maxHeight - gaps) / _gridSize;
+        final cellSize = min(maxCellFromWidth, maxCellFromHeight);
+        final gridSide = cellSize * _gridSize + gaps;
+
+        return Center(
+          child: SizedBox(
+            width: gridSide,
+            height: gridSide,
+            child: GridView.builder(
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: _gridSize,
+                crossAxisSpacing: _gridSpacing,
+                mainAxisSpacing: _gridSpacing,
+                childAspectRatio: 1,
+              ),
+              itemCount: _gridSize * _gridSize,
+              itemBuilder: (context, index) => _cell(index),
+            ),
           ),
         );
       },
+    );
+  }
+
+  Widget _cell(int index) {
+    final flashing = _flashingIndex == index;
+    final selected = _phase == _Phase.input && _userSequence.contains(index);
+    return Material(
+      color: flashing || selected
+          ? MindCheckColors.accent
+          : MindCheckColors.surface,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: _phase == _Phase.input ? () => _onCell(index) : null,
+        borderRadius: BorderRadius.circular(12),
+        child: selected
+            ? Center(
+                child: Container(
+                  width: 10,
+                  height: 10,
+                  decoration: const BoxDecoration(
+                    color: MindCheckColors.textPrimary,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              )
+            : null,
+      ),
     );
   }
 
