@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="45%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#fff7ed"/>
+    </linearGradient>
+    <linearGradient id="gKiosk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gConsent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="gData" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="gResearch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="gImprove" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="gLoop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="22" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrP" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="200" cy="180" r="200" fill="#6366f1" opacity="0.05"/>
+  <circle cx="1720" cy="900" r="240" fill="#f97316" opacity="0.06"/>
+  <circle cx="960" cy="560" r="320" fill="#8b5cf6" opacity="0.03"/>
+
+  <text x="960" y="100" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="42" font-weight="800" fill="#0f172a" letter-spacing="-0.5">Research &amp; Development Loop</text>
+  <text x="960" y="148" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="20" fill="#64748b">Consent-based data fuels continuous improvement</text>
+
+  <!-- loop track -->
+  <ellipse cx="960" cy="520" rx="620" ry="260" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-dasharray="12 10"/>
+  <path id="loopPath" d="M 360 520 A 600 250 0 1 1 1560 520" fill="none" stroke="url(#gLoop)" stroke-width="5" stroke-dasharray="18 12" opacity="0.55" marker-end="url(#arrP)"/>
+
+  <!-- 1 KIOSK top -->
+  <g filter="url(#sh)">
+    <rect x="780" y="200" width="360" height="200" rx="28" fill="#fff"/>
+    <rect x="780" y="200" width="360" height="72" rx="28" fill="url(#gKiosk)"/>
+    <rect x="780" y="248" width="360" height="24" fill="url(#gKiosk)"/>
+    <text x="960" y="246" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#fff">Kiosk</text>
+    <rect x="900" y="290" width="120" height="84" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>
+    <rect x="914" y="306" width="92" height="56" rx="6" fill="#fff"/>
+    <rect x="926" y="318" width="68" height="10" rx="5" fill="#ffedd5"/>
+    <rect x="934" y="338" width="52" height="16" rx="4" fill="#fb923c" opacity="0.3"/>
+    <text x="960" y="396" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#c2410c">Session data</text>
+  </g>
+
+  <!-- 2 CONSENT right -->
+  <g filter="url(#sh)">
+    <rect x="1340" y="420" width="300" height="200" rx="28" fill="#fff"/>
+    <rect x="1340" y="420" width="300" height="72" rx="28" fill="url(#gConsent)"/>
+    <rect x="1340" y="468" width="300" height="24" fill="url(#gConsent)"/>
+    <text x="1490" y="466" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#fff">Consent</text>
+    <path d="M1470 520 L1488 542 L1520 508" fill="none" stroke="#0ea5e9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1490" cy="530" r="44" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="3"/>
+    <text x="1490" y="596" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#0369a1">Data sharing</text>
+  </g>
+
+  <!-- 3 ANONYMISED bottom right -->
+  <g filter="url(#sh)">
+    <rect x="1080" y="680" width="300" height="200" rx="28" fill="#fff"/>
+    <rect x="1080" y="680" width="300" height="72" rx="28" fill="url(#gData)"/>
+    <rect x="1080" y="728" width="300" height="24" fill="url(#gData)"/>
+    <text x="1230" y="726" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#fff">Anonymised</text>
+    <rect x="1140" y="770" width="180" height="56" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+    <rect x="1154" y="784" width="48" height="8" rx="4" fill="#c4b5fd" opacity="0.6"/>
+    <rect x="1154" y="800" width="72" height="8" rx="4" fill="#a78bfa" opacity="0.5"/>
+    <rect x="1154" y="816" width="36" height="8" rx="4" fill="#ddd6fe"/>
+    <text x="1280" y="790" font-family="Inter,Segoe UI,sans-serif" font-size="18" fill="#7c3aed">***</text>
+    <text x="1230" y="856" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#6d28d9">Protected data</text>
+  </g>
+
+  <!-- 4 RESEARCH bottom left -->
+  <g filter="url(#sh)">
+    <rect x="540" y="680" width="300" height="200" rx="28" fill="#fff"/>
+    <rect x="540" y="680" width="300" height="72" rx="28" fill="url(#gResearch)"/>
+    <rect x="540" y="728" width="300" height="24" fill="url(#gResearch)"/>
+    <text x="690" y="726" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#fff">Research</text>
+    <circle cx="660" cy="800" r="22" fill="#e0e7ff"/>
+    <circle cx="690" cy="790" r="22" fill="#c7d2fe"/>
+    <circle cx="720" cy="800" r="22" fill="#e0e7ff"/>
+    <rect x="630" y="828" width="120" height="28" rx="8" fill="#eef2ff"/>
+    <rect x="640" y="836" width="36" height="12" rx="3" fill="#6366f1" opacity="0.5"/>
+    <rect x="682" y="836" width="56" height="12" rx="3" fill="#818cf8" opacity="0.4"/>
+    <text x="690" y="856" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#4338ca">Test &amp; improve</text>
+  </g>
+
+  <!-- 5 IMPROVE left -->
+  <g filter="url(#sh)">
+    <rect x="280" y="420" width="300" height="200" rx="28" fill="#fff"/>
+    <rect x="280" y="420" width="300" height="72" rx="28" fill="url(#gImprove)"/>
+    <rect x="280" y="468" width="300" height="24" fill="url(#gImprove)"/>
+    <text x="430" y="466" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#fff">Sharper Kiosk</text>
+    <path d="M430 510 L430 560" stroke="#14b8a6" stroke-width="4"/>
+    <path d="M410 540 L430 560 L450 540" fill="none" stroke="#14b8a6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="430" cy="530" r="36" fill="#ccfbf1" stroke="#5eead4" stroke-width="3"/>
+    <path d="M418 548 L430 518 L442 548" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="430" y="596" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#0f766e">Better experience</text>
+  </g>
+
+  <!-- forward arrows between nodes -->
+  <path d="M960 400 L1180 430" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M1340 520 L1230 680" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M1080 780 L840 780" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M540 620 L430 520" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M430 420 L780 320" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrP)"/>
+
+  <!-- outcome chips -->
+  <g filter="url(#glow)">
+    <rect x="420" y="940" width="280" height="56" rx="28" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+    <text x="560" y="976" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#6d28d9">Continuous learning</text>
+    <rect x="720" y="940" width="280" height="56" rx="28" fill="#fff" stroke="#99f6e4" stroke-width="2"/>
+    <text x="860" y="976" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#0f766e">Personalised</text>
+    <rect x="1020" y="940" width="280" height="56" rx="28" fill="#fff" stroke="#fed7aa" stroke-width="2"/>
+    <text x="1160" y="976" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#c2410c">Higher precision</text>
+  </g>
+
+  <text x="960" y="1018" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="600" fill="#6366f1">Active R&amp;D programme - the platform keeps getting sharper</text>
+</svg>

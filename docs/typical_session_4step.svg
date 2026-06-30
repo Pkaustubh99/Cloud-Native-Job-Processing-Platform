@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f4ff"/>
+      <stop offset="100%" stop-color="#faf5ff"/>
+    </linearGradient>
+    <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+    <linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <g transform="translate(0, 188.00) scale(1.6000)">
+<rect width="1200" height="440" fill="url(#bg)" rx="20"/>
+
+  <text x="600" y="44" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="26" font-weight="800" fill="#0f172a">A Typical Session</text>
+
+  <!-- progress bar -->
+  <rect x="80" y="68" width="1040" height="6" rx="3" fill="#e2e8f0"/>
+  <rect x="80" y="68" width="1040" height="6" rx="3" fill="url(#s1)" opacity="0.4"/>
+
+  <!-- Step 1 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="100" width="250" height="280" rx="24" fill="#fff"/>
+    <circle cx="165" cy="145" r="32" fill="url(#s1)"/>
+    <text x="165" y="153" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#fff">1</text>
+    <text x="165" y="200" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1e40af">Configure</text>
+    <!-- monitor -->
+    <rect x="105" y="220" width="120" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="115" y="230" width="100" height="48" rx="4" fill="#fff"/>
+    <rect x="125" y="240" width="40" height="6" rx="3" fill="#3b82f6"/>
+    <rect x="125" y="252" width="80" height="4" rx="2" fill="#dbeafe"/>
+    <rect x="125" y="262" width="60" height="4" rx="2" fill="#dbeafe"/>
+    <rect x="130" y="300" width="70" height="22" rx="11" fill="#dbeafe"/>
+    <text x="165" y="314" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="9" font-weight="600" fill="#1d4ed8">Test bucket</text>
+    <text x="165" y="360" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="10" fill="#64748b">Before arrival</text>
+  </g>
+
+  <line x1="300" y1="240" x2="330" y2="240" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <g filter="url(#sh)">
+    <rect x="340" y="100" width="250" height="280" rx="24" fill="#fff"/>
+    <circle cx="465" cy="145" r="32" fill="url(#s2)"/>
+    <text x="465" y="153" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#fff">2</text>
+    <text x="465" y="200" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#c2410c">Kiosk</text>
+    <rect x="415" y="218" width="100" height="130" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+    <rect x="427" y="232" width="76" height="96" rx="6" fill="#fff"/>
+    <rect x="439" y="246" width="52" height="12" rx="6" fill="#ffedd5"/>
+    <rect x="447" y="268" width="36" height="16" rx="4" fill="#fed7aa" opacity="0.5"/>
+    <circle cx="465" cy="334" r="3" fill="#64748b"/>
+    <path d="M490 310 L530 330" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+    <circle cx="538" cy="334" r="8" fill="#818cf8" opacity="0.4"/>
+    <text x="465" y="360" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="10" fill="#64748b">Hand over</text>
+  </g>
+
+  <line x1="600" y1="240" x2="630" y2="240" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <g filter="url(#sh)">
+    <rect x="640" y="100" width="250" height="280" rx="24" fill="#fff"/>
+    <circle cx="765" cy="145" r="32" fill="url(#s3)"/>
+    <text x="765" y="153" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#fff">3</text>
+    <text x="765" y="200" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#0f766e">Review</text>
+    <rect x="705" y="220" width="120" height="80" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+    <rect x="717" y="232" width="44" height="28" rx="4" fill="#fff" stroke="#99f6e4"/>
+    <text x="739" y="250" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="8" font-weight="700" fill="#0f766e">8</text>
+    <rect x="769" y="232" width="44" height="28" rx="4" fill="#fff" stroke="#99f6e4"/>
+    <text x="791" y="250" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="8" font-weight="700" fill="#0f766e">6</text>
+    <rect x="717" y="268" width="96" height="20" rx="4" fill="#fff"/>
+    <rect x="723" y="274" width="64" height="8" rx="2" fill="#14b8a6" opacity="0.5"/>
+    <text x="765" y="360" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="10" fill="#64748b">After session</text>
+  </g>
+
+  <line x1="900" y1="240" x2="930" y2="240" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Step 4 -->
+  <g filter="url(#sh)">
+    <rect x="940" y="100" width="220" height="280" rx="24" fill="#fff"/>
+    <circle cx="1050" cy="145" r="32" fill="url(#s4)"/>
+    <text x="1050" y="153" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="#fff">4</text>
+    <text x="1050" y="200" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#6d28d9">Counsel</text>
+    <circle cx="1010" cy="250" r="18" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"/>
+    <path d="M992 278 Q1010 262 1028 278" fill="none" stroke="#c4b5fd" stroke-width="2"/>
+    <circle cx="1090" cy="262" r="14" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+    <path d="M1076 286 Q1090 274 1104 286" fill="none" stroke="#ddd6fe" stroke-width="2"/>
+    <rect x="970" y="300" width="160" height="40" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="1050" y="326" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#6d28d9">Talk it through</text>
+    <text x="1050" y="360" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="10" fill="#64748b">In conversation</text>
+  </g>
+
+  <!-- bottom labels -->
+  <circle cx="165" cy="410" r="6" fill="#3b82f6"/>
+  <circle cx="465" cy="410" r="6" fill="#fb923c"/>
+  <circle cx="765" cy="410" r="6" fill="#14b8a6"/>
+  <circle cx="1050" cy="410" r="6" fill="#a78bfa"/>
+  <line x1="171" y1="410" x2="459" y2="410" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="471" y1="410" x2="759" y2="410" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="771" y1="410" x2="1044" y2="410" stroke="#e2e8f0" stroke-width="2"/>
+  </g>
+</svg>

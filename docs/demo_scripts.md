@@ -279,7 +279,7 @@ Scripts for team demos at IIT Kanpur / CMHW. Language is kept plain so counselor
 
 ---
 
-Lets take short look at what all tests are available, what is asks, key dashboard fields, what is the Severity band it measures.
+Lets take short look at what all tests are available, what is asks, key dashboard fields, what is the Severity
 
 Use this table when walking through PHQ-9 / GAD-7 on the physician dashboard during Part 4.
 

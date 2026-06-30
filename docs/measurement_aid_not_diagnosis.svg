@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <linearGradient id="gK" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <g transform="translate(0, 156.00) scale(1.6000)">
+<rect width="1200" height="480" fill="url(#bg)" rx="20"/>
+  <circle cx="200" cy="240" r="160" fill="#f97316" opacity="0.07"/>
+  <circle cx="1000" cy="240" r="160" fill="#14b8a6" opacity="0.07"/>
+
+  <text x="600" y="48" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="26" font-weight="800" fill="#0f172a">Measurement Aid</text>
+  <text x="600" y="76" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="13" fill="#64748b">Data informs. Counselors decide.</text>
+
+  <!-- KIOSK side -->
+  <g filter="url(#sh)">
+    <rect x="60" y="110" width="440" height="280" rx="28" fill="#fff"/>
+    <rect x="60" y="110" width="440" height="72" rx="28" fill="url(#gK)"/>
+    <rect x="60" y="158" width="440" height="24" fill="url(#gK)"/>
+    <text x="280" y="154" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#fff">Kiosk</text>
+    <!-- big tablet -->
+    <rect x="200" y="200" width="160" height="120" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+    <rect x="212" y="212" width="136" height="88" rx="6" fill="#fff"/>
+    <!-- mini bar chart -->
+    <rect x="228" y="268" width="16" height="24" rx="3" fill="#fb923c" opacity="0.6"/>
+    <rect x="252" y="256" width="16" height="36" rx="3" fill="#fb923c" opacity="0.8"/>
+    <rect x="276" y="248" width="16" height="44" rx="3" fill="#fb923c"/>
+    <rect x="300" y="260" width="16" height="32" rx="3" fill="#fb923c" opacity="0.7"/>
+    <!-- visit dots -->
+    <circle cx="220" cy="360" r="10" fill="#fb923c" opacity="0.35"/>
+    <circle cx="280" cy="360" r="10" fill="#fb923c" opacity="0.6"/>
+    <circle cx="340" cy="360" r="10" fill="#fb923c"/>
+    <line x1="230" y1="360" x2="270" y2="360" stroke="#fdba74" stroke-width="3"/>
+    <line x1="290" y1="360" x2="330" y2="360" stroke="#fdba74" stroke-width="3"/>
+    <text x="280" y="384" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#c2410c">Consistent data</text>
+  </g>
+
+  <!-- arrow -->
+  <line x1="520" y1="250" x2="680" y2="250" stroke="#94a3b8" stroke-width="4" marker-end="url(#arr)"/>
+  <rect x="540" y="222" width="120" height="36" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="600" y="245" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#475569">Informs</text>
+
+  <!-- COUNSELOR side -->
+  <g filter="url(#sh)">
+    <rect x="700" y="110" width="440" height="280" rx="28" fill="#fff"/>
+    <rect x="700" y="110" width="440" height="72" rx="28" fill="url(#gC)"/>
+    <rect x="700" y="158" width="440" height="24" fill="url(#gC)"/>
+    <text x="920" y="154" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#fff">Counselor</text>
+    <!-- people + bubble -->
+    <circle cx="860" cy="230" r="28" fill="#ccfbf1" stroke="#5eead4" stroke-width="3"/>
+    <path d="M832 272 Q860 252 888 272" fill="none" stroke="#5eead4" stroke-width="3"/>
+    <circle cx="980" cy="248" r="22" fill="#f0fdfa" stroke="#99f6e4" stroke-width="3"/>
+    <path d="M958 284 Q980 268 1002 284" fill="none" stroke="#99f6e4" stroke-width="3"/>
+    <rect x="820" y="300" width="200" height="56" rx="16" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+    <path d="M820 320 Q800 310 790 330" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+    <text x="920" y="334" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#0f766e">Clinical judgment</text>
+  </g>
+
+  <!-- NOT diagnosis stamp -->
+  <g filter="url(#sh)">
+    <rect x="280" y="418" width="640" height="48" rx="24" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <line x1="420" y1="442" x2="560" y2="442" stroke="#ef4444" stroke-width="3"/>
+    <text x="490" y="448" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#dc2626">NOT diagnosis</text>
+    <text x="780" y="448" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#991b1b">Judgment stays human</text>
+  </g>
+  </g>
+</svg>

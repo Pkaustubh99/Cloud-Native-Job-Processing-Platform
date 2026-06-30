@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f4ff"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="gAdmin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="gPhys" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="gKiosk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gCloud" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <g transform="translate(0, 92.00) scale(1.6000)">
+<rect width="1200" height="560" fill="url(#bg)" rx="20"/>
+  <circle cx="100" cy="80" r="120" fill="#2563eb" opacity="0.05"/>
+  <circle cx="1100" cy="480" r="140" fill="#f97316" opacity="0.06"/>
+  <circle cx="600" cy="300" r="200" fill="#6366f1" opacity="0.03"/>
+
+  <text x="600" y="52" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="28" font-weight="800" fill="#0f172a" letter-spacing="-0.5">Three Faces, One Platform</text>
+
+  <!-- ADMIN -->
+  <g filter="url(#sh)">
+    <rect x="48" y="88" width="340" height="340" rx="24" fill="#fff"/>
+    <rect x="48" y="88" width="340" height="100" rx="24" fill="url(#gAdmin)"/>
+    <rect x="48" y="164" width="340" height="24" fill="url(#gAdmin)"/>
+    <text x="218" y="142" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#fff">Admin Web</text>
+    <text x="218" y="168" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="12" fill="#bfdbfe">Setup</text>
+    <!-- laptop mockup -->
+    <rect x="128" y="200" width="180" height="110" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="140" y="212" width="156" height="88" rx="6" fill="#fff"/>
+    <rect x="152" y="228" width="60" height="8" rx="4" fill="#3b82f6"/>
+    <rect x="152" y="244" width="132" height="6" rx="3" fill="#dbeafe"/>
+    <rect x="152" y="258" width="100" height="6" rx="3" fill="#dbeafe"/>
+    <rect x="152" y="272" width="80" height="6" rx="3" fill="#dbeafe"/>
+    <rect x="152" y="286" width="48" height="6" rx="3" fill="#bfdbfe"/>
+    <path d="M108 318 H328 L340 330 H96 Z" fill="#cbd5e1"/>
+    <!-- chips -->
+    <rect x="88" y="348" width="72" height="32" rx="16" fill="#dbeafe"/>
+    <text x="124" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">Clients</text>
+    <rect x="168" y="348" width="88" height="32" rx="16" fill="#dbeafe"/>
+    <text x="212" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">Counselors</text>
+    <rect x="264" y="348" width="72" height="32" rx="16" fill="#dbeafe"/>
+    <text x="300" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">Buckets</text>
+  </g>
+
+  <!-- PHYSICIAN -->
+  <g filter="url(#sh)">
+    <rect x="430" y="88" width="340" height="340" rx="24" fill="#fff"/>
+    <rect x="430" y="88" width="340" height="100" rx="24" fill="url(#gPhys)"/>
+    <rect x="430" y="164" width="340" height="24" fill="url(#gPhys)"/>
+    <text x="600" y="142" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#fff">Physician Web</text>
+    <text x="600" y="168" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="12" fill="#99f6e4">Review</text>
+    <!-- dashboard mockup -->
+    <rect x="510" y="200" width="180" height="110" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+    <rect x="522" y="212" width="156" height="88" rx="6" fill="#fff"/>
+    <rect x="534" y="224" width="50" height="36" rx="6" fill="#ccfbf1"/>
+    <text x="559" y="246" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="9" font-weight="700" fill="#0f766e">PHQ-9</text>
+    <rect x="592" y="224" width="50" height="36" rx="6" fill="#ccfbf1"/>
+    <text x="617" y="246" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="9" font-weight="700" fill="#0f766e">GAD-7</text>
+    <rect x="650" y="224" width="16" height="36" rx="4" fill="#99f6e4"/>
+    <rect x="534" y="268" width="132" height="24" rx="4" fill="#f0fdfa"/>
+    <rect x="540" y="274" width="90" height="12" rx="3" fill="#14b8a6" opacity="0.5"/>
+    <rect x="470" y="348" width="80" height="32" rx="16" fill="#ccfbf1"/>
+    <text x="510" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#0f766e">Configure</text>
+    <rect x="560" y="348" width="80" height="32" rx="16" fill="#ccfbf1"/>
+    <text x="600" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#0f766e">Metrics</text>
+    <rect x="650" y="348" width="80" height="32" rx="16" fill="#ccfbf1"/>
+    <text x="690" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#0f766e">Sessions</text>
+  </g>
+
+  <!-- KIOSK -->
+  <g filter="url(#sh)">
+    <rect x="812" y="88" width="340" height="340" rx="24" fill="#fff"/>
+    <rect x="812" y="88" width="340" height="100" rx="24" fill="url(#gKiosk)"/>
+    <rect x="812" y="164" width="340" height="24" fill="url(#gKiosk)"/>
+    <text x="982" y="142" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#fff">Android Kiosk</text>
+    <text x="982" y="168" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="12" fill="#ffedd5">Student</text>
+    <!-- tablet mockup -->
+    <rect x="922" y="192" width="120" height="168" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>
+    <rect x="934" y="206" width="96" height="132" rx="8" fill="#fff"/>
+    <rect x="946" y="220" width="72" height="14" rx="7" fill="#ffedd5"/>
+    <text x="982" y="231" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="8" fill="#9a3412">EN | HI</text>
+    <rect x="958" y="244" width="48" height="20" rx="4" fill="#fff7ed" stroke="#fed7aa"/>
+    <rect x="946" y="276" width="72" height="40" rx="8" fill="#fb923c" opacity="0.25"/>
+    <circle cx="982" cy="346" r="4" fill="#64748b"/>
+    <rect x="852" y="348" width="72" height="32" rx="16" fill="#ffedd5"/>
+    <text x="888" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#c2410c">Language</text>
+    <rect x="932" y="348" width="48" height="32" rx="16" fill="#ffedd5"/>
+    <text x="956" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#c2410c">ID</text>
+    <rect x="988" y="348" width="72" height="32" rx="16" fill="#ffedd5"/>
+    <text x="1024" y="368" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#c2410c">Tests</text>
+  </g>
+
+  <!-- connectors -->
+  <path d="M218 428 L218 458 L600 458 L600 478" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M600 428 L600 458" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M982 428 L982 458 L600 458" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- cloud -->
+  <g filter="url(#glow)">
+    <rect x="320" y="478" width="560" height="56" rx="28" fill="url(#gCloud)"/>
+    <ellipse cx="380" cy="506" rx="22" ry="14" fill="#fff" opacity="0.25"/>
+    <ellipse cx="410" cy="500" rx="16" ry="10" fill="#fff" opacity="0.2"/>
+    <ellipse cx="360" cy="500" rx="12" ry="8" fill="#fff" opacity="0.2"/>
+    <text x="620" y="512" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#fff">Secure Cloud</text>
+    <rect x="780" y="492" width="80" height="28" rx="14" fill="#fff" opacity="0.2"/>
+    <text x="820" y="510" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#fff">Sync</text>
+  </g>
+  <text x="600" y="548" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#6366f1">Results in seconds</text>
+  </g>
+</svg>
