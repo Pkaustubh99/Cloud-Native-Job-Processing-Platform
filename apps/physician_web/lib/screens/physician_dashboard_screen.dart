@@ -168,7 +168,9 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                             return ListTile(
                               dense: true,
                               selected: session.id == _sessionId,
-                              title: Text('Session ${i + 1}'),
+                              title: Text(
+                                'Session ${sessionList.length - i}',
+                              ),
                               onTap: () => _selectSession(session, sessions),
                             );
                           },

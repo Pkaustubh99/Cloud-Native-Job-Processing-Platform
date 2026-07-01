@@ -20,19 +20,26 @@ Future<Map<String, dynamic>> runQuestionnaire({
 }) async {
   final result = await Navigator.of(navigatorContext).push<Map<String, dynamic>>(
     MaterialPageRoute(
-      builder: (_) => Localizations.override(
-        context: navigatorContext,
-        locale: locale,
-        child: _QuestionnaireFlowScreen(
-          title: title,
-          prompt: prompt,
-          itemLabels: itemLabels,
-          optionLabels: optionLabels,
-          optionLabelsPerItem: optionLabelsPerItem,
-          optionScoresPerItem: optionScoresPerItem,
-          shouldSkipItem: shouldSkipItem,
-          scoreFromValues: scoreFromValues,
-          severityBandForScore: severityBandForScore,
+      // Block the Android system back button/gesture so an in-progress
+      // questionnaire cannot be silently discarded (which would skip saving
+      // its result). In-questionnaire navigation uses the on-screen Back
+      // control; leaving entirely goes through the explicit exit action.
+      builder: (_) => PopScope(
+        canPop: false,
+        child: Localizations.override(
+          context: navigatorContext,
+          locale: locale,
+          child: _QuestionnaireFlowScreen(
+            title: title,
+            prompt: prompt,
+            itemLabels: itemLabels,
+            optionLabels: optionLabels,
+            optionLabelsPerItem: optionLabelsPerItem,
+            optionScoresPerItem: optionScoresPerItem,
+            shouldSkipItem: shouldSkipItem,
+            scoreFromValues: scoreFromValues,
+            severityBandForScore: severityBandForScore,
+          ),
         ),
       ),
     ),

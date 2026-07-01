@@ -15,10 +15,16 @@ Future<TestRunResult> runGameTest({
   final metrics = await Navigator.of(context.navigatorContext)
       .push<Map<String, dynamic>>(
     MaterialPageRoute(
-      builder: (_) => Localizations.override(
-        context: context.navigatorContext,
-        locale: context.locale,
-        child: buildGame(),
+      // Block the Android system back button/gesture so an in-progress game
+      // cannot be silently discarded (which would skip saving its result).
+      // The only way out is the explicit "Exit test" action, which pops null.
+      builder: (_) => PopScope(
+        canPop: false,
+        child: Localizations.override(
+          context: context.navigatorContext,
+          locale: context.locale,
+          child: buildGame(),
+        ),
       ),
     ),
   );
