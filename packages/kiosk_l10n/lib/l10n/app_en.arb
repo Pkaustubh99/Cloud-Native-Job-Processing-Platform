@@ -413,5 +413,68 @@
       "total": {"type": "int"}
     }
   },
-  "luckyDoorBlock2Message": "A new set of treasure chests is ready. The coin rewards may work differently in this block. Take a moment, then continue when you are ready."
+  "luckyDoorBlock2Message": "A new set of treasure chests is ready. The coin rewards may work differently in this block. Take a moment, then continue when you are ready.",
+
+  "enterPhoneNumber": "Enter phone number",
+  "phoneNumberHint": "Digits only, e.g. 9876543210",
+  "invalidPhoneNumber": "Enter a valid phone number (10–15 digits).",
+  "exitLabel": "Exit",
+  "startAssessment": "Start Assessment",
+
+  "consentWelcomeTitle": "Cognitive Assessment",
+  "consentWelcomeIntro": "Your clinician has asked you to complete a short assessment.",
+  "consentWelcomeDuration": "It takes about 15–20 minutes.",
+  "consentWelcomeIncludesTitle": "This assessment includes:",
+  "consentWelcomeIncludesMood": "Questions about your mood and wellbeing",
+  "consentWelcomeIncludesTasks": "Short thinking and memory tasks",
+  "consentWelcomeIncludesWritten": "A few brief written questions",
+  "consentWelcomeDisclaimer": "This assessment does not diagnose a condition. It helps your clinician better understand how you are doing today.",
+
+  "consentBeforeTitle": "Before You Begin",
+  "consentBeforeRemember": "Please remember:",
+  "consentBeforeVoluntary": "This assessment is voluntary.",
+  "consentBeforeSkip": "You may skip any question.",
+  "consentBeforeStop": "You may stop at any time.",
+  "consentBeforeNoAffectCare": "Choosing not to continue will not affect your care.",
+  "consentBeforePersonal": "Some questions may feel personal. You may skip them if you wish.",
+  "consentBeforeShared": "Your responses will be shared with your treating clinician as part of your care.",
+  "consentBeforeAskStaff": "If anything is unclear, please ask a member of staff before continuing.",
+
+  "consentResearchTitle": "Research Permission (Optional)",
+  "consentResearchBody": "May we use your anonymized assessment results to help improve this assessment through research?",
+  "consentResearchAnonymized": "Your name and identifying information will be removed before any research use.",
+  "consentResearchNoAffect": "Your decision will not affect your care or treatment.",
+  "consentResearchYes": "Yes, I agree",
+  "consentResearchNo": "No, thank you",
+
+  "consentReadyTitle": "Ready to Begin?",
+  "consentReadyConfirm": "By selecting Start Assessment, you confirm that:",
+  "consentReadyPurpose": "You understand the purpose of this assessment.",
+  "consentReadyVoluntary": "You are choosing to complete it voluntarily.",
+  "consentReadySkipStop": "You know that you may skip questions or stop at any time.",
+  "consentReadyShared": "You understand that your responses will be shared with your treating clinician.",
+  "consentReadyResearchChoice": "You have made your research choice.",
+  "consentRecordedFooter": "Your consent will be recorded electronically with the date and time.",
+
+  "consentDeclinedMessage": "General consent is required to continue. Please speak with your clinician.",
+  "registrationTitle": "Registration",
+  "registrationName": "Full name",
+  "registrationAge": "Age",
+  "registrationGender": "Gender",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderOther": "Other",
+  "genderPreferNotToSay": "Prefer not to say",
+  "passwordInfoTitle": "Your MindCheck Login",
+  "passwordInfoBody": "Your phone number is your password for the MindCheck app.",
+  "passwordInfoPhone": "Phone number: {phone}",
+  "@passwordInfoPhone": {
+    "placeholders": {
+      "phone": {"type": "String"}
+    }
+  },
+  "passwordInfoReminder": "Use this phone number and password to sign in to MindCheck later.",
+  "sessionNoteTitle": "Session note",
+  "sessionNoteHint": "Optional note for this session (visible to clinician only)",
+  "sessionNoteSaveAndStart": "Save note & start assessment"
 }

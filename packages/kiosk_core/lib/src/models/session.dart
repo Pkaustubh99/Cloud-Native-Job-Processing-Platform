@@ -6,6 +6,7 @@ class KioskSession {
     required this.clientId,
     required this.testIds,
     this.locale = 'en',
+    this.note = '',
     this.startedAt,
     this.completedAt,
   });
@@ -16,6 +17,7 @@ class KioskSession {
   final String clientId;
   final List<String> testIds;
   final String locale;
+  final String note;
   final DateTime? startedAt;
   final DateTime? completedAt;
 
@@ -27,6 +29,7 @@ class KioskSession {
       clientId: data['clientId'] as String? ?? '',
       testIds: List<String>.from(data['testIds'] as List? ?? []),
       locale: data['locale'] as String? ?? 'en',
+      note: data['note'] as String? ?? '',
       startedAt: _parseDate(data['startedAt']),
       completedAt: _parseDate(data['completedAt']),
     );
@@ -38,6 +41,7 @@ class KioskSession {
         'clientId': clientId,
         'testIds': testIds,
         'locale': locale,
+        if (note.isNotEmpty) 'note': note,
       };
 
   static DateTime? _parseDate(dynamic value) {

@@ -15,6 +15,7 @@ class SessionRepository {
     required String clientId,
     required List<String> testIds,
     required String locale,
+    String note = '',
   }) async {
     final ref = _db.collection(FirestoreCollections.sessions).doc();
     await ref.set({
@@ -23,9 +24,20 @@ class SessionRepository {
       'clientId': clientId,
       'testIds': testIds,
       'locale': locale,
+      if (note.trim().isNotEmpty) 'note': note.trim(),
       'startedAt': FieldValue.serverTimestamp(),
     });
     return ref.id;
+  }
+
+  Future<void> updateSessionNote({
+    required String sessionId,
+    required String note,
+  }) async {
+    await _db.collection(FirestoreCollections.sessions).doc(sessionId).update({
+      'note': note.trim(),
+      'noteUpdatedAt': FieldValue.serverTimestamp(),
+    });
   }
 
   Future<void> saveTestResult({

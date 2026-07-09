@@ -1110,4 +1110,182 @@ class KioskLocalizationsHi extends KioskLocalizations {
   @override
   String get luckyDoorBlock2Message =>
       'खजाने के नए संदूक तैयार हैं। इस ब्लॉक में सिक्कों के इनाम अलग हो सकते हैं। थोड़ा रुकें, फिर जारी रखें।';
+
+  @override
+  String get enterPhoneNumber => 'फ़ोन नंबर दर्ज करें';
+
+  @override
+  String get phoneNumberHint => 'केवल अंक, जैसे 9876543210';
+
+  @override
+  String get invalidPhoneNumber => 'मान्य फ़ोन नंबर दर्ज करें (10–15 अंक)।';
+
+  @override
+  String get exitLabel => 'बाहर निकलें';
+
+  @override
+  String get startAssessment => 'मूल्यांकन शुरू करें';
+
+  @override
+  String get consentWelcomeTitle => 'संज्ञानात्मक मूल्यांकन';
+
+  @override
+  String get consentWelcomeIntro =>
+      'आपके चिकित्सक ने आपसे एक छोटा मूल्यांकन पूरा करने को कहा है।';
+
+  @override
+  String get consentWelcomeDuration => 'इसमें लगभग 15–20 मिनट लगते हैं।';
+
+  @override
+  String get consentWelcomeIncludesTitle => 'इस मूल्यांकन में शामिल है:';
+
+  @override
+  String get consentWelcomeIncludesMood =>
+      'आपके मूड और कल्याण के बारे में प्रश्न';
+
+  @override
+  String get consentWelcomeIncludesTasks => 'छोटे सोच और स्मृति कार्य';
+
+  @override
+  String get consentWelcomeIncludesWritten => 'कुछ संक्षिप्त लिखित प्रश्न';
+
+  @override
+  String get consentWelcomeDisclaimer =>
+      'यह मूल्यांकन किसी स्थिति का निदान नहीं करता। यह आपके चिकित्सक को आज आपकी स्थिति समझने में मदद करता है।';
+
+  @override
+  String get consentBeforeTitle => 'शुरू करने से पहले';
+
+  @override
+  String get consentBeforeRemember => 'कृपया याद रखें:';
+
+  @override
+  String get consentBeforeVoluntary => 'यह मूल्यांकन स्वैच्छिक है।';
+
+  @override
+  String get consentBeforeSkip => 'आप कोई भी प्रश्न छोड़ सकते हैं।';
+
+  @override
+  String get consentBeforeStop => 'आप किसी भी समय रोक सकते हैं।';
+
+  @override
+  String get consentBeforeNoAffectCare =>
+      'जारी न रखने से आपकी देखभाल पर कोई असर नहीं पड़ेगा।';
+
+  @override
+  String get consentBeforePersonal =>
+      'कुछ प्रश्न व्यक्तिगत लग सकते हैं। चाहें तो छोड़ सकते हैं।';
+
+  @override
+  String get consentBeforeShared =>
+      'आपके उत्तर आपकी देखभाल के हिस्से के रूप में चिकित्सक के साथ साझा किए जाएंगे।';
+
+  @override
+  String get consentBeforeAskStaff =>
+      'यदि कुछ स्पष्ट न हो, तो जारी रखने से पहले कर्मचारी से पूछें।';
+
+  @override
+  String get consentResearchTitle => 'अनुसंधान अनुमति (वैकल्पिक)';
+
+  @override
+  String get consentResearchBody =>
+      'क्या हम इस मूल्यांकन को बेहतर बनाने के अनुसंधान में आपके गुमनाम परिणामों का उपयोग कर सकते हैं?';
+
+  @override
+  String get consentResearchAnonymized =>
+      'अनुसंधान उपयोग से पहले आपका नाम और पहचान हटा दी जाएगी।';
+
+  @override
+  String get consentResearchNoAffect =>
+      'आपके निर्णय से आपकी देखभाल या उपचार पर कोई असर नहीं पड़ेगा।';
+
+  @override
+  String get consentResearchYes => 'हाँ, मैं सहमत हूँ';
+
+  @override
+  String get consentResearchNo => 'नहीं, धन्यवाद';
+
+  @override
+  String get consentReadyTitle => 'शुरू करने के लिए तैयार?';
+
+  @override
+  String get consentReadyConfirm =>
+      'मूल्यांकन शुरू करें चुनकर, आप पुष्टि करते हैं कि:';
+
+  @override
+  String get consentReadyPurpose => 'आप इस मूल्यांकन के उद्देश्य को समझते हैं।';
+
+  @override
+  String get consentReadyVoluntary =>
+      'आप इसे स्वैच्छिक रूप से पूरा करने का चुनाव कर रहे हैं।';
+
+  @override
+  String get consentReadySkipStop =>
+      'आप जानते हैं कि प्रश्न छोड़ या कभी भी रोक सकते हैं।';
+
+  @override
+  String get consentReadyShared =>
+      'आप समझते हैं कि उत्तर आपके चिकित्सक के साथ साझा किए जाएंगे।';
+
+  @override
+  String get consentReadyResearchChoice =>
+      'आपने अनुसंधान का अपना चुनाव कर लिया है।';
+
+  @override
+  String get consentRecordedFooter =>
+      'आपकी सहमति दिनांक और समय के साथ इलेक्ट्रॉनिक रूप से दर्ज की जाएगी।';
+
+  @override
+  String get consentDeclinedMessage =>
+      'जारी रखने के लिए सामान्य सहमति आवश्यक है। कृपया अपने चिकित्सक से बात करें।';
+
+  @override
+  String get registrationTitle => 'पंजीकरण';
+
+  @override
+  String get registrationName => 'पूरा नाम';
+
+  @override
+  String get registrationAge => 'आयु';
+
+  @override
+  String get registrationGender => 'लिंग';
+
+  @override
+  String get genderMale => 'पुरुष';
+
+  @override
+  String get genderFemale => 'महिला';
+
+  @override
+  String get genderOther => 'अन्य';
+
+  @override
+  String get genderPreferNotToSay => 'कहना नहीं चाहते';
+
+  @override
+  String get passwordInfoTitle => 'आपका MindCheck लॉगिन';
+
+  @override
+  String get passwordInfoBody =>
+      'MindCheck ऐप के लिए आपका फ़ोन नंबर ही आपका पासवर्ड है।';
+
+  @override
+  String passwordInfoPhone(String phone) {
+    return 'फ़ोन नंबर: $phone';
+  }
+
+  @override
+  String get passwordInfoReminder =>
+      'बाद में MindCheck में साइन इन करने के लिए यही फ़ोन नंबर और पासवर्ड उपयोग करें।';
+
+  @override
+  String get sessionNoteTitle => 'सत्र नोट';
+
+  @override
+  String get sessionNoteHint =>
+      'इस सत्र के लिए वैकल्पिक नोट (केवल चिकित्सक को दिखेगा)';
+
+  @override
+  String get sessionNoteSaveAndStart => 'नोट सहेजें और मूल्यांकन शुरू करें';
 }

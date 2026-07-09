@@ -1124,4 +1124,183 @@ class KioskLocalizationsEn extends KioskLocalizations {
   @override
   String get luckyDoorBlock2Message =>
       'A new set of treasure chests is ready. The coin rewards may work differently in this block. Take a moment, then continue when you are ready.';
+
+  @override
+  String get enterPhoneNumber => 'Enter phone number';
+
+  @override
+  String get phoneNumberHint => 'Digits only, e.g. 9876543210';
+
+  @override
+  String get invalidPhoneNumber => 'Enter a valid phone number (10–15 digits).';
+
+  @override
+  String get exitLabel => 'Exit';
+
+  @override
+  String get startAssessment => 'Start Assessment';
+
+  @override
+  String get consentWelcomeTitle => 'Cognitive Assessment';
+
+  @override
+  String get consentWelcomeIntro =>
+      'Your clinician has asked you to complete a short assessment.';
+
+  @override
+  String get consentWelcomeDuration => 'It takes about 15–20 minutes.';
+
+  @override
+  String get consentWelcomeIncludesTitle => 'This assessment includes:';
+
+  @override
+  String get consentWelcomeIncludesMood =>
+      'Questions about your mood and wellbeing';
+
+  @override
+  String get consentWelcomeIncludesTasks => 'Short thinking and memory tasks';
+
+  @override
+  String get consentWelcomeIncludesWritten => 'A few brief written questions';
+
+  @override
+  String get consentWelcomeDisclaimer =>
+      'This assessment does not diagnose a condition. It helps your clinician better understand how you are doing today.';
+
+  @override
+  String get consentBeforeTitle => 'Before You Begin';
+
+  @override
+  String get consentBeforeRemember => 'Please remember:';
+
+  @override
+  String get consentBeforeVoluntary => 'This assessment is voluntary.';
+
+  @override
+  String get consentBeforeSkip => 'You may skip any question.';
+
+  @override
+  String get consentBeforeStop => 'You may stop at any time.';
+
+  @override
+  String get consentBeforeNoAffectCare =>
+      'Choosing not to continue will not affect your care.';
+
+  @override
+  String get consentBeforePersonal =>
+      'Some questions may feel personal. You may skip them if you wish.';
+
+  @override
+  String get consentBeforeShared =>
+      'Your responses will be shared with your treating clinician as part of your care.';
+
+  @override
+  String get consentBeforeAskStaff =>
+      'If anything is unclear, please ask a member of staff before continuing.';
+
+  @override
+  String get consentResearchTitle => 'Research Permission (Optional)';
+
+  @override
+  String get consentResearchBody =>
+      'May we use your anonymized assessment results to help improve this assessment through research?';
+
+  @override
+  String get consentResearchAnonymized =>
+      'Your name and identifying information will be removed before any research use.';
+
+  @override
+  String get consentResearchNoAffect =>
+      'Your decision will not affect your care or treatment.';
+
+  @override
+  String get consentResearchYes => 'Yes, I agree';
+
+  @override
+  String get consentResearchNo => 'No, thank you';
+
+  @override
+  String get consentReadyTitle => 'Ready to Begin?';
+
+  @override
+  String get consentReadyConfirm =>
+      'By selecting Start Assessment, you confirm that:';
+
+  @override
+  String get consentReadyPurpose =>
+      'You understand the purpose of this assessment.';
+
+  @override
+  String get consentReadyVoluntary =>
+      'You are choosing to complete it voluntarily.';
+
+  @override
+  String get consentReadySkipStop =>
+      'You know that you may skip questions or stop at any time.';
+
+  @override
+  String get consentReadyShared =>
+      'You understand that your responses will be shared with your treating clinician.';
+
+  @override
+  String get consentReadyResearchChoice =>
+      'You have made your research choice.';
+
+  @override
+  String get consentRecordedFooter =>
+      'Your consent will be recorded electronically with the date and time.';
+
+  @override
+  String get consentDeclinedMessage =>
+      'General consent is required to continue. Please speak with your clinician.';
+
+  @override
+  String get registrationTitle => 'Registration';
+
+  @override
+  String get registrationName => 'Full name';
+
+  @override
+  String get registrationAge => 'Age';
+
+  @override
+  String get registrationGender => 'Gender';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get genderOther => 'Other';
+
+  @override
+  String get genderPreferNotToSay => 'Prefer not to say';
+
+  @override
+  String get passwordInfoTitle => 'Your MindCheck Login';
+
+  @override
+  String get passwordInfoBody =>
+      'Your phone number is your password for the MindCheck app.';
+
+  @override
+  String passwordInfoPhone(String phone) {
+    return 'Phone number: $phone';
+  }
+
+  @override
+  String get passwordInfoReminder =>
+      'Use this phone number and password to sign in to MindCheck later.';
+
+  @override
+  String get sessionNoteTitle => 'Session note';
+
+  @override
+  String get sessionNoteHint =>
+      'Optional note for this session (visible to clinician only)';
+
+  @override
+  String get sessionNoteSaveAndStart => 'Save note & start assessment';
 }

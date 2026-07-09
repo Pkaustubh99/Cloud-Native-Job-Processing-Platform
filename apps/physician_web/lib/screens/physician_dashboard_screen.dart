@@ -20,7 +20,10 @@ class PhysicianDashboardScreen extends StatefulWidget {
       _PhysicianDashboardScreenState();
 }
 
-class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
+class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
+    with SingleTickerProviderStateMixin {
+  final _searchController = TextEditingController();
+  String _searchQuery = '';
   String? _participantId;
   String? _sessionId;
   List<String> _sessionTestIds = [];
@@ -28,10 +31,29 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
   Map<String, dynamic>? _metrics;
   var _loadingMetrics = false;
   String? _metricsError;
+  var _profileBusy = false;
+  String _sessionNote = '';
+  late final TabController _tabController;
 
   List<String> get _enabledTests => widget.physician.enabledTestIds
       .where(TestIds.isActive)
       .toList();
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+    _searchController.addListener(() {
+      setState(() => _searchQuery = _searchController.text);
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +80,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: 280,
+            width: 300,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -69,8 +91,20 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: TextField(
+                    controller: _searchController,
+                    decoration: const InputDecoration(
+                      hintText: 'Search name or phone…',
+                      prefixIcon: Icon(Icons.search),
+                      isDense: true,
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
                 Expanded(
-                  flex: 2,
                   child: StreamBuilder<List<Participant>>(
                     stream: participants.watchByClient(clientId),
                     builder: (context, snap) {
@@ -84,14 +118,19 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                           child: CircularProgressIndicator(),
                         );
                       }
-                      final list = snap.data!;
+                      final list = ParticipantRepository.filterByQuery(
+                        snap.data!,
+                        _searchQuery,
+                      );
                       if (list.isEmpty) {
-                        return const Center(
+                        return Center(
                           child: Padding(
-                            padding: EdgeInsets.all(12),
+                            padding: const EdgeInsets.all(12),
                             child: Text(
-                              'No participants yet.\n'
-                              'They appear here after their first kiosk session.',
+                              _searchQuery.isEmpty
+                                  ? 'No participants yet.\n'
+                                      'They appear after kiosk registration.'
+                                  : 'No matches for "$_searchQuery".',
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -123,69 +162,179 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
                     },
                   ),
                 ),
-                if (_participantId != null) ...[
-                  const Divider(height: 1),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-                    child: Text(
-                      'Sessions',
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: StreamBuilder<List<KioskSession>>(
-                      stream: sessions.watchSessionsForParticipant(
-                        clientId: clientId,
-                        participantId: _participantId!,
-                        physicianId: widget.physician.id,
-                      ),
-                      builder: (context, snap) {
-                        if (!snap.hasData) {
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
-                        }
-                        final sessionList = snap.data!;
-                        if (sessionList.isEmpty) {
-                          return const Center(
-                            child: Padding(
-                              padding: EdgeInsets.all(12),
-                              child: Text(
-                                'No sessions yet',
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          );
-                        }
-
-                        _autoSelectSessionIfNeeded(sessionList, sessions);
-
-                        return ListView.builder(
-                          itemCount: sessionList.length,
-                          itemBuilder: (context, i) {
-                            final session = sessionList[i];
-                            return ListTile(
-                              dense: true,
-                              selected: session.id == _sessionId,
-                              title: Text(
-                                'Session ${sessionList.length - i}',
-                              ),
-                              onTap: () => _selectSession(session, sessions),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                  ),
-                ],
               ],
             ),
           ),
           const VerticalDivider(width: 1),
-          Expanded(child: _buildMainPanel(sessions)),
+          Expanded(
+            child: _participantId == null
+                ? const Center(child: Text('Select a participant'))
+                : _buildParticipantDetail(sessions, clientId),
+          ),
         ],
       ),
+    );
+  }
+
+  Widget _buildParticipantDetail(
+    SessionRepository sessions,
+    String clientId,
+  ) {
+    return StreamBuilder<List<Participant>>(
+      stream: ParticipantRepository().watchByClient(clientId),
+      builder: (context, snap) {
+        final participant = snap.data
+            ?.where((p) => p.id == _participantId)
+            .firstOrNull;
+
+        if (participant == null) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TabBar(
+              controller: _tabController,
+              tabs: const [
+                Tab(text: 'Profile'),
+                Tab(text: 'Sessions'),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  ParticipantProfilePanel(
+                    participant: participant,
+                    busy: _profileBusy,
+                    onOptOutResearch: () => _optOutResearch(participant),
+                    onResetPassword: () => _resetPassword(participant),
+                  ),
+                  _buildSessionsTab(sessions, clientId, participant),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildSessionsTab(
+    SessionRepository sessions,
+    String clientId,
+    Participant participant,
+  ) {
+    return StreamBuilder<List<KioskSession>>(
+      stream: sessions.watchSessionsForParticipant(
+        clientId: clientId,
+        participantId: participant.id,
+        physicianId: widget.physician.id,
+      ),
+      builder: (context, snap) {
+        if (!snap.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        final sessionList = snap.data!;
+        if (sessionList.isEmpty) {
+          return const Center(
+            child: Text('No sessions yet'),
+          );
+        }
+
+        _autoSelectSessionIfNeeded(sessionList, sessions);
+
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: 200,
+              child: ListView.builder(
+                itemCount: sessionList.length,
+                itemBuilder: (context, i) {
+                  final session = sessionList[i];
+                  return ListTile(
+                    dense: true,
+                    selected: session.id == _sessionId,
+                    title: Text('Session ${sessionList.length - i}'),
+                    subtitle: session.note.isNotEmpty
+                        ? Text(
+                            session.note,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        : null,
+                    onTap: () => _selectSession(session, sessions),
+                  );
+                },
+              ),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: _buildSessionDetail(sessions)),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildSessionDetail(SessionRepository sessions) {
+    if (_sessionId == null) {
+      return const Center(child: Text('Select a session'));
+    }
+    if (_sessionTestIds.isEmpty) {
+      return const Center(
+        child: Text('This session has no tests configured'),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: SessionNoteEditor(
+            key: ValueKey(_sessionId),
+            sessionId: _sessionId!,
+            initialNote: _sessionNote,
+            onSaved: (note) => setState(() => _sessionNote = note),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: DropdownButtonFormField<String>(
+            key: ValueKey('$_sessionId-$_testId'),
+            initialValue: _sessionTestIds.contains(_testId)
+                ? _testId
+                : _sessionTestIds.first,
+            decoration: const InputDecoration(
+              labelText: 'Test',
+              border: OutlineInputBorder(),
+              isDense: true,
+            ),
+            isExpanded: true,
+            items: _sessionTestIds
+                .map(
+                  (id) => DropdownMenuItem(
+                    value: id,
+                    child: Text(
+                      TestIds.displayName(id),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                )
+                .toList(),
+            onChanged: (value) {
+              if (value == null || _sessionId == null) return;
+              setState(() => _testId = value);
+              _loadMetrics(sessions, _sessionId!, value);
+            },
+          ),
+        ),
+        const SizedBox(height: 8),
+        Expanded(child: _buildMetricsContent()),
+      ],
     );
   }
 
@@ -209,6 +358,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
       _testId = null;
       _metrics = null;
       _metricsError = null;
+      _sessionNote = '';
     });
   }
 
@@ -224,84 +374,12 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
       _testId = testId;
       _metrics = null;
       _metricsError = null;
+      _sessionNote = session.note;
     });
 
     if (testId != null) {
       _loadMetrics(sessions, session.id, testId);
     }
-  }
-
-  Widget _buildMainPanel(SessionRepository sessions) {
-    if (_participantId == null) {
-      return const Center(child: Text('Select a participant'));
-    }
-    if (_sessionId == null) {
-      return const Center(child: Text('Select a session'));
-    }
-    if (_sessionTestIds.isEmpty) {
-      return const Center(
-        child: Text('This session has no tests configured'),
-      );
-    }
-
-    return StreamBuilder<List<Participant>>(
-      stream: ParticipantRepository().watchByClient(widget.physician.clientId),
-      builder: (context, snap) {
-        final participant = snap.data
-            ?.where((p) => p.id == _participantId)
-            .firstOrNull;
-        final header = participant == null
-            ? 'Participant: $_participantId'
-            : 'Participant: ${participant.label}';
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Text(
-                header,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: DropdownButtonFormField<String>(
-                key: ValueKey(_sessionId),
-                initialValue: _sessionTestIds.contains(_testId)
-                    ? _testId
-                    : _sessionTestIds.first,
-                decoration: const InputDecoration(
-                  labelText: 'Test',
-                  border: OutlineInputBorder(),
-                  isDense: true,
-                ),
-                isExpanded: true,
-                items: _sessionTestIds
-                    .map(
-                      (id) => DropdownMenuItem(
-                        value: id,
-                        child: Text(
-                          TestIds.displayName(id),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (value) {
-                  if (value == null || _sessionId == null) return;
-                  setState(() => _testId = value);
-                  _loadMetrics(sessions, _sessionId!, value);
-                },
-              ),
-            ),
-            const SizedBox(height: 8),
-            Expanded(child: _buildMetricsContent()),
-          ],
-        );
-      },
-    );
   }
 
   Widget _buildMetricsContent() {
@@ -364,6 +442,96 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen> {
           _loadingMetrics = false;
         });
       }
+    }
+  }
+
+  Future<void> _optOutResearch(Participant participant) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Opt out of research?'),
+        content: Text(
+          'Record that ${participant.label} has opted out of the '
+          'research programme. This does not affect their care.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Opt out'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _profileBusy = true);
+    try {
+      await ParticipantRepository().optOutOfResearch(
+        participantId: participant.id,
+        clientId: widget.physician.clientId,
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Research opt-out recorded')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('$e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _profileBusy = false);
+    }
+  }
+
+  Future<void> _resetPassword(Participant participant) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Reset password?'),
+        content: Text(
+          'Reset MindCheck login password for ${participant.label} '
+          'to their phone number (${participant.id})?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Reset'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _profileBusy = true);
+    try {
+      await ParticipantRepository().resetParticipantPassword(
+        participantId: participant.id,
+        clientId: widget.physician.clientId,
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Password reset to phone number')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('$e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _profileBusy = false);
     }
   }
 

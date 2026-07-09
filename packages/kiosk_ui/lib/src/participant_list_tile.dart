@@ -33,6 +33,10 @@ class ParticipantListTile extends StatelessWidget {
         participant.label,
         overflow: TextOverflow.ellipsis,
       ),
+      subtitle: Text(
+        participant.id,
+        overflow: TextOverflow.ellipsis,
+      ),
       onTap: onTap,
       trailing: trailing ??
           PopupMenuButton<String>(

@@ -4,6 +4,7 @@ export 'src/admin_physician_registration.dart';
 export 'src/auth_repository.dart';
 export 'src/client_repository.dart';
 export 'src/collections.dart';
+export 'src/participant_auth_registration.dart';
 export 'src/participant_repository.dart';
 export 'src/physician_repository.dart';
 export 'src/session_repository.dart';

@@ -2089,6 +2089,318 @@ abstract class KioskLocalizations {
   /// In en, this message translates to:
   /// **'A new set of treasure chests is ready. The coin rewards may work differently in this block. Take a moment, then continue when you are ready.'**
   String get luckyDoorBlock2Message;
+
+  /// No description provided for @enterPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter phone number'**
+  String get enterPhoneNumber;
+
+  /// No description provided for @phoneNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Digits only, e.g. 9876543210'**
+  String get phoneNumberHint;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number (10–15 digits).'**
+  String get invalidPhoneNumber;
+
+  /// No description provided for @exitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get exitLabel;
+
+  /// No description provided for @startAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Assessment'**
+  String get startAssessment;
+
+  /// No description provided for @consentWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cognitive Assessment'**
+  String get consentWelcomeTitle;
+
+  /// No description provided for @consentWelcomeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your clinician has asked you to complete a short assessment.'**
+  String get consentWelcomeIntro;
+
+  /// No description provided for @consentWelcomeDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes about 15–20 minutes.'**
+  String get consentWelcomeDuration;
+
+  /// No description provided for @consentWelcomeIncludesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This assessment includes:'**
+  String get consentWelcomeIncludesTitle;
+
+  /// No description provided for @consentWelcomeIncludesMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about your mood and wellbeing'**
+  String get consentWelcomeIncludesMood;
+
+  /// No description provided for @consentWelcomeIncludesTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Short thinking and memory tasks'**
+  String get consentWelcomeIncludesTasks;
+
+  /// No description provided for @consentWelcomeIncludesWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'A few brief written questions'**
+  String get consentWelcomeIncludesWritten;
+
+  /// No description provided for @consentWelcomeDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This assessment does not diagnose a condition. It helps your clinician better understand how you are doing today.'**
+  String get consentWelcomeDisclaimer;
+
+  /// No description provided for @consentBeforeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before You Begin'**
+  String get consentBeforeTitle;
+
+  /// No description provided for @consentBeforeRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Please remember:'**
+  String get consentBeforeRemember;
+
+  /// No description provided for @consentBeforeVoluntary.
+  ///
+  /// In en, this message translates to:
+  /// **'This assessment is voluntary.'**
+  String get consentBeforeVoluntary;
+
+  /// No description provided for @consentBeforeSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'You may skip any question.'**
+  String get consentBeforeSkip;
+
+  /// No description provided for @consentBeforeStop.
+  ///
+  /// In en, this message translates to:
+  /// **'You may stop at any time.'**
+  String get consentBeforeStop;
+
+  /// No description provided for @consentBeforeNoAffectCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing not to continue will not affect your care.'**
+  String get consentBeforeNoAffectCare;
+
+  /// No description provided for @consentBeforePersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Some questions may feel personal. You may skip them if you wish.'**
+  String get consentBeforePersonal;
+
+  /// No description provided for @consentBeforeShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Your responses will be shared with your treating clinician as part of your care.'**
+  String get consentBeforeShared;
+
+  /// No description provided for @consentBeforeAskStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'If anything is unclear, please ask a member of staff before continuing.'**
+  String get consentBeforeAskStaff;
+
+  /// No description provided for @consentResearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Research Permission (Optional)'**
+  String get consentResearchTitle;
+
+  /// No description provided for @consentResearchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'May we use your anonymized assessment results to help improve this assessment through research?'**
+  String get consentResearchBody;
+
+  /// No description provided for @consentResearchAnonymized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and identifying information will be removed before any research use.'**
+  String get consentResearchAnonymized;
+
+  /// No description provided for @consentResearchNoAffect.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision will not affect your care or treatment.'**
+  String get consentResearchNoAffect;
+
+  /// No description provided for @consentResearchYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I agree'**
+  String get consentResearchYes;
+
+  /// No description provided for @consentResearchNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, thank you'**
+  String get consentResearchNo;
+
+  /// No description provided for @consentReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to Begin?'**
+  String get consentReadyTitle;
+
+  /// No description provided for @consentReadyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'By selecting Start Assessment, you confirm that:'**
+  String get consentReadyConfirm;
+
+  /// No description provided for @consentReadyPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'You understand the purpose of this assessment.'**
+  String get consentReadyPurpose;
+
+  /// No description provided for @consentReadyVoluntary.
+  ///
+  /// In en, this message translates to:
+  /// **'You are choosing to complete it voluntarily.'**
+  String get consentReadyVoluntary;
+
+  /// No description provided for @consentReadySkipStop.
+  ///
+  /// In en, this message translates to:
+  /// **'You know that you may skip questions or stop at any time.'**
+  String get consentReadySkipStop;
+
+  /// No description provided for @consentReadyShared.
+  ///
+  /// In en, this message translates to:
+  /// **'You understand that your responses will be shared with your treating clinician.'**
+  String get consentReadyShared;
+
+  /// No description provided for @consentReadyResearchChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'You have made your research choice.'**
+  String get consentReadyResearchChoice;
+
+  /// No description provided for @consentRecordedFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your consent will be recorded electronically with the date and time.'**
+  String get consentRecordedFooter;
+
+  /// No description provided for @consentDeclinedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'General consent is required to continue. Please speak with your clinician.'**
+  String get consentDeclinedMessage;
+
+  /// No description provided for @registrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration'**
+  String get registrationTitle;
+
+  /// No description provided for @registrationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get registrationName;
+
+  /// No description provided for @registrationAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get registrationAge;
+
+  /// No description provided for @registrationGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get registrationGender;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get genderOther;
+
+  /// No description provided for @genderPreferNotToSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get genderPreferNotToSay;
+
+  /// No description provided for @passwordInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your MindCheck Login'**
+  String get passwordInfoTitle;
+
+  /// No description provided for @passwordInfoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is your password for the MindCheck app.'**
+  String get passwordInfoBody;
+
+  /// No description provided for @passwordInfoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number: {phone}'**
+  String passwordInfoPhone(String phone);
+
+  /// No description provided for @passwordInfoReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this phone number and password to sign in to MindCheck later.'**
+  String get passwordInfoReminder;
+
+  /// No description provided for @sessionNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session note'**
+  String get sessionNoteTitle;
+
+  /// No description provided for @sessionNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional note for this session (visible to clinician only)'**
+  String get sessionNoteHint;
+
+  /// No description provided for @sessionNoteSaveAndStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Save note & start assessment'**
+  String get sessionNoteSaveAndStart;
 }
 
 class _KioskLocalizationsDelegate

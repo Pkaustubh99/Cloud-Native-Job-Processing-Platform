@@ -1,6 +1,7 @@
 enum UserRole {
   admin,
-  physician;
+  physician,
+  patient;
 
   static UserRole? fromString(String? value) {
     switch (value) {
@@ -8,6 +9,8 @@ enum UserRole {
         return UserRole.admin;
       case 'physician':
         return UserRole.physician;
+      case 'patient':
+        return UserRole.patient;
       default:
         return null;
     }

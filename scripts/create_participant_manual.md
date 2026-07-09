@@ -1,49 +1,58 @@
-# Participants (automatic registration)
+# Participants (kiosk registration)
 
-Participants belong to a **client** (organization), not a single physician.  
-All physicians under that client see the same participant list.
+Participants are registered on the **Android kiosk** after consent.  
+Phone number (digits only) is the participant ID and MindCheck login.
 
-## Android kiosk (primary flow)
+## Android kiosk flow
 
 1. Physician signs in on the kiosk.
-2. Participant enters their ID and starts a session.
-3. If the ID is new, a `participants/{id}` document is **created automatically**.
-4. The participant appears on the **physician dashboard** without manual registration.
-
-Physicians can then **edit display names** or **delete** participants from the dashboard (⋮ menu on each row).
+2. Participant enters phone number.
+3. First visit: consent screens → registration (name, age, gender) → password info.
+4. Clinician session note → assessment tests.
+5. Participant appears on the **physician dashboard** with profile and sessions.
 
 ## Firestore document shape
 
 Collection: `participants`  
-Document ID: participant ID (e.g. `P-001`)
+Document ID: phone number (e.g. `9876543210`)
 
 ```json
 {
   "clientId": "YOUR_CLIENT_ID",
-  "displayName": "",
+  "name": "Participant Name",
+  "displayName": "Participant Name",
+  "age": 22,
+  "gender": "male",
+  "authUid": "FIREBASE_AUTH_UID",
+  "generalConsent": {
+    "accepted": true,
+    "version": "1.0",
+    "recordedAt": "<server timestamp>"
+  },
+  "researchConsent": {
+    "accepted": true,
+    "version": "1.0",
+    "recordedAt": "<server timestamp>"
+  },
+  "registeredAt": "<server timestamp>",
   "createdAt": "<server timestamp>"
 }
 ```
 
-`displayName` is optional and can be set from the physician dashboard.
+## MindCheck login
 
-## Manual creation (optional)
+- **Email:** `{phone}@participant.kiosk.local` (internal; patient uses phone + password in MindCheck app)
+- **Password:** same as phone number (shown once on kiosk after registration)
 
-Only needed for pre-seeding IDs in Firebase Console before first kiosk use:
+Physicians can **reset password to phone** from the dashboard Profile tab.
 
-```json
-{
-  "clientId": "YOUR_CLIENT_ID",
-  "displayName": "Optional name",
-  "createdAt": "<server timestamp>"
-}
-```
+## Session notes
 
-Do **not** set `physicianId` (legacy field; no longer used).
+Stored on `sessions/{sessionId}` as `note`. Written on kiosk before tests; editable on physician dashboard.
 
 ## Deploy Firestore rules
 
-After pulling participant edit/delete changes, deploy rules:
+After pulling changes, deploy rules:
 
 ```bash
 firebase deploy --only firestore:rules
