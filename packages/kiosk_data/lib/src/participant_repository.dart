@@ -11,18 +11,20 @@ class ParticipantRepository {
   final FirebaseFirestore _db;
 
   Future<Participant?> getById(String participantId) async {
+    final normalizedId = ParticipantId.normalize(participantId);
     final doc = await _db
         .collection(FirestoreCollections.participants)
-        .doc(participantId)
+        .doc(normalizedId)
         .get();
     if (!doc.exists) return null;
     return Participant.fromMap(doc.id, doc.data()!);
   }
 
   Future<Participant?> getByIdFromServer(String participantId) async {
+    final normalizedId = ParticipantId.normalize(participantId);
     final doc = await _db
         .collection(FirestoreCollections.participants)
-        .doc(participantId)
+        .doc(normalizedId)
         .get(const GetOptions(source: Source.server));
     if (!doc.exists) return null;
     return Participant.fromMap(doc.id, doc.data()!);
@@ -35,7 +37,8 @@ class ParticipantRepository {
     required bool generalAccepted,
     required bool researchAccepted,
   }) async {
-    final ref = _db.collection(FirestoreCollections.participants).doc(participantId);
+    final normalizedId = ParticipantId.normalize(participantId);
+    final ref = _db.collection(FirestoreCollections.participants).doc(normalizedId);
     final existing = await ref.get();
 
     final generalConsent = {
@@ -52,6 +55,7 @@ class ParticipantRepository {
     if (!existing.exists) {
       await ref.set({
         'clientId': clientId,
+        'phone': normalizedId,
         'generalConsent': generalConsent,
         'researchConsent': researchConsent,
         'createdAt': FieldValue.serverTimestamp(),
@@ -70,6 +74,9 @@ class ParticipantRepository {
     }
     if (data['researchConsent'] == null) {
       updates['researchConsent'] = researchConsent;
+    }
+    if (data['phone'] == null || (data['phone'] as String).trim().isEmpty) {
+      updates['phone'] = normalizedId;
     }
     if (updates.isNotEmpty) {
       await ref.update(updates);
@@ -113,6 +120,7 @@ class ParticipantRepository {
 
     final payload = {
       'clientId': clientId,
+      'phone': normalizedId,
       'name': name.trim(),
       'displayName': name.trim(),
       'age': age,

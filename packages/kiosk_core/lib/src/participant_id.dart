@@ -3,7 +3,12 @@ class ParticipantId {
   ParticipantId._();
 
   static String normalize(String raw) {
-    return raw.replaceAll(RegExp(r'\D'), '');
+    var digits = raw.replaceAll(RegExp(r'\D'), '');
+    digits = digits.replaceFirst(RegExp(r'^0+'), '');
+    if (digits.startsWith('91') && digits.length == 12) {
+      digits = digits.substring(2);
+    }
+    return digits;
   }
 
   static bool isValid(String raw) {

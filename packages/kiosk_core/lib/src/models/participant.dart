@@ -4,6 +4,7 @@ class Participant {
   const Participant({
     required this.id,
     required this.clientId,
+    this.phone = '',
     this.displayName = '',
     this.name = '',
     this.age,
@@ -18,6 +19,7 @@ class Participant {
   /// Participant ID (digits-only phone number).
   final String id;
   final String clientId;
+  final String phone;
   final String displayName;
   final String name;
   final int? age;
@@ -53,6 +55,7 @@ class Participant {
     return Participant(
       id: id,
       clientId: data['clientId'] as String? ?? '',
+      phone: data['phone'] as String? ?? id,
       displayName: data['displayName'] as String? ?? '',
       name: data['name'] as String? ?? '',
       age: data['age'] as int?,
@@ -71,6 +74,7 @@ class Participant {
 
   Map<String, dynamic> toMap() => {
         'clientId': clientId,
+        'phone': phone.isNotEmpty ? phone : id,
         if (displayName.isNotEmpty) 'displayName': displayName,
         if (name.isNotEmpty) 'name': name,
         if (age != null) 'age': age,
@@ -83,6 +87,7 @@ class Participant {
 
   Participant copyWith({
     String? displayName,
+    String? phone,
     String? name,
     int? age,
     String? gender,
@@ -94,6 +99,7 @@ class Participant {
     return Participant(
       id: id,
       clientId: clientId,
+      phone: phone ?? this.phone,
       displayName: displayName ?? this.displayName,
       name: name ?? this.name,
       age: age ?? this.age,
