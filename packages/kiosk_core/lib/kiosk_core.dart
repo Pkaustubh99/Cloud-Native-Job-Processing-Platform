@@ -2,6 +2,7 @@ library kiosk_core;
 
 export 'src/consent_constants.dart';
 export 'src/metric_registry.dart';
+export 'src/ml/federated_mlp.dart';
 export 'src/models/client.dart';
 export 'src/models/participant.dart';
 export 'src/models/participant_consent.dart';

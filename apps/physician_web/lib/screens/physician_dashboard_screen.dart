@@ -3,6 +3,12 @@ import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
 import 'package:kiosk_ui/kiosk_ui.dart';
 
+import '../widgets/federated_prediction_card.dart';
+
+/// Federated ML server base URL. Point this at the running FastAPI server
+/// (e.g. the IIT-K server). No trailing slash.
+const String kFederatedServerBaseUrl = 'http://127.0.0.1:8000';
+
 class PhysicianDashboardScreen extends StatefulWidget {
   const PhysicianDashboardScreen({
     super.key,
@@ -42,7 +48,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _searchController.addListener(() {
       setState(() => _searchQuery = _searchController.text);
     });
@@ -199,6 +205,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
               tabs: const [
                 Tab(text: 'Profile'),
                 Tab(text: 'Sessions'),
+                Tab(text: 'Prediction'),
               ],
             ),
             Expanded(
@@ -212,6 +219,14 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
                     onResetPassword: () => _resetPassword(participant),
                   ),
                   _buildSessionsTab(sessions, clientId, participant),
+                  SingleChildScrollView(
+                    child: FederatedPredictionCard(
+                      participant: participant,
+                      serverBaseUrl: kFederatedServerBaseUrl,
+                      // TODO(kaustubh): pass real PHQ-9/GAD-7/MMSE totals from
+                      // this participant's latest session results.
+                    ),
+                  ),
                 ],
               ),
             ),
