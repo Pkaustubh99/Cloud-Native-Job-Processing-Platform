@@ -27,7 +27,7 @@ class FederatedPredictionCard extends StatefulWidget {
 
   final Participant participant;
 
-  /// Federated server base URL, e.g. "http://<iitk-server>:8000" (no trailing /).
+  /// Federated server base URL, e.g. `http://your-server:8000` (no trailing slash).
   final String serverBaseUrl;
 
   // Wire these from the latest session's results:
