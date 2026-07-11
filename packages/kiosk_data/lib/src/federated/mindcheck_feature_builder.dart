@@ -53,8 +53,12 @@ class MindcheckFeatureBuilder {
       final qs = (data['questions'] as List?) ?? const [];
       for (final q in qs) {
         final m = (q as Map).cast<String, dynamic>();
-        final v = _numOrNull(m['value'] ?? m['answer'] ?? m['score']);
-        final id = (m['id'] ?? m['key'] ?? '').toString().toLowerCase();
+        // MindCheck stores { question_text, response }; the seed uses { key, value }.
+        // Accept both so real data and test data map correctly.
+        final v = _numOrNull(m['value'] ?? m['response'] ?? m['answer'] ?? m['score']);
+        final id = (m['id'] ?? m['key'] ?? m['questionId'] ?? m['question_text'] ?? '')
+            .toString()
+            .toLowerCase();
         if (v == null) continue;
         emaCount++;
         if (id.contains('mood')) moodSum += v;
@@ -89,12 +93,20 @@ class MindcheckFeatureBuilder {
     for (final d in gamesSnap.docs) {
       final metrics = ((d.data()['metrics'] as Map?) ?? const {})
           .cast<String, dynamic>();
+      // MindCheck's real metric keys (per game): accuracy (0-100 %),
+      // averageReactionTime (ms), averageSpan / longestSpan. Fallbacks kept for
+      // other possible shapes. Units are normalized: accuracy -> 0..1, RT -> sec.
       final attn = _numOrNull(metrics['accuracy'] ?? metrics['attention_accuracy']);
-      final mem = _numOrNull(metrics['memory_span'] ?? metrics['span']);
-      final rt = _numOrNull(metrics['reaction_time_sec'] ?? metrics['reaction_time']);
-      if (attn != null) { attnSum += attn; attnN++; }
+      final mem = _numOrNull(metrics['averageSpan'] ??
+          metrics['longestSpan'] ??
+          metrics['memory_span'] ??
+          metrics['span']);
+      final rt = _numOrNull(metrics['averageReactionTime'] ??
+          metrics['reaction_time_sec'] ??
+          metrics['reaction_time']);
+      if (attn != null) { attnSum += attn > 1 ? attn / 100.0 : attn; attnN++; }
       if (mem != null) { memSum += mem; memN++; }
-      if (rt != null) { rtSum += rt; rtN++; }
+      if (rt != null) { rtSum += rt > 20 ? rt / 1000.0 : rt; rtN++; }
     }
 
     return [
