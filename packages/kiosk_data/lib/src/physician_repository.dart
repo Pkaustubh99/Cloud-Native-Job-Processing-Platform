@@ -60,35 +60,35 @@ class PhysicianRepository {
   }
 
   /// Live physician profile (enabled tests, visibility) for kiosk / dashboards.
-  Stream<Physician?> watchByAuthUid(String uid) async* {
-    final userDoc =
-        await _db.collection(FirestoreCollections.users).doc(uid).get();
-    if (!userDoc.exists) {
-      yield null;
-      return;
-    }
-
-    final userData = userDoc.data()!;
-    if (userData['role'] != 'physician') {
-      yield null;
-      return;
-    }
-
-    final physicianId = userData['physicianId'] as String?;
-    if (physicianId == null || physicianId.isEmpty) {
-      yield null;
-      return;
-    }
-
-    yield* _db
-        .collection(FirestoreCollections.physicians)
-        .doc(physicianId)
+  ///
+  /// Watches users/{uid} rather than reading it once: during invite
+  /// self-registration the account exists a beat before its documents do, and a
+  /// one-shot read there would close the stream on a missing doc and strand the
+  /// clinician on "no clinic linked" until a manual page reload.
+  ///
+  /// Once a physicianId resolves this stays subscribed to that physician
+  /// document. A later change to users/{uid}.physicianId is not picked up
+  /// without re-authenticating, which matches how the field is used.
+  Stream<Physician?> watchByAuthUid(String uid) {
+    return _db
+        .collection(FirestoreCollections.users)
+        .doc(uid)
         .snapshots()
-        .map(
-          (snap) => snap.exists
-              ? Physician.fromMap(snap.id, snap.data()!)
-              : null,
-        );
+        .asyncExpand((userDoc) {
+      if (!userDoc.exists) return Stream<Physician?>.value(null);
+
+      final userData = userDoc.data()!;
+      if (userData['role'] != 'physician') {
+        return Stream<Physician?>.value(null);
+      }
+
+      final physicianId = userData['physicianId'] as String?;
+      if (physicianId == null || physicianId.isEmpty) {
+        return Stream<Physician?>.value(null);
+      }
+
+      return watchById(physicianId);
+    });
   }
 
   Stream<Physician?> watchById(String physicianId) {

@@ -63,16 +63,53 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/physicians/$(physicianId)).data.clientId;
     }
 
+    function joinCodeRef(code) {
+      return /databases/$(database)/documents/clinicJoinCodes/$(code);
+    }
+
+    /// A therapist may join a clinic only by presenting that clinic's join
+    /// code. clientId grants read access to a clinic's whole patient roster, so
+    /// the clinic it resolves to must come from the code, never from user
+    /// input.
+    function joinCodeGrants(code, clientId) {
+      return exists(joinCodeRef(code))
+        && get(joinCodeRef(code)).data.clientId == clientId;
+    }
+
+    function isValidPatientUserCreate() {
+      return isPhysicianUser()
+        && request.resource.data.role == 'patient'
+        && request.resource.data.keys().hasAll(
+          ['role', 'participantId', 'clientId', 'phone']
+        )
+        && canAccessClient(request.resource.data.clientId);
+    }
+
+    /// A physician may create only their OWN user doc, and only once
+    /// physicians/{physicianId} already exists carrying their authUid. clientId
+    /// is checked against that document, so it cannot be forged here.
+    function isValidPhysicianUserCreate(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'physician'
+        && request.resource.data.keys().hasAll(
+          ['role', 'physicianId', 'clientId', 'email']
+        )
+        && ownsPhysician(request.resource.data.physicianId)
+        && physicianClientId(request.resource.data.physicianId)
+          == request.resource.data.clientId;
+    }
+
     match /users/{uid} {
       allow read: if isSignedIn() && request.auth.uid == uid;
+      // Admin creates physician users; physicians create patient users at kiosk
+      // enrollment; invited physicians create their own during self-signup.
+      // set() on an existing doc is an update — allow both.
       allow create: if isAdmin()
-        || (request.resource.data.role == 'physician'
-            && request.resource.data.keys().hasAll(['role', 'physicianId', 'clientId', 'email']))
-        || (isPhysicianUser()
-            && request.resource.data.role == 'patient'
-            && request.resource.data.keys().hasAll(['role', 'participantId', 'clientId', 'phone'])
-            && canAccessClient(request.resource.data.clientId));
-      allow update, delete: if isAdmin();
+        || isValidPhysicianUserCreate(uid)
+        || isValidPatientUserCreate();
+      allow update: if isAdmin() || isValidPatientUserCreate();
+      allow delete: if isAdmin();
     }
 
     match /clients/{clientId} {
@@ -91,19 +128,56 @@ service cloud.firestore {
         || (isPhysicianUser() && userData().physicianId == physicianId);
       allow update: if isAdmin()
         || ownsPhysician(physicianId);
-      allow create: if isAdmin()
-        && request.resource.data.keys().hasAll(
-          ['clientId', 'email', 'displayName', 'authUid', 'enabledTestIds']
-        );
+      allow create: if (isAdmin()
+          && request.resource.data.keys().hasAll(
+            ['clientId', 'email', 'displayName', 'authUid', 'enabledTestIds']
+          ))
+        // Self-registration with the clinic's join code.
+        || (isSignedIn()
+            && request.resource.data.authUid == request.auth.uid
+            && request.resource.data.keys().hasAll(
+              ['clientId', 'email', 'displayName', 'authUid', 'enabledTestIds', 'joinCode']
+            )
+            && joinCodeGrants(
+              request.resource.data.joinCode,
+              request.resource.data.clientId
+            ));
       allow delete: if isAdmin();
+    }
+
+    match /clinicJoinCodes/{code} {
+      // `get` is allowed so a therapist who was given a code can resolve which
+      // clinic it belongs to. `list` is admin-only: without it the collection
+      // cannot be enumerated, so a code is only usable by someone who already
+      // has it. Splitting the two is what keeps the code a secret.
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow write: if isAdmin();
     }
 
     match /participants/{participantId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn();
+      // Consent + registration on kiosk (physician signed in).
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll(['clientId'])
+        && canAccessClient(request.resource.data.clientId);
       allow update: if canManageParticipantsForClient(resource.data.clientId)
         && request.resource.data.clientId == resource.data.clientId;
       allow delete: if canManageParticipantsForClient(resource.data.clientId);
+
+      // MindCheck patient-owned subcollections (EMA / journal / games / summary).
+      match /{sub}/{docId} {
+        allow read, write: if isSignedIn()
+          && sub in ['mc_ema', 'mc_journal', 'mc_games', 'mc_summary', 'mc_questionnaires']
+          && get(/databases/$(database)/documents/participants/$(participantId))
+              .data.authUid == request.auth.uid;
+        allow read: if isSignedIn()
+          && sub in ['mc_ema', 'mc_journal', 'mc_games', 'mc_summary', 'mc_questionnaires']
+          && canAccessClient(
+            get(/databases/$(database)/documents/participants/$(participantId))
+              .data.clientId
+          );
+      }
     }
 
     match /sessions/{sessionId} {

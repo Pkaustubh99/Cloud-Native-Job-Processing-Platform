@@ -2,12 +2,20 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, required this.onSignIn});
+  const LoginScreen({
+    super.key,
+    required this.onSignIn,
+    this.onRegister,
+  });
 
   final Future<void> Function({
     required String email,
     required String password,
   }) onSignIn;
+
+  /// Opens invite-code self-registration. Omitted in contexts where sign-up
+  /// is not offered.
+  final VoidCallback? onRegister;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -103,6 +111,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           )
                         : const Text('Sign in'),
                   ),
+                  if (widget.onRegister != null) ...[
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: _loading ? null : widget.onRegister,
+                      child: const Text('Have an invite code? Create account'),
+                    ),
+                  ],
                 ],
               ),
             ),

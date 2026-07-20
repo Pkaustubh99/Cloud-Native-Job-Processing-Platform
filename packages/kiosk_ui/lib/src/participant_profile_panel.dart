@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 
 String genderLabel(String gender) {
@@ -65,6 +66,24 @@ class ParticipantProfilePanel extends StatelessWidget {
             'Registered',
             participant.isRegistered ? 'Yes' : 'No',
           ),
+          if (participant.isRegistered) ...[
+            const Divider(height: 32),
+            Text(
+              'MindCheck login',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            _credentialRow(context, 'Phone', participant.id),
+            _credentialRow(context, 'Password', participant.id),
+            const SizedBox(height: 6),
+            Text(
+              'The password is the phone number unless it has been changed. '
+              'Firebase stores passwords hashed, so this is what it was set '
+              'to — not a lookup. Use "Reset password to phone" if the patient '
+              'cannot sign in.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
           const Divider(height: 32),
           Text(
             'Consent',
@@ -99,6 +118,46 @@ class ParticipantProfilePanel extends StatelessWidget {
                   label: const Text('Reset password to phone'),
                 ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Selectable + copyable, so staff can hand the credential over without
+  /// transcribing a 10-digit number by eye.
+  Widget _credentialRow(BuildContext context, String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(
+            width: 140,
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+          Expanded(
+            child: SelectableText(
+              value,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: 'Copy $label',
+            icon: const Icon(Icons.copy, size: 18),
+            onPressed: () {
+              Clipboard.setData(ClipboardData(text: value));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('$label copied')),
+              );
+            },
           ),
         ],
       ),

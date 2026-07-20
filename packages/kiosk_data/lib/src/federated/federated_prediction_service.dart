@@ -44,10 +44,14 @@ class FederatedPredictionService {
     );
 
     final probability = model.predict(features);
+    final measured = features.where((f) => !f.isNaN).length;
     return DashboardPrediction(
       probabilityOfResponse: probability,
       layerUsed: layer,
       modelVersion: global.version,
+      measuredFraction:
+          features.isEmpty ? 0.0 : measured / features.length,
+      ignoredFeatures: _zeroWeightedFeatures(global.weights, spec),
     );
   }
 
@@ -79,23 +83,80 @@ class FederatedPredictionService {
   }
 }
 
+/// Inputs whose weights into both hidden neurons are zero, so they cannot move
+/// the output whatever their value.
+///
+/// The warm start was trained on 28 patients who had questionnaire scores but
+/// no MindCheck history, so every EMA/journal/game weight is seeded at zero.
+/// Those inputs are still collected and stored — that is the point of the
+/// current phase — but the dashboard must not imply they informed the estimate.
+/// The list empties itself once a clinic contributes trained weights.
+///
+/// Weight layout: [W1 row-major (N x 2), b1(2), W2(2), b2(1)].
+List<String> _zeroWeightedFeatures(
+  List<double> weights,
+  FeatureSpec spec,
+) {
+  final ignored = <String>[];
+  for (var i = 0; i < spec.featureNames.length; i++) {
+    final a = 2 * i, b = 2 * i + 1;
+    if (b >= weights.length) break;
+    if (weights[a] == 0.0 && weights[b] == 0.0) {
+      ignored.add(spec.featureNames[i]);
+    }
+  }
+  return ignored;
+}
+
 /// The ML portion of the doctor dashboard (the rest is rendered from raw data).
 class DashboardPrediction {
   DashboardPrediction({
     required this.probabilityOfResponse,
     required this.layerUsed,
     required this.modelVersion,
+    this.measuredFraction = 1.0,
+    this.ignoredFeatures = const [],
   });
 
   final double probabilityOfResponse;
   final String layerUsed;
   final int modelVersion;
 
+  /// Share of model inputs actually measured for this patient (0..1).
+  /// Unmeasured inputs are substituted with the population mean, so a low
+  /// value means the estimate rests largely on assumptions.
+  final double measuredFraction;
+
+  /// Inputs the current model gives zero weight — collected, but not yet
+  /// influencing the estimate.
+  final List<String> ignoredFeatures;
+
+  /// True while no MindCheck signal has been learned, i.e. the ema layer is
+  /// behaving identically to the questionnaire-only layer.
+  bool get mindCheckIgnored =>
+      ignoredFeatures.any((f) =>
+          f.startsWith('ema_') ||
+          f.startsWith('journal_') ||
+          f.startsWith('games_'));
+
+  /// Confidence reflects both how decisive the estimate is AND how much of it
+  /// was measured.
+  ///
+  /// Distance from 0.5 alone is extremity, not confidence: a patient with no
+  /// clinical scores can produce an extreme number purely from the mean
+  /// substitutions, and reporting that as "high" invites a clinician to trust
+  /// an estimate nothing was measured for. Completeness therefore caps it.
   String get confidenceLevel {
     final d = (probabilityOfResponse - 0.5).abs();
-    if (d >= 0.30) return 'high';
-    if (d >= 0.15) return 'medium';
-    return 'low';
+    final extremity = d >= 0.30
+        ? 'high'
+        : d >= 0.15
+            ? 'medium'
+            : 'low';
+
+    if (measuredFraction < 0.5) return 'low';
+    if (measuredFraction < 0.8 && extremity == 'high') return 'medium';
+    return extremity;
   }
 
   int get percent => (probabilityOfResponse * 100).round();

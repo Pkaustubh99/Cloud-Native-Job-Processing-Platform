@@ -4,6 +4,7 @@ import 'package:kiosk_data/kiosk_data.dart';
 import 'package:kiosk_ui/kiosk_ui.dart';
 
 import '../widgets/federated_prediction_card.dart';
+import '../widgets/mindcheck_panel.dart';
 
 /// Federated ML server base URL. Point this at the running FastAPI server
 /// (e.g. the IIT-K server). No trailing slash.
@@ -48,7 +49,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
     _searchController.addListener(() {
       setState(() => _searchQuery = _searchController.text);
     });
@@ -71,6 +72,11 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
       appBar: AppBar(
         title: Text(widget.physician.displayName),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.person_add),
+            tooltip: 'Add participant',
+            onPressed: _addParticipant,
+          ),
           IconButton(
             icon: const Icon(Icons.tune),
             tooltip: 'Session tests',
@@ -205,6 +211,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
               tabs: const [
                 Tab(text: 'Profile'),
                 Tab(text: 'Sessions'),
+                Tab(text: 'MindCheck'),
                 Tab(text: 'Prediction'),
               ],
             ),
@@ -219,6 +226,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
                     onResetPassword: () => _resetPassword(participant),
                   ),
                   _buildSessionsTab(sessions, clientId, participant),
+                  MindCheckPanel(participant: participant),
                   SingleChildScrollView(
                     child: FederatedPredictionCard(
                       participant: participant,
@@ -503,6 +511,197 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
     } finally {
       if (mounted) setState(() => _profileBusy = false);
     }
+  }
+
+  /// Enrols a participant from the dashboard. Mirrors what the Android kiosk
+  /// does at session start, for clinics enrolling away from the kiosk (front
+  /// desk, phone booking, follow-up). Creates the Firebase Auth account too, so
+  /// the patient can sign into MindCheck immediately.
+  Future<void> _addParticipant() async {
+    final phone = TextEditingController();
+    final name = TextEditingController();
+    final age = TextEditingController();
+    String gender = 'Female';
+    var submitting = false;
+    String? error;
+
+    final created = await showDialog<Participant>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Add participant'),
+          content: SingleChildScrollView(
+            child: SizedBox(
+              width: 360,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'The phone number becomes their MindCheck login and their '
+                    'initial password.',
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: phone,
+                    keyboardType: TextInputType.phone,
+                    enabled: !submitting,
+                    decoration: const InputDecoration(
+                      labelText: 'Phone number',
+                      border: OutlineInputBorder(),
+                      helperText: '10–15 digits',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: name,
+                    textCapitalization: TextCapitalization.words,
+                    enabled: !submitting,
+                    decoration: const InputDecoration(
+                      labelText: 'Full name',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: age,
+                          keyboardType: TextInputType.number,
+                          enabled: !submitting,
+                          decoration: const InputDecoration(
+                            labelText: 'Age',
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: DropdownButtonFormField<String>(
+                          initialValue: gender,
+                          decoration: const InputDecoration(
+                            labelText: 'Gender',
+                            border: OutlineInputBorder(),
+                          ),
+                          items: const [
+                            DropdownMenuItem(
+                              value: 'Female',
+                              child: Text('Female'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'Male',
+                              child: Text('Male'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'Other',
+                              child: Text('Other'),
+                            ),
+                          ],
+                          onChanged: submitting
+                              ? null
+                              : (v) => setDialogState(() => gender = v!),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (error != null) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      error!,
+                      style: TextStyle(
+                        color: Theme.of(ctx).colorScheme.error,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: submitting ? null : () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: submitting
+                  ? null
+                  : () async {
+                      final parsedAge = int.tryParse(age.text.trim());
+                      if (name.text.trim().isEmpty ||
+                          phone.text.trim().isEmpty ||
+                          parsedAge == null) {
+                        setDialogState(
+                          () => error = 'Enter phone, name and a numeric age.',
+                        );
+                        return;
+                      }
+                      setDialogState(() {
+                        submitting = true;
+                        error = null;
+                      });
+                      try {
+                        final p = await ParticipantRepository()
+                            .registerParticipant(
+                          participantId: phone.text.trim(),
+                          clientId: widget.physician.clientId,
+                          name: name.text.trim(),
+                          age: parsedAge,
+                          gender: gender,
+                        );
+                        if (ctx.mounted) Navigator.pop(ctx, p);
+                      } catch (e) {
+                        setDialogState(() {
+                          submitting = false;
+                          error = '$e';
+                        });
+                      }
+                    },
+              child: submitting
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Text('Add'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (created == null || !mounted) return;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Participant added'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${created.label} can now sign into MindCheck with:'),
+            const SizedBox(height: 12),
+            SelectableText(
+              'Phone:    ${created.id}\nPassword: ${created.id}',
+              style: const TextStyle(fontFamily: 'monospace'),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'Anyone who knows this phone number can sign in as this patient. '
+              'MindCheck has no way to change it yet, so share it directly with '
+              'the patient and not over shared channels.',
+            ),
+          ],
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Done'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _resetPassword(Participant participant) async {

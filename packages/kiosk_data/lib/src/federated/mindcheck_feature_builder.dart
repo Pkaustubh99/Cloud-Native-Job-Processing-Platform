@@ -69,8 +69,14 @@ class MindcheckFeatureBuilder {
       }
     }
     final emaDays = emaDates.length;
-    final completion = daysSinceV1 > 0 ? emaDays / daysSinceV1 : 0.0;
-    double avg(double s) => emaCount > 0 ? s / emaCount : 0.0;
+    // A patient who logged nothing over a known window genuinely has 0%
+    // completion; an unknown window is not measurable at all.
+    final completion =
+        daysSinceV1 > 0 ? emaDays / daysSinceV1 : double.nan;
+    // No check-ins means we have no mood/distress reading — not a reading of
+    // zero. NaN standardizes to the population mean; 0.0 would tell the model
+    // this patient reported the lowest possible mood.
+    double avg(double s) => emaCount > 0 ? s / emaCount : double.nan;
 
     // ── Journal aggregates ──
     final journalCount = journalSnap.docs.length;
@@ -84,8 +90,9 @@ class MindcheckFeatureBuilder {
         if (negativeEmotions.contains(e)) neg++;
       }
     }
-    final negRatio = emoTotal > 0 ? neg / emoTotal : 0.0;
-    final posRatio = emoTotal > 0 ? pos / emoTotal : 0.0;
+    // No tagged emotions means the ratio is undefined, not 0% negative.
+    final negRatio = emoTotal > 0 ? neg / emoTotal : double.nan;
+    final posRatio = emoTotal > 0 ? pos / emoTotal : double.nan;
 
     // ── Games aggregates ──
     final gamesCount = gamesSnap.docs.length;
@@ -109,14 +116,16 @@ class MindcheckFeatureBuilder {
       if (rt != null) { rtSum += rt > 20 ? rt / 1000.0 : rt; rtN++; }
     }
 
+    // NaN = not measured. Counts stay real numbers: zero journals is a fact,
+    // whereas an average with nothing to average is an absence.
     return [
-      questionnaire.ageYears,
-      questionnaire.genderCode,
-      questionnaire.handednessCode,
-      questionnaire.traumaFlag,
-      questionnaire.phq9Total,
-      questionnaire.gad7Total,
-      questionnaire.mmseTotal,
+      questionnaire.ageYears ?? double.nan,
+      questionnaire.genderCode ?? double.nan,
+      questionnaire.handednessCode ?? double.nan,
+      questionnaire.traumaFlag ?? double.nan,
+      questionnaire.phq9Total ?? double.nan,
+      questionnaire.gad7Total ?? double.nan,
+      questionnaire.mmseTotal ?? double.nan,
       daysSinceV1.toDouble(),
       avg(moodSum),
       avg(distressSum),
@@ -127,9 +136,9 @@ class MindcheckFeatureBuilder {
       negRatio,
       posRatio,
       gamesCount.toDouble(),
-      attnN > 0 ? attnSum / attnN : 0.0,
-      memN > 0 ? memSum / memN : 0.0,
-      rtN > 0 ? rtSum / rtN : 0.0,
+      attnN > 0 ? attnSum / attnN : double.nan,
+      memN > 0 ? memSum / memN : double.nan,
+      rtN > 0 ? rtSum / rtN : double.nan,
     ];
   }
 
@@ -141,22 +150,31 @@ class MindcheckFeatureBuilder {
 }
 
 /// Questionnaire values collected on the Kiosk this visit.
+/// Clinician-collected inputs. A null field means "not measured" and is passed
+/// to the model as NaN, which standardizes to the population mean rather than
+/// asserting a score of zero. Never substitute 0 for an absent measurement —
+/// see FederatedMlp._standardize.
 class QuestionnaireFeatures {
   QuestionnaireFeatures({
-    required this.ageYears,
-    required this.genderCode, // 1=M, 0=F
-    required this.handednessCode, // 1=R, 0=L
-    required this.traumaFlag, // 1/0
-    required this.phq9Total,
-    required this.gad7Total,
-    required this.mmseTotal,
+    this.ageYears,
+    this.genderCode, // 1=M, 0=F
+    this.handednessCode, // 1=R, 0=L
+    this.traumaFlag, // 1/0
+    this.phq9Total,
+    this.gad7Total,
+    this.mmseTotal,
   });
 
-  final double ageYears;
-  final double genderCode;
-  final double handednessCode;
-  final double traumaFlag;
-  final double phq9Total;
-  final double gad7Total;
-  final double mmseTotal;
+  final double? ageYears;
+  final double? genderCode;
+  final double? handednessCode;
+  final double? traumaFlag;
+  final double? phq9Total;
+  final double? gad7Total;
+  final double? mmseTotal;
+
+  /// True when no clinician-collected score is present, so callers can label
+  /// the prediction as resting on MindCheck data alone.
+  bool get hasNoClinicalScores =>
+      phq9Total == null && gad7Total == null && mmseTotal == null;
 }

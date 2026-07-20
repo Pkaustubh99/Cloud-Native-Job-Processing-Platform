@@ -11,10 +11,19 @@ class FederatedClient {
   final String baseUrl;
   final http.Client _client;
 
+  /// Builds the URL with the layer as a properly encoded query parameter.
+  ///
+  /// Layer ids contain '+' ("questionnaire+ema"). Interpolating one straight
+  /// into a query string sends it raw, and the server decodes '+' as a space —
+  /// yielding a 404 for "questionnaire ema". Uri's queryParameters escapes it
+  /// to %2B.
+  Uri _url(String path, String layer) =>
+      Uri.parse('$baseUrl$path').replace(queryParameters: {'layer': layer});
+
   /// GET /federated/feature-spec?layer=... → feature names, mean/std, weightCount.
   Future<FeatureSpec> fetchFeatureSpec(String layer) async {
     final res = await _client.get(
-      Uri.parse('$baseUrl/federated/feature-spec?layer=$layer'),
+      _url('/federated/feature-spec', layer),
     );
     _ensureOk(res, 'fetchFeatureSpec');
     return FeatureSpec.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
@@ -23,7 +32,7 @@ class FederatedClient {
   /// GET /federated/model?layer=... → the current global weights + version.
   Future<GlobalModel> fetchGlobalModel(String layer) async {
     final res = await _client.get(
-      Uri.parse('$baseUrl/federated/model?layer=$layer'),
+      _url('/federated/model', layer),
     );
     _ensureOk(res, 'fetchGlobalModel');
     return GlobalModel.fromJson(jsonDecode(res.body) as Map<String, dynamic>);

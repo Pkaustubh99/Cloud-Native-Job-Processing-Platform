@@ -80,8 +80,17 @@ class FederatedMlp {
   static double _relu(double z) => z > 0 ? z : 0.0;
   static double _sigmoid(double z) => 1.0 / (1.0 + math.exp(-z));
 
+  /// NaN marks a feature we do not have a measurement for. It standardizes to
+  /// 0.0 — the population mean — so an unknown contributes nothing to the
+  /// activation.
+  ///
+  /// This distinction matters clinically: substituting 0 for a missing score
+  /// asserts the patient scored zero. With MMSE (mean 25, sd 4) that is -6.25
+  /// standard deviations, which saturates the sigmoid and yields a confident
+  /// prediction built on a value nobody measured.
   List<double> _standardize(List<double> x) {
     return List.generate(inputDim, (i) {
+      if (x[i].isNaN) return 0.0;
       final std = featureStd[i] == 0 ? 1.0 : featureStd[i];
       return (x[i] - featureMean[i]) / std;
     });

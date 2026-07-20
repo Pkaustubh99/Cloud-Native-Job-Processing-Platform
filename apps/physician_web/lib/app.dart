@@ -5,21 +5,39 @@ import 'package:kiosk_data/kiosk_data.dart';
 
 import 'screens/login_screen.dart';
 import 'screens/physician_dashboard_screen.dart';
+import 'screens/register_screen.dart';
 
-class PhysicianRoot extends StatelessWidget {
+class PhysicianRoot extends StatefulWidget {
   const PhysicianRoot({super.key});
 
   @override
+  State<PhysicianRoot> createState() => _PhysicianRootState();
+}
+
+class _PhysicianRootState extends State<PhysicianRoot> {
+  final _auth = AuthRepository();
+  final _physicians = PhysicianRepository();
+  var _showRegister = false;
+
+  @override
   Widget build(BuildContext context) {
-    final auth = AuthRepository();
-    final physicians = PhysicianRepository();
+    final auth = _auth;
+    final physicians = _physicians;
 
     return StreamBuilder<User?>(
       stream: auth.authStateChanges(),
       builder: (context, authSnap) {
         final user = authSnap.data;
         if (user == null) {
-          return LoginScreen(onSignIn: auth.signIn);
+          if (_showRegister) {
+            return RegisterScreen(
+              onBackToSignIn: () => setState(() => _showRegister = false),
+            );
+          }
+          return LoginScreen(
+            onSignIn: auth.signIn,
+            onRegister: () => setState(() => _showRegister = true),
+          );
         }
 
         return StreamBuilder<Physician?>(
@@ -78,9 +96,9 @@ class PhysicianRoot extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         const Text(
-                          'Create Firestore documents per '
-                          'scripts/create_physician_manual.md\n'
-                          '(physicians.authUid must match this UID).',
+                          'This account has no clinic linked to it. Ask your '
+                          'clinic for an invite code and register with it, or '
+                          'have an administrator add you.',
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),

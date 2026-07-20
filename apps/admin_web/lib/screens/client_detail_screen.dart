@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
+import 'join_code_dialog.dart';
 import 'participants_admin_screen.dart';
 import 'physician_detail_screen.dart';
 import 'test_buckets_tab.dart';
@@ -41,6 +42,13 @@ class _ClientDetailScreenState extends State<ClientDetailScreen>
     return Scaffold(
       appBar: AppBar(
         title: Text(client.name),
+        actions: [
+          IconButton(
+            onPressed: () => _showJoinCode(context),
+            tooltip: 'Clinic join code',
+            icon: const Icon(Icons.key_outlined),
+          ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           tabs: const [
@@ -112,6 +120,30 @@ class _ClientDetailScreenState extends State<ClientDetailScreen>
           ParticipantsAdminScreen(client: client),
         ],
       ),
+    );
+  }
+
+  /// Shows the clinic's join code, generating one if this clinic predates them.
+  Future<void> _showJoinCode(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    var code = client.joinCode;
+    if (code == null || code.isEmpty) {
+      try {
+        code = await ClientRepository().regenerateJoinCode(
+          clientId: client.id,
+          clinicName: client.name,
+        );
+      } catch (e) {
+        messenger.showSnackBar(SnackBar(content: Text('$e')));
+        return;
+      }
+    }
+    if (!context.mounted) return;
+    await showJoinCodeDialog(
+      context,
+      clinicName: client.name,
+      joinCode: code,
+      isNewClinic: false,
     );
   }
 

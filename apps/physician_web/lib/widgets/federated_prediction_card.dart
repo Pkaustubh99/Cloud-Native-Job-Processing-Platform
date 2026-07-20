@@ -18,11 +18,11 @@ class FederatedPredictionCard extends StatefulWidget {
     super.key,
     required this.participant,
     required this.serverBaseUrl,
-    this.phq9Total = 0,
-    this.gad7Total = 0,
-    this.mmseTotal = 0,
-    this.traumaFlag = 0,
-    this.handednessCode = 1, // 1 = right-handed (default)
+    this.phq9Total,
+    this.gad7Total,
+    this.mmseTotal,
+    this.traumaFlag,
+    this.handednessCode,
   });
 
   final Participant participant;
@@ -30,12 +30,14 @@ class FederatedPredictionCard extends StatefulWidget {
   /// Federated server base URL, e.g. `http://your-server:8000` (no trailing slash).
   final String serverBaseUrl;
 
-  // Wire these from the latest session's results:
-  final int phq9Total;
-  final int gad7Total;
-  final int mmseTotal;
-  final int traumaFlag;
-  final int handednessCode;
+  /// Latest session scores. **null means not measured** — never pass 0 as a
+  /// stand-in. A missing score becomes the population mean; a zero asserts the
+  /// patient actually scored zero, which saturates the model.
+  final int? phq9Total;
+  final int? gad7Total;
+  final int? mmseTotal;
+  final int? traumaFlag;
+  final int? handednessCode;
 
   @override
   State<FederatedPredictionCard> createState() =>
@@ -57,16 +59,25 @@ class _FederatedPredictionCardState extends State<FederatedPredictionCard> {
 
   QuestionnaireFeatures _questionnaire() {
     final g = widget.participant.gender.trim().toUpperCase();
+    final knownGender = g == 'M' || g == 'MALE' || g == 'F' || g == 'FEMALE';
     return QuestionnaireFeatures(
-      ageYears: (widget.participant.age ?? 0).toDouble(),
-      genderCode: (g == 'M' || g == 'MALE') ? 1 : 0,
-      handednessCode: widget.handednessCode.toDouble(),
-      traumaFlag: widget.traumaFlag.toDouble(),
-      phq9Total: widget.phq9Total.toDouble(),
-      gad7Total: widget.gad7Total.toDouble(),
-      mmseTotal: widget.mmseTotal.toDouble(),
+      ageYears: widget.participant.age?.toDouble(),
+      genderCode: knownGender ? ((g == 'M' || g == 'MALE') ? 1 : 0) : null,
+      handednessCode: widget.handednessCode?.toDouble(),
+      traumaFlag: widget.traumaFlag?.toDouble(),
+      phq9Total: widget.phq9Total?.toDouble(),
+      gad7Total: widget.gad7Total?.toDouble(),
+      mmseTotal: widget.mmseTotal?.toDouble(),
     );
   }
+
+  /// Inputs the model had no measurement for, named for the clinician.
+  List<String> get _missingInputs => [
+        if (widget.participant.age == null) 'Age',
+        if (widget.phq9Total == null) 'PHQ-9',
+        if (widget.gad7Total == null) 'GAD-7',
+        if (widget.mmseTotal == null) 'MMSE',
+      ];
 
   void _run() {
     final service = FederatedPredictionService(
@@ -140,9 +151,41 @@ class _FederatedPredictionCardState extends State<FederatedPredictionCard> {
 
   Widget _result(BuildContext context, DashboardPrediction r) {
     final label = r.probabilityOfResponse >= 0.5 ? 'Responder' : 'Non-responder';
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          margin: const EdgeInsets.only(bottom: 16),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.errorContainer.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.science_outlined, size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Development stage — do not use for care decisions',
+                    style: theme.textTheme.bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'The model is seeded from 28 patients and has not been '
+                'validated on unseen data. This number is shown to exercise '
+                'the pipeline, not to guide treatment.',
+              ),
+            ],
+          ),
+        ),
         Text('${r.percent}%',
             style: Theme.of(context)
                 .textTheme
@@ -155,10 +198,90 @@ class _FederatedPredictionCardState extends State<FederatedPredictionCard> {
           children: [
             Chip(label: Text(label)),
             Chip(label: Text('Confidence: ${r.confidenceLevel}')),
+            Chip(
+              label: Text(
+                'Inputs measured: ${(r.measuredFraction * 100).round()}%',
+              ),
+            ),
             Chip(label: Text('Layer: ${r.layerUsed}')),
             Chip(label: Text('Model v${r.modelVersion}')),
           ],
         ),
+        if (r.mindCheckIgnored) ...[
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surfaceContainerHighest
+                  .withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.cloud_upload_outlined, size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'MindCheck data is being collected, not yet used',
+                        style: theme.textTheme.bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'The current model carries no weight for EMA, journal or '
+                  'game inputs — it was seeded from patients who had none. '
+                  'This estimate comes from the questionnaire fields alone. '
+                  'The entries are stored so a future model can learn from '
+                  'them.',
+                ),
+              ],
+            ),
+          ),
+        ],
+        if (_missingInputs.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Theme.of(context)
+                  .colorScheme
+                  .errorContainer
+                  .withValues(alpha: 0.4),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.info_outline, size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Not measured: ${_missingInputs.join(', ')}',
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'These were treated as population averages, so they neither '
+                  'raise nor lower this estimate. Run a kiosk session to base '
+                  'it on the patient\'s own scores.',
+                ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         Text(
           'Research use only — guidance, not a diagnosis. Small-sample prototype.',

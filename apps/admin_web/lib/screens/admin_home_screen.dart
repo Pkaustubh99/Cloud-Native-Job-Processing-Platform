@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kiosk_data/kiosk_data.dart';
 
 import 'client_detail_screen.dart';
+import 'join_code_dialog.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key, required this.onSignOut});
@@ -73,7 +74,13 @@ class AdminHomeScreen extends StatelessWidget {
       ),
     );
     if (ok == true && nameController.text.trim().isNotEmpty) {
-      await repo.create(name: nameController.text.trim());
+      final created = await repo.create(name: nameController.text.trim());
+      if (!context.mounted) return;
+      await showJoinCodeDialog(
+        context,
+        clinicName: nameController.text.trim(),
+        joinCode: created.joinCode,
+      );
     }
   }
 }
