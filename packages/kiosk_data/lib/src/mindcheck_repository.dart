@@ -23,6 +23,15 @@ class MindCheckDay {
   /// Standardised questionnaire totals recorded that day (PHQ-9, GAD-7, ...).
   final Map<String, num> questionnaires = {};
 
+  /// Per-item breakdown for each questionnaire recorded that day — the
+  /// question text and the option the patient picked. A clinician reviewing
+  /// "PHQ-9: 4" has no way to see which items drove that score without this.
+  final Map<String, List<MindCheckQAItem>> questionnaireItems = {};
+
+  /// Raw EMA question/answer pairs, one list per check-in (a patient may check
+  /// in more than once a day).
+  final List<List<MindCheckQAItem>> emaResponses = [];
+
   /// Each game session played, in the order stored. Repeated plays of the same
   /// game are separate entries rather than the last one winning.
   final List<MindCheckGame> games = [];
@@ -30,6 +39,9 @@ class MindCheckDay {
   bool get isEmpty =>
       ema.isEmpty && journals.isEmpty && games.isEmpty &&
       questionnaires.isEmpty;
+
+  /// Same as isEmpty; item-level detail never exists without a matching
+  /// summary entry, so it does not need to factor into emptiness on its own.
 }
 
 /// Read access to MindCheck patient data for clinician-facing views.
@@ -37,6 +49,14 @@ class MindCheckDay {
 /// Until now these subcollections were consumed only by
 /// MindCheckFeatureBuilder to compute a prediction, so a clinician could see
 /// the resulting probability but none of the entries behind it.
+/// One question and the patient's answer, in plain text.
+class MindCheckQAItem {
+  MindCheckQAItem({required this.question, required this.answer});
+
+  final String question;
+  final String answer;
+}
+
 /// A single journal entry.
 class MindCheckJournal {
   MindCheckJournal({required this.text, required this.emotions});
@@ -135,6 +155,16 @@ class MindCheckRepository {
     return null;
   }
 
+  /// "distress" -> "Distress"; EMA keys are short slugs, unlike the full
+  /// question text questionnaires carry, so this is a lighter touch than a
+  /// real question label.
+  static String _pretty(String key) {
+    final spaced = key.replaceAll('_', ' ');
+    return spaced.isEmpty
+        ? key
+        : '${spaced[0].toUpperCase()}${spaced.substring(1)}';
+  }
+
   /// Exposed for tests: date resolution is the piece most likely to silently
   /// drop real entries when MindCheck changes a format.
   static String? debugDateOf(String docId, Map<String, dynamic> data) =>
@@ -168,6 +198,7 @@ class MindCheckRepository {
 
       final questions = data['questions'];
       if (questions is! List) continue;
+      final items = <MindCheckQAItem>[];
       for (final q in questions) {
         if (q is! Map) continue;
         final key = (q['key'] ??
@@ -179,7 +210,9 @@ class MindCheckRepository {
         final value = _num(q['value'] ?? q['response'] ?? q['answer']);
         if (key.isEmpty || value == null) continue;
         (emaSums[date] ??= {}).putIfAbsent(key, () => []).add(value);
+        items.add(MindCheckQAItem(question: _pretty(key), answer: '$value'));
       }
+      if (items.isNotEmpty) day.emaResponses.add(items);
     }
     emaSums.forEach((date, byKey) {
       final day = dayFor(date);
@@ -228,6 +261,24 @@ class MindCheckRepository {
       final date = _dateOf(doc.id, data);
       if (date == null) continue;
       final day = dayFor(date);
+      for (final field in const {
+        'phq9_items': 'PHQ-9',
+        'gad7_items': 'GAD-7',
+        'pss_items': 'PSS',
+        'rses_items': 'RSES',
+      }.entries) {
+        final raw = data[field.key];
+        if (raw is! List) continue;
+        final items = <MindCheckQAItem>[];
+        for (final item in raw) {
+          if (item is! Map) continue;
+          final q = item['question'];
+          final a = item['answer'];
+          if (q is! String || a == null) continue;
+          items.add(MindCheckQAItem(question: q, answer: a.toString()));
+        }
+        if (items.isNotEmpty) day.questionnaireItems[field.value] = items;
+      }
       for (final entry in const {
         'phq9_total': 'PHQ-9',
         'gad7_total': 'GAD-7',
