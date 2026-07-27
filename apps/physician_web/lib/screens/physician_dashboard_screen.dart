@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:printing/printing.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
 import 'package:kiosk_ui/kiosk_ui.dart';
 
+import '../utils/metrics_pdf_exporter.dart';
 import '../widgets/federated_prediction_card.dart';
 import '../widgets/mindcheck_panel.dart';
 
@@ -40,6 +42,9 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
   String? _metricsError;
   var _profileBusy = false;
   String _sessionNote = '';
+  String? _sessionLabel;
+  DateTime? _sessionStartedAt;
+  var _exportingPdf = false;
   late final TabController _tabController;
 
   List<String> get _enabledTests => widget.physician.enabledTestIds
@@ -289,20 +294,28 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
                             overflow: TextOverflow.ellipsis,
                           )
                         : null,
-                    onTap: () => _selectSession(session, sessions),
+                    onTap: () => _selectSession(
+                      session,
+                      sessions,
+                      sessionList: sessionList,
+                    ),
                   );
                 },
               ),
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: _buildSessionDetail(sessions)),
+            Expanded(child: _buildSessionDetail(sessions, participant, sessionList)),
           ],
         );
       },
     );
   }
 
-  Widget _buildSessionDetail(SessionRepository sessions) {
+  Widget _buildSessionDetail(
+    SessionRepository sessions,
+    Participant participant,
+    List<KioskSession> sessionList,
+  ) {
     if (_sessionId == null) {
       return const Center(child: Text('Select a session'));
     }
@@ -325,34 +338,54 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: DropdownButtonFormField<String>(
-            key: ValueKey('$_sessionId-$_testId'),
-            initialValue: _sessionTestIds.contains(_testId)
-                ? _testId
-                : _sessionTestIds.first,
-            decoration: const InputDecoration(
-              labelText: 'Test',
-              border: OutlineInputBorder(),
-              isDense: true,
-            ),
-            isExpanded: true,
-            items: _sessionTestIds
-                .map(
-                  (id) => DropdownMenuItem(
-                    value: id,
-                    child: Text(
-                      TestIds.displayName(id),
-                      overflow: TextOverflow.ellipsis,
-                    ),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: Row(
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  key: ValueKey('$_sessionId-$_testId'),
+                  initialValue: _sessionTestIds.contains(_testId)
+                      ? _testId
+                      : _sessionTestIds.first,
+                  decoration: const InputDecoration(
+                    labelText: 'Test',
+                    border: OutlineInputBorder(),
+                    isDense: true,
                   ),
-                )
-                .toList(),
-            onChanged: (value) {
-              if (value == null || _sessionId == null) return;
-              setState(() => _testId = value);
-              _loadMetrics(sessions, _sessionId!, value);
-            },
+                  isExpanded: true,
+                  items: _sessionTestIds
+                      .map(
+                        (id) => DropdownMenuItem(
+                          value: id,
+                          child: Text(
+                            TestIds.displayName(id),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) {
+                    if (value == null || _sessionId == null) return;
+                    setState(() => _testId = value);
+                    _loadMetrics(sessions, _sessionId!, value);
+                  },
+                ),
+              ),
+              const SizedBox(width: 12),
+              FilledButton.tonalIcon(
+                onPressed: _sessionId == null || _exportingPdf
+                    ? null
+                    : () => _exportSessionPdf(participant, sessions),
+                icon: _exportingPdf
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.picture_as_pdf_outlined),
+                label: const Text('Export PDF'),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 8),
@@ -369,7 +402,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || sessionList.isEmpty) return;
-      _selectSession(sessionList.first, sessions);
+      _selectSession(sessionList.first, sessions, sessionList: sessionList);
     });
   }
 
@@ -382,14 +415,28 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
       _metrics = null;
       _metricsError = null;
       _sessionNote = '';
+      _sessionLabel = null;
+      _sessionStartedAt = null;
     });
   }
 
-  void _selectSession(KioskSession session, SessionRepository sessions) {
+  void _selectSession(
+    KioskSession session,
+    SessionRepository sessions, {
+    List<KioskSession>? sessionList,
+  }) {
     final tests = session.testIds.where(TestIds.isActive).toList();
     final testId = tests.contains(_testId)
         ? _testId!
         : (tests.isNotEmpty ? tests.first : null);
+
+    String? label;
+    if (sessionList != null) {
+      final index = sessionList.indexWhere((s) => s.id == session.id);
+      if (index >= 0) {
+        label = 'Session ${sessionList.length - index}';
+      }
+    }
 
     setState(() {
       _sessionId = session.id;
@@ -398,6 +445,8 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
       _metrics = null;
       _metricsError = null;
       _sessionNote = session.note;
+      _sessionLabel = label;
+      _sessionStartedAt = session.startedAt;
     });
 
     if (testId != null) {
@@ -465,6 +514,51 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
           _loadingMetrics = false;
         });
       }
+    }
+  }
+
+  Future<void> _exportSessionPdf(
+    Participant participant,
+    SessionRepository sessions,
+  ) async {
+    if (_sessionId == null || _sessionTestIds.isEmpty) return;
+
+    setState(() => _exportingPdf = true);
+    try {
+      final tests = <SessionTestMetrics>[];
+      for (final testId in _sessionTestIds) {
+        final metrics = await sessions.getMetricsForSessionTest(
+          sessionId: _sessionId!,
+          testId: testId,
+        );
+        tests.add((testId: testId, metrics: metrics));
+      }
+
+      final doc = await buildFullSessionMetricsPdf(
+        participant: participant,
+        physician: widget.physician,
+        tests: tests,
+        metricVisibility: widget.physician.metricVisibility,
+        sessionLabel: _sessionLabel ?? '',
+        sessionNote: _sessionNote,
+        sessionStartedAt: _sessionStartedAt,
+      );
+      final filename = sessionMetricsPdfFilename(
+        participant: participant,
+        sessionLabel: _sessionLabel ?? '',
+      );
+
+      await Printing.layoutPdf(
+        onLayout: (_) async => doc.save(),
+        name: filename,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not export PDF: $e')),
+      );
+    } finally {
+      if (mounted) setState(() => _exportingPdf = false);
     }
   }
 

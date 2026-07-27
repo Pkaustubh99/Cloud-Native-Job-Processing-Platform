@@ -21,6 +21,8 @@ dependencies:
     path: ../../packages/kiosk_l10n
   kiosk_ui:
     path: ../../packages/kiosk_ui
+  pdf: ^3.11.3
+  printing: ^5.14.2
 
 dev_dependencies:
   flutter_test:

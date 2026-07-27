@@ -20,22 +20,17 @@ class MetricsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final flat = MetricRegistry.flattenTestMetrics(testId, rawMetrics);
-    final visible = MetricRegistry.filterMetrics(
-      flat,
-      metricVisibility,
+    final rows = MetricRegistry.visibleMetricRows(
+      testId: testId,
+      rawMetrics: rawMetrics,
+      metricVisibility: metricVisibility,
       showAll: showAll,
+      includeTestNameInLabels: includeTestNameInLabels,
     );
 
-    if (visible.isEmpty) {
+    if (rows.isEmpty) {
       return const Center(child: Text('No metrics available for this test.'));
     }
-
-    final entries = visible.entries.toList()
-      ..sort(
-        (a, b) => MetricRegistry.displaySortOrder(a.key)
-            .compareTo(MetricRegistry.displaySortOrder(b.key)),
-      );
 
     final theme = Theme.of(context);
     final divider = theme.dividerColor;
@@ -63,21 +58,11 @@ class MetricsPanel extends StatelessWidget {
               _headerCell('Value', theme),
             ],
           ),
-          for (final entry in entries)
+          for (final row in rows)
             TableRow(
               children: [
-                _dataCell(
-                  MetricRegistry.displayLabel(
-                    entry.key,
-                    includeTestName: includeTestNameInLabels,
-                  ),
-                  theme,
-                ),
-                _dataCell(
-                  MetricRegistry.formatValue(entry.key, entry.value),
-                  theme,
-                  isValue: true,
-                ),
+                _dataCell(row.key, theme),
+                _dataCell(row.value, theme, isValue: true),
               ],
             ),
         ],
