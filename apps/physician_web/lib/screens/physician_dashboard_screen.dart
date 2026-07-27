@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:printing/printing.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
 import 'package:kiosk_ui/kiosk_ui.dart';
 
 import '../utils/metrics_pdf_exporter.dart';
+import '../utils/pdf_download.dart';
 import '../widgets/federated_prediction_card.dart';
 import '../widgets/mindcheck_panel.dart';
 
@@ -547,10 +547,13 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
         participant: participant,
         sessionLabel: _sessionLabel ?? '',
       );
+      final bytes = await doc.save();
 
-      await Printing.layoutPdf(
-        onLayout: (_) async => doc.save(),
-        name: filename,
+      await savePdfBytes(bytes, filename);
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Downloaded $filename')),
       );
     } catch (e) {
       if (!mounted) return;
