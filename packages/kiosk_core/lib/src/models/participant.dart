@@ -12,6 +12,8 @@ class Participant {
     this.authUid = '',
     this.generalConsent = const ConsentRecord(accepted: false),
     this.researchConsent = const ConsentRecord(accepted: false),
+    this.assignedTestIds = const [],
+    this.treatmentOutcome = '',
     this.createdAt,
     this.registeredAt,
   });
@@ -27,10 +29,40 @@ class Participant {
   final String authUid;
   final ConsentRecord generalConsent;
   final ConsentRecord researchConsent;
+
+  /// Tests assigned to THIS patient specifically. Empty means "use the
+  /// physician's default template" (the clinic-wide set the physician configured).
+  final List<String> assignedTestIds;
+
+  /// The patient's actual treatment response, recorded by the clinician at
+  /// follow-up. This is the supervised LABEL the model trains on:
+  /// [outcomeResponder] = responded, [outcomeNonResponder] = did not. Empty
+  /// means "not yet known" — such patients are collected but can't train a model.
+  final String treatmentOutcome;
+
   final DateTime? createdAt;
   final DateTime? registeredAt;
 
+  static const outcomeResponder = 'responder';
+  static const outcomeNonResponder = 'non_responder';
+
   bool get isRegistered => registeredAt != null && name.trim().isNotEmpty;
+
+  /// True when this patient has their own assessment set (vs the default).
+  bool get hasCustomAssessment => assignedTestIds.isNotEmpty;
+
+  /// True when a treatment outcome has been recorded (i.e. this patient can be
+  /// used as a labeled training example).
+  bool get hasOutcome =>
+      treatmentOutcome == outcomeResponder ||
+      treatmentOutcome == outcomeNonResponder;
+
+  /// The training label: 1 = responder, 0 = non-responder, null = not yet known.
+  int? get outcomeLabel => treatmentOutcome == outcomeResponder
+      ? 1
+      : treatmentOutcome == outcomeNonResponder
+          ? 0
+          : null;
 
   bool get hasGeneralConsent => generalConsent.isRecorded && generalConsent.accepted;
 
@@ -67,6 +99,11 @@ class Participant {
       researchConsent: ConsentRecord.fromMap(
         data['researchConsent'] as Map<String, dynamic>?,
       ),
+      assignedTestIds: (data['assignedTestIds'] as List?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          const [],
+      treatmentOutcome: data['treatmentOutcome'] as String? ?? '',
       createdAt: null,
       registeredAt: _parseDate(data['registeredAt']),
     );
@@ -94,6 +131,8 @@ class Participant {
     String? authUid,
     ConsentRecord? generalConsent,
     ConsentRecord? researchConsent,
+    List<String>? assignedTestIds,
+    String? treatmentOutcome,
     DateTime? registeredAt,
   }) {
     return Participant(
@@ -107,6 +146,8 @@ class Participant {
       authUid: authUid ?? this.authUid,
       generalConsent: generalConsent ?? this.generalConsent,
       researchConsent: researchConsent ?? this.researchConsent,
+      assignedTestIds: assignedTestIds ?? this.assignedTestIds,
+      treatmentOutcome: treatmentOutcome ?? this.treatmentOutcome,
       createdAt: createdAt,
       registeredAt: registeredAt ?? this.registeredAt,
     );

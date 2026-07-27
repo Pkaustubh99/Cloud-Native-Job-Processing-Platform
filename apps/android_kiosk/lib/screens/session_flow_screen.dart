@@ -440,15 +440,27 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
         _applyPendingTestSummary(_physician.enabledTestIds);
       }
 
-      final configuredTestIds = _physician.enabledTestIds;
+      // Prefer this patient's own assigned tests; fall back to the physician's
+      // default template when they have none.
+      final participant =
+          await ParticipantRepository().getByIdFromServer(participantId);
+      final configuredTestIds =
+          (participant?.assignedTestIds.isNotEmpty ?? false)
+              ? participant!.assignedTestIds
+              : _physician.enabledTestIds;
+      // The clinic kiosk runs questionnaires only — cognitive games live in the
+      // MindCheck app. Strip any game id here so a legacy stored config can
+      // never make a game appear for the patient at the kiosk.
+      final questionnaireIds =
+          configuredTestIds.where((id) => !TestIds.isGame(id)).toList();
       final runnableTestIds =
-          TestRegistry.resolveRunnableIds(configuredTestIds);
+          TestRegistry.resolveRunnableIds(questionnaireIds);
       if (runnableTestIds.isEmpty) {
         setState(() {
           _error =
-              'No tests enabled for this physician '
+              'No tests configured for this patient '
               '(configured: ${configuredTestIds.join(', ')}). '
-              'Enable tests in the physician dashboard, then try again.';
+              'Assign tests in the physician dashboard, then try again.';
           _step = _Step.participantId;
         });
         return;

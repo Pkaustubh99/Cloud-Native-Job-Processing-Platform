@@ -159,6 +159,48 @@ class ParticipantRepository {
     });
   }
 
+  /// Sets the per-patient assessment. An empty [testIds] clears it, so the
+  /// patient falls back to the physician's default template.
+  Future<void> setAssignedTests({
+    required String participantId,
+    required String clientId,
+    required List<String> testIds,
+  }) async {
+    final ref =
+        _db.collection(FirestoreCollections.participants).doc(participantId);
+    final existing = await ref.get();
+    if (!existing.exists) {
+      throw StateError('Participant not found.');
+    }
+    if (existing.data()?['clientId'] != clientId) {
+      throw StateError('Participant is not in your organization.');
+    }
+    await ref.update({'assignedTestIds': testIds});
+  }
+
+  /// Records the patient's treatment outcome — the supervised label the model
+  /// trains on. [outcome] is [Participant.outcomeResponder],
+  /// [Participant.outcomeNonResponder], or '' to clear it back to "not known".
+  Future<void> setTreatmentOutcome({
+    required String participantId,
+    required String clientId,
+    required String outcome,
+  }) async {
+    final ref =
+        _db.collection(FirestoreCollections.participants).doc(participantId);
+    final existing = await ref.get();
+    if (!existing.exists) {
+      throw StateError('Participant not found.');
+    }
+    if (existing.data()?['clientId'] != clientId) {
+      throw StateError('Participant is not in your organization.');
+    }
+    await ref.update({
+      'treatmentOutcome': outcome,
+      'outcomeRecordedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
   Future<void> resetParticipantPassword({
     required String participantId,
     required String clientId,

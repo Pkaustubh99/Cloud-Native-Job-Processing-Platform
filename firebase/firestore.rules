@@ -180,6 +180,36 @@ service cloud.firestore {
       }
     }
 
+    match /visits/{visitId} {
+      // A physician marks a visit for a patient in their OWN clinic (clientId
+      // checked against the physician doc they own). The clinic's physicians and
+      // admins can read the visit summaries.
+      allow read: if isAdmin() || canAccessClient(resource.data.clientId);
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll(
+          ['clientId', 'physicianId', 'participantId']
+        )
+        && ownsPhysician(request.resource.data.physicianId)
+        && physicianClientId(request.resource.data.physicianId)
+          == request.resource.data.clientId;
+      allow update, delete: if isAdmin();
+    }
+
+    match /reportFeedback/{feedbackId} {
+      // A physician records feedback stamped with their OWN clinic (clientId is
+      // checked against the physician doc they own, so it can't be forged). The
+      // clinic's physicians and any admin can read it back for the dashboard.
+      allow read: if isAdmin() || canAccessClient(resource.data.clientId);
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll(
+          ['clientId', 'physicianId', 'participantId', 'useful']
+        )
+        && ownsPhysician(request.resource.data.physicianId)
+        && physicianClientId(request.resource.data.physicianId)
+          == request.resource.data.clientId;
+      allow update, delete: if isAdmin();
+    }
+
     match /sessions/{sessionId} {
       // MVP: allow signed-in users to read sessions/results.
       // This avoids dashboard failures when users/{uid}.clientId is missing/mismatched.

@@ -10,13 +10,15 @@ import 'package:kiosk_data/kiosk_data.dart';
 ///
 /// Raw patient data never leaves the device; only weights sync with the server.
 ///
-/// NOTE for Kaustubh: the questionnaire totals (PHQ-9 / GAD-7 / MMSE) should come
-/// from THIS participant's latest session results. They're passed in below —
-/// wire them from your SessionRepository results. Everything else works as-is.
+/// The questionnaire totals (PHQ-9 / GAD-7) are read from THIS participant's
+/// latest kiosk session results at prediction time. Explicit values can still be
+/// passed to override that (e.g. for tests). MMSE is not collected at the kiosk,
+/// so it stays unmeasured unless supplied.
 class FederatedPredictionCard extends StatefulWidget {
   const FederatedPredictionCard({
     super.key,
     required this.participant,
+    required this.clientId,
     required this.serverBaseUrl,
     this.phq9Total,
     this.gad7Total,
@@ -26,13 +28,15 @@ class FederatedPredictionCard extends StatefulWidget {
   });
 
   final Participant participant;
+  final String clientId;
 
   /// Federated server base URL, e.g. `http://your-server:8000` (no trailing slash).
   final String serverBaseUrl;
 
-  /// Latest session scores. **null means not measured** — never pass 0 as a
+  /// Optional overrides. **null means not measured** — never pass 0 as a
   /// stand-in. A missing score becomes the population mean; a zero asserts the
-  /// patient actually scored zero, which saturates the model.
+  /// patient actually scored zero, which saturates the model. When null, PHQ-9
+  /// and GAD-7 are loaded from the latest session.
   final int? phq9Total;
   final int? gad7Total;
   final int? mmseTotal;
@@ -46,6 +50,11 @@ class FederatedPredictionCard extends StatefulWidget {
 
 class _FederatedPredictionCardState extends State<FederatedPredictionCard> {
   Future<DashboardPrediction>? _future;
+
+  // Effective scores used for the last run (from the latest session, or the
+  // override). Drive the "not measured" banner off these.
+  int? _phq9;
+  int? _gad7;
 
   int get _daysSinceV1 {
     final start = widget.participant.registeredAt ??
@@ -65,8 +74,8 @@ class _FederatedPredictionCardState extends State<FederatedPredictionCard> {
       genderCode: knownGender ? ((g == 'M' || g == 'MALE') ? 1 : 0) : null,
       handednessCode: widget.handednessCode?.toDouble(),
       traumaFlag: widget.traumaFlag?.toDouble(),
-      phq9Total: widget.phq9Total?.toDouble(),
-      gad7Total: widget.gad7Total?.toDouble(),
+      phq9Total: _phq9?.toDouble(),
+      gad7Total: _gad7?.toDouble(),
       mmseTotal: widget.mmseTotal?.toDouble(),
     );
   }
@@ -74,23 +83,41 @@ class _FederatedPredictionCardState extends State<FederatedPredictionCard> {
   /// Inputs the model had no measurement for, named for the clinician.
   List<String> get _missingInputs => [
         if (widget.participant.age == null) 'Age',
-        if (widget.phq9Total == null) 'PHQ-9',
-        if (widget.gad7Total == null) 'GAD-7',
+        if (_phq9 == null) 'PHQ-9',
+        if (_gad7 == null) 'GAD-7',
         if (widget.mmseTotal == null) 'MMSE',
       ];
 
-  void _run() {
+  /// Reads a total score for a questionnaire from the patient's latest session.
+  Future<int?> _latestScore(SessionRepository sessions, String testId) async {
+    final metrics = await sessions.getLatestMetricsForParticipantTest(
+      participantId: widget.participant.id,
+      clientId: widget.clientId,
+      testId: testId,
+    );
+    final v = metrics?['totalScore'];
+    return v is num ? v.round() : null;
+  }
+
+  Future<DashboardPrediction> _loadAndPredict() async {
+    final sessions = SessionRepository();
+    // Override wins; otherwise pull the most recent kiosk session score.
+    _phq9 = widget.phq9Total ?? await _latestScore(sessions, TestIds.phq9);
+    _gad7 = widget.gad7Total ?? await _latestScore(sessions, TestIds.gad7);
+
     final service = FederatedPredictionService(
       client: FederatedClient(baseUrl: widget.serverBaseUrl),
       featureBuilder: MindcheckFeatureBuilder(),
     );
-    setState(() {
-      _future = service.predictForParticipant(
-        participantId: widget.participant.id,
-        questionnaire: _questionnaire(),
-        daysSinceV1: _daysSinceV1,
-      );
-    });
+    return service.predictForParticipant(
+      participantId: widget.participant.id,
+      questionnaire: _questionnaire(),
+      daysSinceV1: _daysSinceV1,
+    );
+  }
+
+  void _run() {
+    setState(() => _future = _loadAndPredict());
   }
 
   @override

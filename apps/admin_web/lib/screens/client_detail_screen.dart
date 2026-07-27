@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
+import 'client_feedback_screen.dart';
 import 'join_code_dialog.dart';
 import 'participants_admin_screen.dart';
 import 'physician_detail_screen.dart';
@@ -43,6 +44,15 @@ class _ClientDetailScreenState extends State<ClientDetailScreen>
       appBar: AppBar(
         title: Text(client.name),
         actions: [
+          IconButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => ClientFeedbackScreen(client: client),
+              ),
+            ),
+            tooltip: 'Report feedback',
+            icon: const Icon(Icons.reviews_outlined),
+          ),
           IconButton(
             onPressed: () => _showJoinCode(context),
             tooltip: 'Clinic join code',

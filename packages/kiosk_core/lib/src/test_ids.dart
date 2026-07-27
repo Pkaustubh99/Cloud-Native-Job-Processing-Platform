@@ -54,7 +54,12 @@ abstract final class TestIds {
 
   static const all = [...questionnaires, ...games];
 
-  /// Tests available for physician session configuration (MVP).
+  /// Tests available for physician session configuration.
+  ///
+  /// Questionnaires only — the cognitive games live in the MindCheck app (the
+  /// patient plays them there), so the clinic kiosk runs standardized
+  /// questionnaires alone. `isActive`/normalization key off this list, so a game
+  /// id can no longer be selected, saved, or run for a kiosk session.
   static const activeForSessions = [
     ghq12,
     ghq28,
@@ -68,14 +73,6 @@ abstract final class TestIds {
     dast10,
     srq20,
     cageAid,
-    goNoGo,
-    attention,
-    memory,
-    digitSpanBack,
-    counting,
-    middleFish,
-    twoTap,
-    luckyDoor,
   ];
 
   static bool isActive(String id) => activeForSessions.contains(id);

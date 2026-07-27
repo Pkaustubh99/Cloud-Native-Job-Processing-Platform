@@ -21,6 +21,7 @@ dependencies:
     path: ../../packages/kiosk_l10n
   kiosk_ui:
     path: ../../packages/kiosk_ui
+  fl_chart: ^1.2.0
 
 dev_dependencies:
   flutter_test:

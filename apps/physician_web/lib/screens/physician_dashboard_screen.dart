@@ -5,6 +5,8 @@ import 'package:kiosk_ui/kiosk_ui.dart';
 
 import '../widgets/federated_prediction_card.dart';
 import '../widgets/mindcheck_panel.dart';
+import '../widgets/report_feedback_bar.dart';
+import '../widgets/visit_summary_panel.dart';
 
 /// Federated ML server base URL. Point this at the running FastAPI server
 /// (e.g. the IIT-K server). No trailing slash.
@@ -49,7 +51,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 5, vsync: this);
     _searchController.addListener(() {
       setState(() => _searchQuery = _searchController.text);
     });
@@ -212,6 +214,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
                 Tab(text: 'Profile'),
                 Tab(text: 'Sessions'),
                 Tab(text: 'MindCheck'),
+                Tab(text: 'Summary'),
                 Tab(text: 'Prediction'),
               ],
             ),
@@ -219,20 +222,59 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
               child: TabBarView(
                 controller: _tabController,
                 children: [
-                  ParticipantProfilePanel(
-                    participant: participant,
-                    busy: _profileBusy,
-                    onOptOutResearch: () => _optOutResearch(participant),
-                    onResetPassword: () => _resetPassword(participant),
+                  SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ParticipantProfilePanel(
+                          participant: participant,
+                          busy: _profileBusy,
+                          onOptOutResearch: () => _optOutResearch(participant),
+                          onResetPassword: () => _resetPassword(participant),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                          child: Card(
+                            child: ListTile(
+                              leading: const Icon(Icons.assignment_outlined),
+                              title: const Text('Assessment'),
+                              subtitle: Text(participant.hasCustomAssessment
+                                  ? 'Custom set '
+                                      '(${participant.assignedTestIds.length} tests) '
+                                      'for this patient'
+                                  : 'Using clinic default template'),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () =>
+                                  _showPatientTestSettings(participant),
+                            ),
+                          ),
+                        ),
+                        _outcomeCard(participant),
+                      ],
+                    ),
                   ),
                   _buildSessionsTab(sessions, clientId, participant),
                   MindCheckPanel(participant: participant),
+                  VisitSummaryPanel(
+                    participant: participant,
+                    physicianId: widget.physician.id,
+                  ),
                   SingleChildScrollView(
-                    child: FederatedPredictionCard(
-                      participant: participant,
-                      serverBaseUrl: kFederatedServerBaseUrl,
-                      // TODO(kaustubh): pass real PHQ-9/GAD-7/MMSE totals from
-                      // this participant's latest session results.
+                    child: Column(
+                      children: [
+                        FederatedPredictionCard(
+                          participant: participant,
+                          clientId: clientId,
+                          serverBaseUrl: kFederatedServerBaseUrl,
+                          // PHQ-9 / GAD-7 are loaded from the patient's latest
+                          // kiosk session inside the card.
+                        ),
+                        ReportFeedbackBar(
+                          clientId: widget.physician.clientId,
+                          physicianId: widget.physician.id,
+                          participantId: participant.id,
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -835,6 +877,208 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
                       }
                     },
               child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The treatment-outcome card — the clinician records whether the patient
+  /// responded. This is the supervised label the model will train on, so the
+  /// copy makes clear it's recorded at follow-up.
+  Widget _outcomeCard(Participant participant) {
+    final outcome = participant.treatmentOutcome;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.fact_check_outlined),
+                  const SizedBox(width: 12),
+                  Text('Treatment outcome',
+                      style: Theme.of(context).textTheme.titleSmall),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Recorded at follow-up. Used to train the response model — '
+                'not shown to the patient.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                children: [
+                  ChoiceChip(
+                    label: const Text('Responder'),
+                    selected: outcome == Participant.outcomeResponder,
+                    onSelected: _profileBusy
+                        ? null
+                        : (_) => _setOutcome(
+                            participant, Participant.outcomeResponder),
+                  ),
+                  ChoiceChip(
+                    label: const Text('Non-responder'),
+                    selected: outcome == Participant.outcomeNonResponder,
+                    onSelected: _profileBusy
+                        ? null
+                        : (_) => _setOutcome(
+                            participant, Participant.outcomeNonResponder),
+                  ),
+                  ChoiceChip(
+                    label: const Text('Not yet known'),
+                    selected: !participant.hasOutcome,
+                    onSelected: _profileBusy
+                        ? null
+                        : (_) => _setOutcome(participant, ''),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _setOutcome(Participant participant, String outcome) async {
+    setState(() => _profileBusy = true);
+    try {
+      await ParticipantRepository().setTreatmentOutcome(
+        participantId: participant.id,
+        clientId: widget.physician.clientId,
+        outcome: outcome,
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(outcome.isEmpty
+                ? 'Outcome cleared'
+                : 'Outcome recorded'),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('$e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _profileBusy = false);
+    }
+  }
+
+  /// Per-patient assessment. Empty = fall back to the physician's default
+  /// template; a non-empty set overrides it for this patient only.
+  Future<void> _showPatientTestSettings(Participant participant) async {
+    // Seed from the patient's custom set if they have one, else the clinic
+    // default as a starting point.
+    final selected = List<String>.from(
+      participant.hasCustomAssessment
+          ? participant.assignedTestIds
+          : _enabledTests,
+    );
+
+    Future<void> save(List<String> ids) async {
+      Navigator.pop(context);
+      try {
+        await ParticipantRepository().setAssignedTests(
+          participantId: participant.id,
+          clientId: widget.physician.clientId,
+          testIds: ids,
+        );
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(ids.isEmpty
+                ? 'Using clinic default template for ${participant.label}'
+                : 'Assessment saved for ${participant.label}'),
+          ),
+        );
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not save: $e')),
+        );
+      }
+    }
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text('Assessment for ${participant.label}'),
+          content: SizedBox(
+            width: 420,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    participant.hasCustomAssessment
+                        ? 'This patient has a custom assessment. Edit it below, '
+                            'or reset to the clinic default template.'
+                        : 'This patient uses the clinic default template. '
+                            'Customize below to override it for this patient only.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  TestBucketApplySection(
+                    clientId: widget.physician.clientId,
+                    onApply: (testIds) {
+                      setDialogState(() {
+                        selected
+                          ..clear()
+                          ..addAll(testIds);
+                      });
+                    },
+                  ),
+                  const Divider(height: 24),
+                  Text('Or choose tests individually',
+                      style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  for (final id in TestIds.activeForSessions)
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(TestIds.displayName(id)),
+                      value: selected.contains(id),
+                      onChanged: (v) {
+                        setDialogState(() {
+                          if (v == true) {
+                            selected.add(id);
+                          } else {
+                            selected.remove(id);
+                          }
+                        });
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            // Clears the override → patient uses the clinic default template.
+            TextButton(
+              onPressed: () => save(const []),
+              child: const Text('Use clinic default'),
+            ),
+            FilledButton(
+              onPressed: selected.isEmpty
+                  ? null
+                  : () => save(TestIds.normalizeEnabledTestIds(selected)),
+              child: const Text('Save for this patient'),
             ),
           ],
         ),
