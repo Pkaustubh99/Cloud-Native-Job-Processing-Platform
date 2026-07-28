@@ -54,13 +54,8 @@ abstract final class TestIds {
 
   static const all = [...questionnaires, ...games];
 
-  /// Tests available for physician session configuration.
-  ///
-  /// Questionnaires only — the cognitive games live in the MindCheck app (the
-  /// patient plays them there), so the clinic kiosk runs standardized
-  /// questionnaires alone. `isActive`/normalization key off this list, so a game
-  /// id can no longer be selected, saved, or run for a kiosk session.
-  static const activeForSessions = [
+  /// The validated questionnaires a therapist can run at the kiosk.
+  static const _sessionQuestionnaires = [
     ghq12,
     ghq28,
     phq9,
@@ -74,6 +69,21 @@ abstract final class TestIds {
     srq20,
     cageAid,
   ];
+
+  /// Everything a therapist may SELECT for a kiosk session — questionnaires and
+  /// the cognitive games. Games are optional: they are offered here so a
+  /// therapist can add them, but are not included by default (see
+  /// [defaultForSessions]). `isActive`/normalization key off this list, so a
+  /// selected game is valid to save and run.
+  static const activeForSessions = [
+    ..._sessionQuestionnaires,
+    ...games,
+  ];
+
+  /// The DEFAULT set a new physician starts with — questionnaires only. Games
+  /// stay off until a therapist adds them (to their default, or per patient),
+  /// so cognitive games at the kiosk are opt-in.
+  static const defaultForSessions = _sessionQuestionnaires;
 
   static bool isActive(String id) => activeForSessions.contains(id);
 
@@ -194,7 +204,7 @@ abstract final class TestIds {
   /// - explicit list (even empty) → exactly those active tests, no fallback
   static List<String> parseEnabledTestIds(dynamic raw) {
     if (raw == null) {
-      return List<String>.from(activeForSessions);
+      return List<String>.from(defaultForSessions);
     }
 
     final parsed = <String>[];

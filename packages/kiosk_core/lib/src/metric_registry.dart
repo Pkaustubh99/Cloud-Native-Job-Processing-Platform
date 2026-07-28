@@ -346,6 +346,27 @@ abstract final class MetricRegistry {
     );
   }
 
+  /// Flattened, visibility-filtered, sorted (label, value) rows for a test —
+  /// the shared basis for the on-screen metrics panel and the PDF export.
+  static List<MapEntry<String, String>> visibleMetricRows({
+    required String testId,
+    required Map<String, dynamic> rawMetrics,
+    Map<String, bool> metricVisibility = const {},
+    bool showAll = false,
+    bool includeTestNameInLabels = false,
+  }) {
+    final flat = flattenTestMetrics(testId, rawMetrics);
+    final visible = filterMetrics(flat, metricVisibility, showAll: showAll);
+    final entries = visible.entries.toList()
+      ..sort((a, b) => displaySortOrder(a.key).compareTo(displaySortOrder(b.key)));
+    return entries
+        .map((e) => MapEntry(
+              displayLabel(e.key, includeTestName: includeTestNameInLabels),
+              formatValue(e.key, e.value),
+            ))
+        .toList();
+  }
+
   /// Flattens nested test result metrics into registry keys.
   static Map<String, dynamic> flattenTestMetrics(
     String testId,

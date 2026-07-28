@@ -7,7 +7,7 @@ class Physician {
     required this.email,
     required this.displayName,
     required this.authUid,
-    this.enabledTestIds = TestIds.activeForSessions,
+    this.enabledTestIds = TestIds.defaultForSessions,
     this.metricVisibility = const {},
     this.createdAt,
   });

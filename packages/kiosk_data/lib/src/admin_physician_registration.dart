@@ -58,7 +58,7 @@ class AdminPhysicianRegistration {
         'email': normalizedEmail,
         'displayName': displayName.trim(),
         'authUid': uid,
-        'enabledTestIds': List<String>.from(TestIds.activeForSessions),
+        'enabledTestIds': List<String>.from(TestIds.defaultForSessions),
         'metricVisibility': defaultVisibility,
         'createdAt': FieldValue.serverTimestamp(),
       });

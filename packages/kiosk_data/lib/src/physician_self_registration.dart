@@ -88,7 +88,7 @@ class PhysicianSelfRegistration {
         'email': normalizedEmail,
         'displayName': name,
         'authUid': uid,
-        'enabledTestIds': List<String>.from(TestIds.activeForSessions),
+        'enabledTestIds': List<String>.from(TestIds.defaultForSessions),
         'joinCode': code,
         'metricVisibility': {
           for (final key in MetricRegistry.allKeys()) key: true,

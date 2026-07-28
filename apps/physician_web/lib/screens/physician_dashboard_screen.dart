@@ -3,6 +3,8 @@ import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
 import 'package:kiosk_ui/kiosk_ui.dart';
 
+import '../utils/metrics_pdf_exporter.dart';
+import '../utils/pdf_download.dart';
 import '../widgets/federated_prediction_card.dart';
 import '../widgets/mindcheck_panel.dart';
 import '../widgets/report_feedback_bar.dart';
@@ -42,6 +44,9 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
   String? _metricsError;
   var _profileBusy = false;
   String _sessionNote = '';
+  DateTime? _sessionStartedAt;
+  String _sessionLabel = '';
+  var _exportingPdf = false;
   late final TabController _tabController;
 
   List<String> get _enabledTests => widget.physician.enabledTestIds
@@ -337,14 +342,15 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
               ),
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: _buildSessionDetail(sessions)),
+            Expanded(child: _buildSessionDetail(sessions, participant)),
           ],
         );
       },
     );
   }
 
-  Widget _buildSessionDetail(SessionRepository sessions) {
+  Widget _buildSessionDetail(
+      SessionRepository sessions, Participant participant) {
     if (_sessionId == null) {
       return const Center(child: Text('Select a session'));
     }
@@ -358,7 +364,26 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: OutlinedButton.icon(
+              onPressed: _exportingPdf
+                  ? null
+                  : () => _exportSessionPdf(sessions, participant),
+              icon: _exportingPdf
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.picture_as_pdf_outlined),
+              label: const Text('Export PDF'),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: SessionNoteEditor(
             key: ValueKey(_sessionId),
             sessionId: _sessionId!,
@@ -427,6 +452,58 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
     });
   }
 
+  static String _fmtSessionDate(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
+
+  /// Exports the currently-selected session (all its tests + results) as a PDF.
+  /// On web this triggers a browser download; elsewhere it opens a share sheet.
+  Future<void> _exportSessionPdf(
+    SessionRepository sessions,
+    Participant participant,
+  ) async {
+    if (_sessionId == null || _sessionTestIds.isEmpty) return;
+
+    setState(() => _exportingPdf = true);
+    try {
+      final tests = <SessionTestMetrics>[];
+      for (final testId in _sessionTestIds) {
+        final metrics = await sessions.getMetricsForSessionTest(
+          sessionId: _sessionId!,
+          testId: testId,
+        );
+        tests.add((testId: testId, metrics: metrics));
+      }
+
+      final doc = await buildFullSessionMetricsPdf(
+        participant: participant,
+        physician: widget.physician,
+        tests: tests,
+        metricVisibility: widget.physician.metricVisibility,
+        sessionLabel: _sessionLabel,
+        sessionNote: _sessionNote,
+        sessionStartedAt: _sessionStartedAt,
+      );
+      final filename = sessionMetricsPdfFilename(
+        participant: participant,
+        sessionLabel: _sessionLabel,
+      );
+      await savePdfBytes(await doc.save(), filename);
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Exported $filename')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not export PDF: $e')),
+      );
+    } finally {
+      if (mounted) setState(() => _exportingPdf = false);
+    }
+  }
+
   void _selectSession(KioskSession session, SessionRepository sessions) {
     final tests = session.testIds.where(TestIds.isActive).toList();
     final testId = tests.contains(_testId)
@@ -440,6 +517,10 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
       _metrics = null;
       _metricsError = null;
       _sessionNote = session.note;
+      _sessionStartedAt = session.startedAt;
+      _sessionLabel = session.startedAt != null
+          ? 'Session ${_fmtSessionDate(session.startedAt!)}'
+          : 'Session';
     });
 
     if (testId != null) {

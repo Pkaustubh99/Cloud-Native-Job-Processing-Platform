@@ -444,17 +444,14 @@ class _SessionFlowScreenState extends State<SessionFlowScreen> {
       // default template when they have none.
       final participant =
           await ParticipantRepository().getByIdFromServer(participantId);
+      // Runs the patient's assigned tests (questionnaires, plus any games the
+      // therapist opted them into), else the physician's default template.
       final configuredTestIds =
           (participant?.assignedTestIds.isNotEmpty ?? false)
               ? participant!.assignedTestIds
               : _physician.enabledTestIds;
-      // The clinic kiosk runs questionnaires only — cognitive games live in the
-      // MindCheck app. Strip any game id here so a legacy stored config can
-      // never make a game appear for the patient at the kiosk.
-      final questionnaireIds =
-          configuredTestIds.where((id) => !TestIds.isGame(id)).toList();
       final runnableTestIds =
-          TestRegistry.resolveRunnableIds(questionnaireIds);
+          TestRegistry.resolveRunnableIds(configuredTestIds);
       if (runnableTestIds.isEmpty) {
         setState(() {
           _error =
