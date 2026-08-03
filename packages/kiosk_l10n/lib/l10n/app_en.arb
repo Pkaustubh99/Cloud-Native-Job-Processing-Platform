@@ -466,14 +466,14 @@
   "genderOther": "Other",
   "genderPreferNotToSay": "Prefer not to say",
   "passwordInfoTitle": "Your MindCheck Login",
-  "passwordInfoBody": "Your phone number is your password for the MindCheck app.",
+  "passwordInfoBody": "Use your phone number to sign in to MindCheck. On your first login you must choose a new password.",
   "passwordInfoPhone": "Phone number: {phone}",
   "@passwordInfoPhone": {
     "placeholders": {
       "phone": {"type": "String"}
     }
   },
-  "passwordInfoReminder": "Use this phone number and password to sign in to MindCheck later.",
+  "passwordInfoReminder": "Sign in with this phone number. MindCheck will ask you to set a new password the first time.",
   "sessionNoteTitle": "Session note",
   "sessionNoteHint": "Optional note for this session (visible to clinician only)",
   "sessionNoteSaveAndStart": "Save note & start assessment"

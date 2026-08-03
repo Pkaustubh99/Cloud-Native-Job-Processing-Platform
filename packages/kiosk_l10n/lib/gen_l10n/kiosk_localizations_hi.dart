@@ -1268,7 +1268,7 @@ class KioskLocalizationsHi extends KioskLocalizations {
 
   @override
   String get passwordInfoBody =>
-      'MindCheck ऐप के लिए आपका फ़ोन नंबर ही आपका पासवर्ड है।';
+      'MindCheck में साइन इन करने के लिए अपना फ़ोन नंबर उपयोग करें। पहली बार लॉगिन पर आपको नया पासवर्ड चुनना होगा।';
 
   @override
   String passwordInfoPhone(String phone) {
@@ -1277,7 +1277,7 @@ class KioskLocalizationsHi extends KioskLocalizations {
 
   @override
   String get passwordInfoReminder =>
-      'बाद में MindCheck में साइन इन करने के लिए यही फ़ोन नंबर और पासवर्ड उपयोग करें।';
+      'इस फ़ोन नंबर से साइन इन करें। पहली बार MindCheck नया पासवर्ड सेट करने के लिए कहेगा।';
 
   @override
   String get sessionNoteTitle => 'सत्र नोट';

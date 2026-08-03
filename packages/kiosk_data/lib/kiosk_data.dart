@@ -19,3 +19,5 @@ export 'src/visit_summary_builder.dart';
 export 'src/session_repository.dart';
 export 'src/test_bucket_repository.dart';
 export 'src/user_repository.dart';
+export 'src/visualisations/viz_data_loader.dart';
+export 'src/visualisations/viz_score_extract.dart';

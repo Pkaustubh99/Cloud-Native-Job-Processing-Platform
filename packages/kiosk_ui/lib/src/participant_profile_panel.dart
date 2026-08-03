@@ -73,14 +73,13 @@ class ParticipantProfilePanel extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            _credentialRow(context, 'Phone', participant.id),
-            _credentialRow(context, 'Password', participant.id),
+            _loginPhoneRow(context, participant.id),
             const SizedBox(height: 6),
             Text(
-              'The password is the phone number unless it has been changed. '
-              'Firebase stores passwords hashed, so this is what it was set '
-              'to — not a lookup. Use "Reset password to phone" if the patient '
-              'cannot sign in.',
+              'Patients sign in with this phone number. On first MindCheck '
+              'login they must choose a new password. Use "Reset password to '
+              'phone" if they cannot sign in — they will be asked to reset '
+              'again on the next login.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -124,9 +123,7 @@ class ParticipantProfilePanel extends StatelessWidget {
     );
   }
 
-  /// Selectable + copyable, so staff can hand the credential over without
-  /// transcribing a 10-digit number by eye.
-  Widget _credentialRow(BuildContext context, String label, String value) {
+  Widget _loginPhoneRow(BuildContext context, String phone) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -135,13 +132,13 @@ class ParticipantProfilePanel extends StatelessWidget {
           SizedBox(
             width: 140,
             child: Text(
-              label,
+              'Phone',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
           Expanded(
             child: SelectableText(
-              value,
+              phone,
               style: const TextStyle(
                 fontFamily: 'monospace',
                 fontWeight: FontWeight.w600,
@@ -150,12 +147,12 @@ class ParticipantProfilePanel extends StatelessWidget {
           ),
           IconButton(
             visualDensity: VisualDensity.compact,
-            tooltip: 'Copy $label',
+            tooltip: 'Copy Phone',
             icon: const Icon(Icons.copy, size: 18),
             onPressed: () {
-              Clipboard.setData(ClipboardData(text: value));
+              Clipboard.setData(ClipboardData(text: phone));
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('$label copied')),
+                const SnackBar(content: Text('Phone copied')),
               );
             },
           ),

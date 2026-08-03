@@ -15,7 +15,7 @@ class TestResultRecord {
       metrics: Map<String, dynamic>.from(
         data['metrics'] as Map? ?? {},
       ),
-      completedAt: null,
+      completedAt: _parseDate(data['collectedAt'] ?? data['completedAt']),
     );
   }
 
@@ -23,4 +23,14 @@ class TestResultRecord {
         'testId': testId,
         'metrics': metrics,
       };
+
+  static DateTime? _parseDate(dynamic value) {
+    if (value == null) return null;
+    if (value is DateTime) return value;
+    final dynamic milliseconds = value.millisecondsSinceEpoch;
+    if (milliseconds is int) {
+      return DateTime.fromMillisecondsSinceEpoch(milliseconds);
+    }
+    return null;
+  }
 }

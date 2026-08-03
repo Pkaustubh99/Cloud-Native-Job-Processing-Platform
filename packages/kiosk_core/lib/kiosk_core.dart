@@ -17,3 +17,4 @@ export 'src/participant_id.dart';
 export 'src/patient_auth.dart';
 export 'src/test_ids.dart';
 export 'src/user_role.dart';
+export 'src/visualisations/viz_catalog.dart';

@@ -2369,7 +2369,7 @@ abstract class KioskLocalizations {
   /// No description provided for @passwordInfoBody.
   ///
   /// In en, this message translates to:
-  /// **'Your phone number is your password for the MindCheck app.'**
+  /// **'Use your phone number to sign in to MindCheck. On your first login you must choose a new password.'**
   String get passwordInfoBody;
 
   /// No description provided for @passwordInfoPhone.
@@ -2381,7 +2381,7 @@ abstract class KioskLocalizations {
   /// No description provided for @passwordInfoReminder.
   ///
   /// In en, this message translates to:
-  /// **'Use this phone number and password to sign in to MindCheck later.'**
+  /// **'Sign in with this phone number. MindCheck will ask you to set a new password the first time.'**
   String get passwordInfoReminder;
 
   /// No description provided for @sessionNoteTitle.

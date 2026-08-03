@@ -1283,7 +1283,7 @@ class KioskLocalizationsEn extends KioskLocalizations {
 
   @override
   String get passwordInfoBody =>
-      'Your phone number is your password for the MindCheck app.';
+      'Use your phone number to sign in to MindCheck. On your first login you must choose a new password.';
 
   @override
   String passwordInfoPhone(String phone) {
@@ -1292,7 +1292,7 @@ class KioskLocalizationsEn extends KioskLocalizations {
 
   @override
   String get passwordInfoReminder =>
-      'Use this phone number and password to sign in to MindCheck later.';
+      'Sign in with this phone number. MindCheck will ask you to set a new password the first time.';
 
   @override
   String get sessionNoteTitle => 'Session note';

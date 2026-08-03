@@ -1,5 +1,18 @@
 {
   "projects": {
     "default": "kiosk-d6c2d"
-  }
+  },
+  "targets": {
+    "kiosk-d6c2d": {
+      "hosting": {
+        "physician": [
+          "kiosk-d6c2d"
+        ],
+        "admin": [
+          "kiosk-d6c2d-admin"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

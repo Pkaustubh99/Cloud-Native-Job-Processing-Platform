@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:kiosk_core/kiosk_core.dart';
 import 'package:kiosk_data/kiosk_data.dart';
@@ -9,6 +10,8 @@ import '../widgets/federated_prediction_card.dart';
 import '../widgets/mindcheck_panel.dart';
 import '../widgets/report_feedback_bar.dart';
 import '../widgets/visit_summary_panel.dart';
+import '../widgets/visualisations/visualisations_panel.dart';
+
 
 /// Federated ML server base URL. Point this at the running FastAPI server
 /// (e.g. the IIT-K server). No trailing slash.
@@ -39,14 +42,11 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
   String? _sessionId;
   List<String> _sessionTestIds = [];
   String? _testId;
-  Map<String, dynamic>? _metrics;
-  var _loadingMetrics = false;
-  String? _metricsError;
   var _profileBusy = false;
   String _sessionNote = '';
   DateTime? _sessionStartedAt;
   String _sessionLabel = '';
-  var _exportingPdf = false;
+  var _vizSeedGeneration = 0;
   late final TabController _tabController;
 
   List<String> get _enabledTests => widget.physician.enabledTestIds
@@ -171,7 +171,6 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
                                   _sessionId = null;
                                   _sessionTestIds = [];
                                   _testId = null;
-                                  _metrics = null;
                                 });
                               }
                             },
@@ -217,7 +216,7 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
               controller: _tabController,
               tabs: const [
                 Tab(text: 'Profile'),
-                Tab(text: 'Sessions'),
+                Tab(text: 'Visualisations'),
                 Tab(text: 'MindCheck'),
                 Tab(text: 'Summary'),
                 Tab(text: 'Prediction'),
@@ -254,11 +253,56 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
                             ),
                           ),
                         ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                          child: Card(
+                            child: ListTile(
+                              leading:
+                                  const Icon(Icons.picture_as_pdf_outlined),
+                              title: const Text('Export session PDF'),
+                              subtitle: const Text(
+                                'Download metrics from a kiosk session',
+                              ),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () => _pickSessionAndExport(
+                                sessions,
+                                participant,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                          child: Card(
+                            child: ListTile(
+                              leading: const Icon(Icons.science_outlined),
+                              title: const Text('Seed demo Visualisations data'),
+                              subtitle: const Text(
+                                'Adds 5 fake dated sessions (PHQ-9, GAD-7, '
+                                'PSS, RSES, Attention) for QA',
+                              ),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () => _seedVizDemoData(
+                                sessions,
+                                participant,
+                              ),
+                            ),
+                          ),
+                        ),
                         _outcomeCard(participant),
                       ],
                     ),
                   ),
-                  _buildSessionsTab(sessions, clientId, participant),
+                  VisualisationsPanel(
+                    key: ValueKey(
+                      '${participant.id}-$_vizSeedGeneration',
+                    ),
+                    participant: participant,
+                    clientId: clientId,
+                    physicianId: widget.physician.id,
+                    onOpenSessionExport: () =>
+                        _pickSessionAndExport(sessions, participant),
+                  ),
                   MindCheckPanel(participant: participant),
                   VisitSummaryPanel(
                     participant: participant,
@@ -291,163 +335,12 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
     );
   }
 
-  Widget _buildSessionsTab(
-    SessionRepository sessions,
-    String clientId,
-    Participant participant,
-  ) {
-    return StreamBuilder<List<KioskSession>>(
-      stream: sessions.watchSessionsForParticipant(
-        clientId: clientId,
-        participantId: participant.id,
-        physicianId: widget.physician.id,
-      ),
-      builder: (context, snap) {
-        if (!snap.hasData) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
-        final sessionList = snap.data!;
-        if (sessionList.isEmpty) {
-          return const Center(
-            child: Text('No sessions yet'),
-          );
-        }
-
-        _autoSelectSessionIfNeeded(sessionList, sessions);
-
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              width: 200,
-              child: ListView.builder(
-                itemCount: sessionList.length,
-                itemBuilder: (context, i) {
-                  final session = sessionList[i];
-                  return ListTile(
-                    dense: true,
-                    selected: session.id == _sessionId,
-                    title: Text('Session ${sessionList.length - i}'),
-                    subtitle: session.note.isNotEmpty
-                        ? Text(
-                            session.note,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          )
-                        : null,
-                    onTap: () => _selectSession(session, sessions),
-                  );
-                },
-              ),
-            ),
-            const VerticalDivider(width: 1),
-            Expanded(child: _buildSessionDetail(sessions, participant)),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildSessionDetail(
-      SessionRepository sessions, Participant participant) {
-    if (_sessionId == null) {
-      return const Center(child: Text('Select a session'));
-    }
-    if (_sessionTestIds.isEmpty) {
-      return const Center(
-        child: Text('This session has no tests configured'),
-      );
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: OutlinedButton.icon(
-              onPressed: _exportingPdf
-                  ? null
-                  : () => _exportSessionPdf(sessions, participant),
-              icon: _exportingPdf
-                  ? const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.picture_as_pdf_outlined),
-              label: const Text('Export PDF'),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: SessionNoteEditor(
-            key: ValueKey(_sessionId),
-            sessionId: _sessionId!,
-            initialNote: _sessionNote,
-            onSaved: (note) => setState(() => _sessionNote = note),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: DropdownButtonFormField<String>(
-            key: ValueKey('$_sessionId-$_testId'),
-            initialValue: _sessionTestIds.contains(_testId)
-                ? _testId
-                : _sessionTestIds.first,
-            decoration: const InputDecoration(
-              labelText: 'Test',
-              border: OutlineInputBorder(),
-              isDense: true,
-            ),
-            isExpanded: true,
-            items: _sessionTestIds
-                .map(
-                  (id) => DropdownMenuItem(
-                    value: id,
-                    child: Text(
-                      TestIds.displayName(id),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                )
-                .toList(),
-            onChanged: (value) {
-              if (value == null || _sessionId == null) return;
-              setState(() => _testId = value);
-              _loadMetrics(sessions, _sessionId!, value);
-            },
-          ),
-        ),
-        const SizedBox(height: 8),
-        Expanded(child: _buildMetricsContent()),
-      ],
-    );
-  }
-
-  void _autoSelectSessionIfNeeded(
-    List<KioskSession> sessionList,
-    SessionRepository sessions,
-  ) {
-    if (sessionList.any((s) => s.id == _sessionId)) return;
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || sessionList.isEmpty) return;
-      _selectSession(sessionList.first, sessions);
-    });
-  }
-
   void _selectParticipant(Participant participant) {
     setState(() {
       _participantId = participant.id;
       _sessionId = null;
       _sessionTestIds = [];
       _testId = null;
-      _metrics = null;
-      _metricsError = null;
       _sessionNote = '';
     });
   }
@@ -458,13 +351,121 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
 
   /// Exports the currently-selected session (all its tests + results) as a PDF.
   /// On web this triggers a browser download; elsewhere it opens a share sheet.
+  Future<void> _seedVizDemoData(
+    SessionRepository sessions,
+    Participant participant,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Seed demo Visualisations data?'),
+        content: Text(
+          'This adds 5 fake kiosk sessions for ${participant.label} '
+          '(PHQ-9, GAD-7, PSS, RSES, Attention) so you can test By date '
+          'and Trends. Real sessions are not deleted.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Seed'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _profileBusy = true);
+    try {
+      final n = await sessions.seedVizDemoSessions(
+        participantId: participant.id,
+        physicianId: widget.physician.id,
+        clientId: widget.physician.clientId,
+        authUid: widget.physician.authUid.isNotEmpty
+            ? widget.physician.authUid
+            : FirebaseAuth.instance.currentUser?.uid,
+      );
+      if (!mounted) return;
+      setState(() => _vizSeedGeneration++);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Seeded $n demo sessions. Open the Visualisations tab.',
+          ),
+        ),
+      );
+      // Jump to Visualisations (tab index 1).
+      _tabController.animateTo(1);
+    } catch (e) {
+      if (!mounted) return;
+      final uid = FirebaseAuth.instance.currentUser?.uid ?? '(none)';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Seed failed: $e\n'
+            'physicianId=${widget.physician.id} authUid=${widget.physician.authUid} uid=$uid',
+          ),
+          duration: const Duration(seconds: 12),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _profileBusy = false);
+    }
+  }
+
+  Future<void> _pickSessionAndExport(
+    SessionRepository sessions,
+    Participant participant,
+  ) async {
+    final sessionList = await sessions
+        .watchSessionsForParticipant(
+          clientId: widget.physician.clientId,
+          participantId: participant.id,
+          physicianId: widget.physician.id,
+        )
+        .first;
+
+    if (!mounted) return;
+    if (sessionList.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No sessions to export yet')),
+      );
+      return;
+    }
+
+    final picked = await showDialog<KioskSession>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('Export session PDF'),
+        children: [
+          for (var i = 0; i < sessionList.length; i++)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, sessionList[i]),
+              child: Text(
+                'Session ${sessionList.length - i}'
+                '${sessionList[i].startedAt != null ? ' — ${_fmtSessionDate(sessionList[i].startedAt!)}' : ''}',
+              ),
+            ),
+        ],
+      ),
+    );
+    if (picked == null || !mounted) return;
+
+    _selectSession(picked, sessions);
+    await _exportSessionPdf(sessions, participant);
+  }
+
+  /// Exports the currently-selected session (all its tests + results) as a PDF.
+  /// On web this triggers a browser download; elsewhere it opens a share sheet.
   Future<void> _exportSessionPdf(
     SessionRepository sessions,
     Participant participant,
   ) async {
     if (_sessionId == null || _sessionTestIds.isEmpty) return;
 
-    setState(() => _exportingPdf = true);
     try {
       final tests = <SessionTestMetrics>[];
       for (final testId in _sessionTestIds) {
@@ -499,12 +500,10 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Could not export PDF: $e')),
       );
-    } finally {
-      if (mounted) setState(() => _exportingPdf = false);
     }
   }
 
-  void _selectSession(KioskSession session, SessionRepository sessions) {
+  void _selectSession(KioskSession session, SessionRepository _) {
     final tests = session.testIds.where(TestIds.isActive).toList();
     final testId = tests.contains(_testId)
         ? _testId!
@@ -514,81 +513,12 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
       _sessionId = session.id;
       _sessionTestIds = tests;
       _testId = testId;
-      _metrics = null;
-      _metricsError = null;
       _sessionNote = session.note;
       _sessionStartedAt = session.startedAt;
       _sessionLabel = session.startedAt != null
           ? 'Session ${_fmtSessionDate(session.startedAt!)}'
           : 'Session';
     });
-
-    if (testId != null) {
-      _loadMetrics(sessions, session.id, testId);
-    }
-  }
-
-  Widget _buildMetricsContent() {
-    if (_loadingMetrics) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    if (_metricsError != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(_metricsError!, textAlign: TextAlign.center),
-        ),
-      );
-    }
-    if (_metrics == null) {
-      return const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'No results for this session yet.',
-            textAlign: TextAlign.center,
-          ),
-        ),
-      );
-    }
-    return MetricsPanel(
-      testId: _testId!,
-      rawMetrics: _metrics!,
-      metricVisibility: widget.physician.metricVisibility,
-    );
-  }
-
-  Future<void> _loadMetrics(
-    SessionRepository sessions,
-    String sessionId,
-    String testId,
-  ) async {
-    setState(() {
-      _metrics = null;
-      _metricsError = null;
-      _loadingMetrics = true;
-    });
-    try {
-      final m = await sessions.getMetricsForSessionTest(
-        sessionId: sessionId,
-        testId: testId,
-      );
-      if (mounted) {
-        setState(() {
-          _sessionId = sessionId;
-          _testId = testId;
-          _metrics = m;
-          _loadingMetrics = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _metricsError = e.toString();
-          _loadingMetrics = false;
-        });
-      }
-    }
   }
 
   Future<void> _optOutResearch(Participant participant) async {
@@ -661,8 +591,8 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const Text(
-                    'The phone number becomes their MindCheck login and their '
-                    'initial password.',
+                    'The phone number becomes their MindCheck login. On first '
+                    'sign-in they must choose a new password.',
                   ),
                   const SizedBox(height: 16),
                   TextField(
@@ -806,14 +736,14 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
             Text('${created.label} can now sign into MindCheck with:'),
             const SizedBox(height: 12),
             SelectableText(
-              'Phone:    ${created.id}\nPassword: ${created.id}',
+              'Phone: ${created.id}',
               style: const TextStyle(fontFamily: 'monospace'),
             ),
             const SizedBox(height: 12),
             const Text(
-              'Anyone who knows this phone number can sign in as this patient. '
-              'MindCheck has no way to change it yet, so share it directly with '
-              'the patient and not over shared channels.',
+              'Share the phone number with the patient. On their first '
+              'MindCheck login they will be asked to set a new password. '
+              'Do not share credentials over shared channels.',
             ),
           ],
         ),
@@ -834,7 +764,8 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
         title: const Text('Reset password?'),
         content: Text(
           'Reset MindCheck login password for ${participant.label} '
-          'to their phone number (${participant.id})?',
+          'to their phone number (${participant.id})? They will be asked '
+          'to choose a new password on their next MindCheck login.',
         ),
         actions: [
           TextButton(
@@ -858,7 +789,12 @@ class _PhysicianDashboardScreenState extends State<PhysicianDashboardScreen>
       );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Password reset to phone number')),
+          const SnackBar(
+            content: Text(
+              'Password reset to phone number. Patient must set a new '
+              'password on next MindCheck login.',
+            ),
+          ),
         );
       }
     } catch (e) {

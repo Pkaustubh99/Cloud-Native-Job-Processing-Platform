@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:kiosk_core/kiosk_core.dart';
@@ -52,6 +53,7 @@ class ParticipantAuthRegistration {
         'participantId': phoneDigits,
         'clientId': clientId,
         'phone': phoneDigits,
+        'mustResetPassword': true,
       });
 
       return uid;
@@ -102,6 +104,7 @@ class ParticipantAuthRegistration {
         'participantId': phoneDigits,
         'clientId': clientId,
         'phone': phoneDigits,
+        'mustResetPassword': true,
       });
 
       return uid;
@@ -115,42 +118,27 @@ class ParticipantAuthRegistration {
   }
 
   /// Resets participant password to their phone number (physician dashboard).
+  /// Also sets mustResetPassword so MindCheck forces a change on next login.
+  ///
+  /// Uses a Cloud Function (Admin SDK) so this works even after the patient
+  /// has already changed their password on first MindCheck login.
   Future<void> resetPasswordToPhone(String phoneDigits) async {
-    final email = PatientAuth.emailForPhone(phoneDigits);
-    final password = phoneDigits;
-
-    final options = Firebase.app().options;
-    final appName = 'participant_reset_${DateTime.now().microsecondsSinceEpoch}';
-    FirebaseApp? secondaryApp;
-
     try {
-      secondaryApp = await Firebase.initializeApp(
-        name: appName,
-        options: options,
+      final callable = FirebaseFunctions.instance.httpsCallable(
+        'resetParticipantPassword',
       );
-      final secondaryAuth = FirebaseAuth.instanceFor(app: secondaryApp);
-
-      await secondaryAuth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      final user = secondaryAuth.currentUser!;
-      await user.updatePassword(password);
-      await secondaryAuth.signOut();
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'user-not-found') {
-        throw Exception('No login account found for this participant.');
-      }
-      if (e.code == 'wrong-password') {
+      await callable.call(<String, dynamic>{
+        'participantId': phoneDigits,
+      });
+    } on FirebaseFunctionsException catch (e) {
+      if (e.code == 'not-found' || e.code == 'unavailable') {
         throw Exception(
-          'Password was changed. Contact admin to reset manually.',
+          'Password reset service is not deployed yet. '
+          'Upgrade the Firebase project to Blaze and run: '
+          'firebase deploy --only functions',
         );
       }
-      throw Exception(_authErrorMessage(e));
-    } finally {
-      if (secondaryApp != null) {
-        await secondaryApp.delete();
-      }
+      throw Exception(e.message ?? 'Could not reset password (${e.code}).');
     }
   }
 

@@ -52,11 +52,19 @@ service cloud.firestore {
         || physicianMatchesClient(clientId);
     }
 
+    /// True if the signed-in user owns this physician profile.
+    /// Prefer physicians/{id}.authUid; also accept users/{uid}.physicianId for
+    /// accounts where authUid was never written back onto the physician doc.
     function ownsPhysician(physicianId) {
       return isSignedIn()
         && exists(/databases/$(database)/documents/physicians/$(physicianId))
-        && get(/databases/$(database)/documents/physicians/$(physicianId)).data.authUid
-          == request.auth.uid;
+        && (
+          get(/databases/$(database)/documents/physicians/$(physicianId)).data.authUid
+            == request.auth.uid
+          || (userExists()
+            && userData().role == 'physician'
+            && userData().physicianId == physicianId)
+        );
     }
 
     function physicianClientId(physicianId) {
@@ -76,13 +84,30 @@ service cloud.firestore {
         && get(joinCodeRef(code)).data.clientId == clientId;
     }
 
+    /// Patient linked via users/{uid}.participantId == pid (MindCheck scheme).
+    function ownsParticipant(pid) {
+      return isSignedIn()
+        && userExists()
+        && userData().participantId == pid;
+    }
+
     function isValidPatientUserCreate() {
       return isPhysicianUser()
         && request.resource.data.role == 'patient'
         && request.resource.data.keys().hasAll(
-          ['role', 'participantId', 'clientId', 'phone']
+          ['role', 'participantId', 'clientId', 'phone', 'mustResetPassword']
         )
+        && request.resource.data.mustResetPassword == true
         && canAccessClient(request.resource.data.clientId);
+    }
+
+    /// MindCheck clears the flag after a forced first-login password change.
+    function isValidPatientMustResetClear(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['mustResetPassword'])
+        && request.resource.data.mustResetPassword == false;
     }
 
     /// A physician may create only their OWN user doc, and only once
@@ -108,7 +133,9 @@ service cloud.firestore {
       allow create: if isAdmin()
         || isValidPhysicianUserCreate(uid)
         || isValidPatientUserCreate();
-      allow update: if isAdmin() || isValidPatientUserCreate();
+      allow update: if isAdmin()
+        || isValidPatientUserCreate()
+        || isValidPatientMustResetClear(uid);
       allow delete: if isAdmin();
     }
 
@@ -161,16 +188,23 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.resource.data.keys().hasAll(['clientId'])
         && canAccessClient(request.resource.data.clientId);
-      allow update: if canManageParticipantsForClient(resource.data.clientId)
-        && request.resource.data.clientId == resource.data.clientId;
+      // Staff manage roster; patients may update own doc but not identity fields
+      // (MindCheck merge — see ownsParticipant).
+      allow update: if (canManageParticipantsForClient(resource.data.clientId)
+          && request.resource.data.clientId == resource.data.clientId)
+        || (ownsParticipant(participantId)
+          && !request.resource.data.diff(resource.data).affectedKeys()
+               .hasAny(['clientId', 'phone', 'participantId', 'authUid']));
       allow delete: if canManageParticipantsForClient(resource.data.clientId);
 
       // MindCheck patient-owned subcollections (EMA / journal / games / summary).
+      // Ownership: participants.authUid (Kiosk) OR users.participantId (MindCheck).
       match /{sub}/{docId} {
         allow read, write: if isSignedIn()
           && sub in ['mc_ema', 'mc_journal', 'mc_games', 'mc_summary', 'mc_questionnaires']
-          && get(/databases/$(database)/documents/participants/$(participantId))
-              .data.authUid == request.auth.uid;
+          && (ownsParticipant(participantId)
+            || get(/databases/$(database)/documents/participants/$(participantId))
+                .data.authUid == request.auth.uid);
         allow read: if isSignedIn()
           && sub in ['mc_ema', 'mc_journal', 'mc_games', 'mc_summary', 'mc_questionnaires']
           && canAccessClient(
@@ -214,6 +248,7 @@ service cloud.firestore {
       // MVP: allow signed-in users to read sessions/results.
       // This avoids dashboard failures when users/{uid}.clientId is missing/mismatched.
       allow read: if isSignedIn();
+      // Create: admin, or the linked physician for that physicianId+clientId.
       allow create: if isAdmin()
         || (ownsPhysician(request.resource.data.physicianId)
             && request.resource.data.clientId
@@ -222,14 +257,30 @@ service cloud.firestore {
         || (resource != null && ownsPhysician(resource.data.physicianId));
 
       match /results/{testId} {
-        function sessionClientId() {
-          return get(/databases/$(database)/documents/sessions/$(sessionId)).data.clientId;
+        function sessionDoc() {
+          return get(/databases/$(database)/documents/sessions/$(sessionId));
         }
         function sessionPhysicianId() {
-          return get(/databases/$(database)/documents/sessions/$(sessionId)).data.physicianId;
+          return sessionDoc().data.physicianId;
         }
         allow read: if isSignedIn();
-        allow write: if isAdmin() || ownsPhysician(sessionPhysicianId());
+        // Prefer session.physicianId ownership. Also allow payload physicianId
+        // ownership when the session exists and matches (avoids edge cases) OR
+        // when the physician is writing their own result fields for a session
+        // they own via users/{uid}.physicianId.
+        allow write: if isAdmin()
+          || (exists(/databases/$(database)/documents/sessions/$(sessionId))
+              && ownsPhysician(sessionPhysicianId()))
+          || (ownsPhysician(request.resource.data.physicianId)
+              && request.resource.data.keys().hasAll(
+                ['testId', 'participantId', 'physicianId', 'clientId', 'metrics']
+              )
+              && request.resource.data.clientId
+                == physicianClientId(request.resource.data.physicianId)
+              && (
+                !exists(/databases/$(database)/documents/sessions/$(sessionId))
+                || sessionPhysicianId() == request.resource.data.physicianId
+              ));
       }
     }
   }
