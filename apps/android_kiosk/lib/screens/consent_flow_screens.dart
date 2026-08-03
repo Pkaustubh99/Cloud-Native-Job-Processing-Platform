@@ -26,7 +26,8 @@ class _ConsentFlowScreensState extends State<ConsentFlowScreens> {
 
   double _fontScale(BuildContext context) {
     final shortestSide = MediaQuery.sizeOf(context).shortestSide;
-    return (shortestSide / 380).clamp(1.0, 1.35);
+    // Slightly larger than Material defaults for kiosk readability.
+    return (shortestSide / 360).clamp(1.15, 1.5);
   }
 
   TextStyle _bodyStyle(BuildContext context) {
